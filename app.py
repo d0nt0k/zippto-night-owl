@@ -1,4 +1,4 @@
-"""Night Owl | same Streamlit entry point for a Python server and stlite."""
+"""Night Owl | Streamlit dashboard for the Zippto delivery experiment."""
 
 import streamlit as st
 
@@ -23,10 +23,51 @@ def html(content):
 
 html("""<style>
 header[data-testid=stHeader],#MainMenu,footer,[data-testid=stToolbar]{display:none!important}
-.stApp{background:#f6f7fa;color:#142945}
+.stApp{background:#f6f7fa;color:#142945;color-scheme:light}
+.stApp [role="tablist"]{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;
+ padding:5px!important;margin:6px 0 10px;border-radius:14px;
+ background:#e7edf3!important;height:auto!important;overflow:visible!important
+}
+.stApp [role="tablist"] [role="tab"]{
+ color:#183555!important;background:#fff!important;border:1px solid #c9d5e2!important;
+ border-radius:10px!important;justify-content:center!important;min-width:0!important;
+ padding:10px 8px!important;min-height:46px;height:auto!important;width:100%!important;
+ opacity:1!important;white-space:normal!important;transition:background .12s ease
+}
+.stApp [role="tab"] :is(p,span,div){
+ color:inherit!important;font-weight:650!important;font-size:15px!important;
+ line-height:1.3!important;white-space:normal!important;text-align:center;
+ overflow:visible!important;text-overflow:clip!important
+}
+.stApp [role="tablist"] [role="tab"]:hover{background:#d7f1eb!important;color:#075951!important}
+.stApp [role="tablist"] [role="tab"][aria-selected="true"]{
+ background:#08635d!important;color:#fff!important;border-color:#08635d!important
+}
+.stApp [role="tablist"] [role="tab"]:focus-visible{outline:3px solid #2465ae!important;outline-offset:1px}
+.stApp [data-baseweb="tab-highlight"],.stApp [data-baseweb="tab-border"]{display:none!important}
+.stApp [data-baseweb="select"] :is(div,span,input,svg){color:#142945!important}
+.stApp [data-baseweb="select"] svg{fill:currentColor!important}
+.stApp [data-testid="stCaptionContainer"] p,.stApp [data-testid="stCaptionContainer"]{color:#405470!important}
+.stApp [data-testid="stAlert"] [role="alert"]{background:#e3eff9!important;color:#173c61!important}
+.stApp [data-testid="stAlert"] :is(p,svg){color:#173c61!important}
+.stApp [data-testid="stForm"]{background:white;border:1px solid #cbd7e2}
+.stApp [data-baseweb="input"],.stApp [data-baseweb="input"] div,.stApp [data-baseweb="input"] input{
+ background:#f2f6fa!important;color:#142945!important;caret-color:#142945!important
+}
+.stApp [data-baseweb="input"] input::placeholder{color:#52657b!important}
+.stApp [data-testid="stFormSubmitButton"] button{background:#08635d!important;color:white!important;border-color:#08635d!important}
+.stApp [data-testid="stFormSubmitButton"] button p{color:white!important}
+.stApp [data-testid="stChatMessage"]{background:#edf3f9!important}
+.stApp [data-testid="stChatMessageContent"] :is(p,pre,div){color:#142945!important}
+@media(max-width:800px){
+ .stApp [role="tablist"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stApp [role="tab"] :is(p,span,div){font-size:14px!important}
+ .stApp [role="tablist"] [role="tab"]{padding:9px 3px!important}
+}
 .block-container{max-width:1260px;padding:24px 32px 48px}
 [data-testid=stVerticalBlock]{gap:.88rem}
-.stApp label p,.stApp [data-testid=stWidgetLabel] p{font-size:13px;font-weight:600;color:#405470}
+.stApp label p,.stApp [data-testid=stWidgetLabel] p{font-size:14px;font-weight:600;color:#405470!important}
 div[data-baseweb=select]>div{background:white;border:1px solid #d6deea;color:#142945}
 .owl{font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#142945}
 .mast{margin-bottom:14px;background:#132947;color:#fff;padding:24px 30px;border-radius:18px;display:flex;gap:20px;justify-content:space-between;align-items:center}
@@ -36,8 +77,8 @@ div[data-baseweb=select]>div{background:white;border:1px solid #d6deea;color:#14
 .mast a{color:#fff!important;display:inline-block;padding:9px 15px;border:1px solid #74859d;border-radius:20px;text-decoration:none;font-size:13px}
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .tile,.sheet{background:white;border:1px solid #e1e6ef;border-radius:15px;padding:16px}
-.tile{padding:16px 12px}.num{font-size:clamp(17px,1.55vw,24px);letter-spacing:-.6px;font-weight:680;line-height:1.6}
-.sheet{padding:20px 22px}.deck{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.tile{padding:16px 12px;min-width:0;overflow-wrap:anywhere}.num{font-size:clamp(16px,1.48vw,23px);letter-spacing:-.6px;font-weight:680;line-height:1.6}
+.sheet{padding:20px 22px;min-width:0}.deck{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
 .title{font-weight:680;font-size:17px;letter-spacing:-.35px;margin-bottom:2px}
 .chart{height:142px;align-items:end;display:flex;gap:10px;margin:18px 0 8px}
 .series{flex:1;min-width:0;text-align:center;font-size:12px;color:#435b75}
@@ -46,11 +87,11 @@ div[data-baseweb=select]>div{background:white;border:1px solid #d6deea;color:#14
 .line{display:grid;grid-template-columns:105px 1fr 87px;align-items:center;font-size:13px;gap:10px;margin:15px 0}
 .track{height:10px;border-radius:3px;background:#eff2f6}.track div{height:100%;border-radius:3px}
 .caption{margin:12px 0;font-size:13px;background:#e6f1f2;padding:12px 16px;border-radius:10px;color:#145954}
-.owl table{width:100%;border-collapse:collapse;font-size:13px}.owl td,.owl th{border:none!important;text-align:right!important;padding:10px 9px!important;white-space:nowrap}
+.owl td{color:#142945;background:transparent}.owl table{width:100%;border-collapse:collapse;font-size:13px}.owl td,.owl th{border:none!important;text-align:right!important;padding:10px 9px!important;white-space:nowrap}
 .owl td:first-child,.owl th:first-child{text-align:left!important}.owl th{color:#52657b;background:#f2f5f9}
 .owl tr+tr{border-top:1px solid #ecf0f4}.owl tr:hover{background:#eff9f7}
-@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}.deck{grid-template-columns:1fr}}
-@media(max-width:620px){.tiles{grid-template-columns:repeat(2,1fr)}.mast{flex-wrap:wrap;padding:18px}.block-container{padding:12px}.sheet{padding:14px}.line{grid-template-columns:80px 1fr 76px}.chart{gap:2px}.series{font-size:10px}}
+@media(max-width:1110px){.tiles{grid-template-columns:repeat(3,1fr)}.deck{grid-template-columns:1fr}}
+@media(max-width:650px){.tiles{grid-template-columns:repeat(2,1fr)}.mast{flex-wrap:wrap;padding:18px}.block-container{padding:12px}.sheet{padding:14px}.line{grid-template-columns:80px 1fr 76px}.chart{gap:2px}.series{font-size:10px}}
 </style>""")
 html("""<div class="owl mast"><div><div class="brand">ZIPPTO &nbsp; / &nbsp; FINANCE &amp; GROWTH</div>
 <div class="name">Night Owl</div><div class="sub">28 Sep – 22 Nov 2026 &nbsp; · &nbsp; Delivered orders &nbsp; · &nbsp; IST</div></div>

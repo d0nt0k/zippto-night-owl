@@ -21,6 +21,7 @@ with sync_playwright() as pw:
             print(m.type, m.text[:250], flush=True) if m.type == "error" else None
         ),
     )
+    page.set_default_timeout(10000)
     page.goto(sys.argv[1], wait_until="domcontentloaded")
     try:
         page.get_by_text("Night Owl", exact=True).first.wait_for(timeout=90000)
@@ -30,13 +31,15 @@ with sync_playwright() as pw:
         page.screenshot(path="/tmp/owl-screen.png", full_page=True)
     assert "29,343" in page.locator("body").inner_text()
     for i, label in enumerate(["Mumbai", "Day · 04–24", "W2 · 05 Oct", "Control"]):
-        page.locator('[data-baseweb="select"]').nth(i).click()
+        page.get_by_role("combobox").nth(i).click()
         page.get_by_role("option", name=label, exact=True).first.click()
         page.wait_for_timeout(750)
     page.get_by_text("Hour (IST)", exact=True).first.click()
     page.get_by_text("Hour (IST) detail", exact=True).wait_for()
     page.get_by_role("tab", name="Margin build-up").click()
     page.get_by_text("From basket to contribution", exact=True).wait_for()
+    page.get_by_role("tab", name="Experiment & forecast").click()
+    page.get_by_text("Four-week demand forecast", exact=True).wait_for()
     page.get_by_role("tab", name="Ask the data").click()
     page.get_by_role("textbox").last.fill("Night AOV by city")
     page.get_by_role("button", name="Ask", exact=True).click()
