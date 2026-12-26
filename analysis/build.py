@@ -109,9 +109,13 @@ if __name__ == "__main__":
     from experiment import analyze
 
     analyze(db)
-    from scenarios import project
+    from scenarios import payback, project
 
     project(db)
+    payback()
+    from pilot import plan
+
+    plan(db)
     from forecast import forecast
 
     forecast(db)

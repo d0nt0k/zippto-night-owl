@@ -32,3 +32,15 @@ a.selectbox[5].select("₹0 · Free")
 a.selectbox[6].select(2).run()
 assert not a.exception
 print("All store counts, both retention controls and fee change passed.")
+for prompt in ["Week 1 vs week 8 orders", "Repeat buyers by city", "Q12"]:
+    a.text_input[0].set_value(prompt)
+    a.button[0].click().run()
+    assert not a.exception
+    assert bool(a.session_state["history"][0][2]) == (prompt != "Q12")
+print("Contextual chart, comparison and reference history passed.")
+for name in ["Gurugram", "Hyderabad", "Mumbai"]:
+    a.selectbox[7].select(name).run()
+    assert not a.exception and any(
+        name + " peaks on" in row.value for row in a.markdown
+    )
+print("City-level weekday forecasts rendered.")

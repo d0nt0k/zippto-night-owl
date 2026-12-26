@@ -1,4 +1,100 @@
 {
+  "planning": {
+    "city": [
+      {
+        "city": "Bengaluru",
+        "current": 4800.580392156863,
+        "paid_early": 4759.027672425904,
+        "paid_late": 4793.352437140047,
+        "paid_cm_early": 42735.94851372388,
+        "paid_cm_late": 32694.255153251856,
+        "paid_weekday": 169.6047197640118,
+        "paid_weekend": 175.15725523247647,
+        "busiest": 5,
+        "peak": 175.66203118415507
+      },
+      {
+        "city": "Gurugram",
+        "current": 2543.9904761904763,
+        "paid_early": 2360.3625592417065,
+        "paid_late": 2366.3080568720384,
+        "paid_cm_early": -114122.41485150077,
+        "paid_cm_late": -112379.86044565559,
+        "paid_weekday": 85.31789099526067,
+        "paid_weekend": 82.49377962085308,
+        "busiest": 0,
+        "peak": 90.66883886255924
+      },
+      {
+        "city": "Hyderabad",
+        "current": 2429.0302521008402,
+        "paid_early": 2380.723130528009,
+        "paid_late": 2428.697400160815,
+        "paid_cm_early": -108946.31044706513,
+        "paid_cm_late": -101924.78834789601,
+        "paid_weekday": 88.45255963548645,
+        "paid_weekend": 82.45577593138569,
+        "busiest": 3,
+        "peak": 95.44880729027071
+      },
+      {
+        "city": "Mumbai",
+        "current": 4378.398879551821,
+        "paid_early": 4042.532779021427,
+        "paid_late": 4177.957627118644,
+        "paid_cm_early": -15019.506721905966,
+        "paid_cm_late": 8933.760859769736,
+        "paid_weekday": 150.180092740646,
+        "paid_weekend": 146.79447153821556,
+        "busiest": 1,
+        "peak": 162.71194435561242
+      }
+    ],
+    "city_day_mae": {
+      "Weekly level + weekday shares": 9.364673134738856,
+      "Flat 28-day mean": 10.390943877551019,
+      "Weekday mean": 11.058035714285714,
+      "Repeat last week": 12.053571428571429
+    },
+    "weekday_profile": {
+      "Bengaluru": {
+        "Monday": 172.12859952240484,
+        "Tuesday": 175.15725523247647,
+        "Wednesday": 173.13815142576203,
+        "Thursday": 160.01397668211828,
+        "Friday": 167.5856159572974,
+        "Saturday": 175.66203118415507,
+        "Sunday": 174.65247928079788
+      },
+      "Gurugram": {
+        "Monday": 90.66883886255924,
+        "Tuesday": 84.22788309636651,
+        "Wednesday": 81.75059241706161,
+        "Thursday": 85.21879936808847,
+        "Friday": 84.7233412322275,
+        "Saturday": 85.21879936808847,
+        "Sunday": 79.76875987361768
+      },
+      "Hyderabad": {
+        "Monday": 88.9522916108282,
+        "Tuesday": 82.45577593138569,
+        "Wednesday": 90.95121951219512,
+        "Thursday": 95.44880729027071,
+        "Friday": 84.45470383275261,
+        "Saturday": 79.95711605467703,
+        "Sunday": 84.95443580809435
+      },
+      "Mumbai": {
+        "Monday": 149.0683962264151,
+        "Tuesday": 162.71194435561242,
+        "Wednesday": 149.5737128237928,
+        "Thursday": 138.96206427886153,
+        "Friday": 150.58434601854813,
+        "Saturday": 157.15346178445796,
+        "Sunday": 136.43548129197313
+      }
+    }
+  },
   "full_horizon": {
     "Four-week mean": {
       "predicted": 15063.0,

@@ -7,7 +7,10 @@ python -m tests.independent
 python tests/empty_night.py
 python -m tests.cells
 python -m tests.chat
+python -m tests.comparisons
 python -m tests.scenarios
+python tests/payback.py
+python -m tests.pilot
 python tests/forecast.py
 python -m tests.controls
 python analysis/report.py

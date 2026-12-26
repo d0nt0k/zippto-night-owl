@@ -17,19 +17,24 @@ The experiment randomized the delivery fee. Free delivery raised night orders pe
 
 **Did people come back?** Among night buyers, 85.72% placed at least two orders. Across all assigned users, the waiver raised participation in both halves by 1.44 percentage points (95% CI 0.77 to 2.10). The final-week order gap was near zero. The study never observed customers after the waiver ended. [See all persistence measures](output/habit.csv).
 
-**Will restoring the fee suffice?** The [28-night scenarios](output/scenarios.csv) project a ₹172,677 loss with four stores per city at ₹25. With two stores and full savings, Gurugram needs to retain 88.7% of variable contribution and Hyderabad 82.7%. At 75% savings neither breaks even at full retention. The Store simulator lets you change these assumptions.
+**Will restoring the fee suffice?** The [28-night scenarios](output/scenarios.csv) project a ₹172,677 loss with four stores per city at ₹25. With two stores and full savings, Gurugram needs to retain 88.7% of variable contribution and Hyderabad 82.7%. At 75% savings neither breaks even at full retention. The Store simulator lets you change these assumptions. At 90% retention and full savings, both cities have positive point estimates but the 95% intervals include losses. These bounds reflect sampling uncertainty in the arm means at the selected settings.
+
+**Can repeat buying pay for the offer?** At ₹62.31 of recent paid contribution per order before stores, the free group would need 4,226 additional paid orders after withdrawal. A full rollout to 42,000 users would need 8,411. These are [break-even thresholds](output/payback.csv) assuming no added fixed costs or change in daytime demand. The trial ended before withdrawal.
+
+**How long should the pilot run?** Four weeks can test whether the smaller footprint is workable. Under historical variability, each service test has only 19–41% power to rule out the proposed harm limit if service holds steady. Keep current coverage when the result is inconclusive. See the [pilot design](PILOT.md) and [service calculations](output/pilot.csv).
 
 [![Night view of the Streamlit dashboard](output/dashboard.png)](https://zippto-night-owl-india.streamlit.app/)
 
 ## Explore the evidence
 
 - **Dashboard** — Select a city to see stores, then a week for hourly demand. The operating filters apply to order metrics and the margin calculation. The randomized readout always uses the full experiment. No sign-in or API key is needed.
-- **Ask the data** — enter Q1 to Q12 for the full business answers regardless of filters. For filtered questions, try “Which city has the worst night margin?”, “Week 8 lift”, “Night share by city” or “Paid forecast”. This is a rule-based question interpreter over precomputed results. Check the echoed scope. It supports one city, band, week and arm at a time. It does not execute user code.
+- **Ask the data** — enter Q1 to Q12 for the full business answers regardless of filters. For filtered questions, try “Which city has the worst night margin?”, “Week 8 lift”, “Night share by city” or “Paid forecast”. This is a rule-based question interpreter over precomputed results. Check the echoed scope. Compare one dimension at a time, such as “Week 1 vs week 8 orders” or “Control vs free orders per assigned user”. The most recent breakdown has a chart. “Refund rate” measures the refunded share of GMV per Q9. “What percentage of orders were refunded?” counts deliveries instead. The parser has a limited vocabulary. It does not execute user code.
 - **Cleaning** — [ledger](output/audit.json), [duplicate breakdown](output/duplicates.csv), [city mapping](output/cities.csv) and [SQL](sql/01_clean.sql). Of 3,702 duplicate rows across all statuses, 3,461 are non-test deliveries. UTC is counted before deduplication. Refunds follow the original purchase.
 - **Economics** — [calendar and margin logic](sql/02_margin.sql), [cost by city and band](output/economics.csv), [store-night checks](output/store_nights.csv) and [pricing scenarios](output/policy.csv). Night covers 00:00 inclusive to 04:00 exclusive IST. The cost sheet applies 22% to GMV less discounts and adds fees. Net GMV separately deducts refunds. A refund-adjusted sensitivity also loses money.
 - **Experiment** — [balance](output/balance.csv), [estimates](output/experiment.csv), [daytime comparison](output/cohorts.json) and [statistical code](analysis/experiment.py). All 42,000 assigned customers enter the analysis. Repeated orders are grouped by customer. The weekly analysis compares early and late outcomes within customer. Report pages 6–9 cover uncertainty and limitations.
 - **Forecast** — [ten rolling predictions per model](output/backtest.csv) and [four-week outlook](output/forecast.json). Only eight post-launch weeks exist. The 14,152-order forecast assumes unchanged policy. Scaling recent city-level control results instead gives 13,766 orders under a ₹25 fee. These projections use different methods. Their gap cannot isolate the fee effect. The only complete four-week backtest predicted 14,240 against 14,280 observed. It also informed model selection.
-- **AI use** — AI assisted in coding, analysis, writing and testing. Page 12 and the [AI judgment note](AI_JUDGMENT.md) trace a week-eight chat error from diagnosis to regression tests. The separate pandas check uses a different calculation path on the same source data.
+- **Staffing** — [28-day city plan](output/daily_plan.csv), [city-level pricing stability](output/city_forecast.csv) and [daily model errors](output/daily_backtest.csv). The last weekly level allocated with recent weekday and city shares averaged 9.36 orders of absolute error per city-night on the single four-week test. The ₹25 policy estimate uses control demand. Site-level numbers assume an even split.
+- **AI use** — AI assisted in coding, analysis, writing and testing. Page 14 and the [AI judgment note](AI_JUDGMENT.md) trace a week-eight chat error from diagnosis to regression tests. The separate pandas check uses a different calculation path on the same source data.
 
 ## How to read the report
 
@@ -40,8 +45,10 @@ The experiment randomized the delivery fee. Free delivery raised night orders pe
 | 4–5 | Eight-week pricing estimates and 28-night footprint scenarios |
 | 6–8 | Randomization, uncertainty, novelty and repeat behavior |
 | 9 | Daytime demand and four-week forecast |
-| 10–11 | All twelve answers alongside the executed queries |
-| 12 | AI judgment, corrected error and verification files |
+| 10 | City forecasts, paid scenarios and a city-night backtest |
+| 11 | Payback, conditional uncertainty and service-test precision |
+| 12–13 | All twelve answers alongside the executed queries |
+| 14 | AI judgment, corrected errors and verification files |
 
 The city-date cost ledger retains every enabled store bill even when no order can absorb it. For drill-down, an idle site's cost is shared over that city's other night orders on the same date. With zero city demand the ledger keeps the liability separately and unit margin is undefined. All 896 store-nights in v1.1 had deliveries.
 
@@ -67,7 +74,7 @@ bash verify.sh /path/to/1797833337810-zippto_night_owl_v1.1.zip
 
 The script executes DuckDB SQL, generates the tables and dashboard data, checks the 12 answers independently, simulates four empty-demand cases, independently recomputes all six KPIs across 405 filter combinations, tests Streamlit controls and checks the PDF. The report is written for this fixed v1.1 snapshot. Its narrative is specific to these verified results.
 
-With Chrome installed, run the following in the same environment to test the deployed app in fresh browser profiles. The tests check filters, drill-down, chat and tab contrast without hovering. To test a local instance, substitute its address for the live URL.
+With Chrome installed, run the following in the same environment to test the deployed app in fresh browser profiles. The tests check filters, drill-down, store uncertainty, city forecasts, chat comparisons and tab contrast without hovering. To test a local instance, substitute its address for the live URL.
 
 ~~~bash
 python tests/browser.py https://zippto-night-owl-india.streamlit.app/

@@ -15,3 +15,9 @@ Six of eight questions chosen to probe weaknesses produced a wrong scope, measur
 - A missing alias on two CSV reads caused DuckDB to reject the assignment join. The corrected pipeline checks unique IDs, 42,000 matched assignments and complete order coverage.
 - Exact raw duplicates alone would remove only 1,133 copies. The cleaning step canonicalizes cities and timestamps before comparing events, removing 3,702. An independent implementation uses one row per event ID and customer cities instead.
 - [Independent calculations](tests/independent.py) rebuild the twelve answers and cross-period measures from the supplied files. They check numeric consistency. They cannot validate the assumptions behind future demand, store savings or post-waiver behavior.
+
+## A second review caught unit errors
+
+Passing the first eight challenge prompts left gaps. Asked for the city with the most repeat buyers, the interpreter ranked rates and returned Mumbai at 85.96%. Bengaluru has the most repeat buyers at 2,655. Asked for the percentage of orders refunded, it used the Q9 definition of refunded GMV share. Using 1,357 refunded deliveries over 29,343 night orders gives 4.62%. Q9 remains 2.72% of gross GMV.
+
+The [expanded tests](tests/chat.py) distinguish these concepts, gross and net order value, discounts and time series. [Comparison checks](tests/comparisons.py) also reconcile 2,880 chart values to the operating cells. These are regression cases, not an independent accuracy benchmark. Charts reuse the answer calculations. A wrong interpretation can affect both, so check the unit and scope as well as the plot.

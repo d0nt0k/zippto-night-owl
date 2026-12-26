@@ -28,3 +28,16 @@ Complete and verify each item before starting the next. Publish the tested set t
 - [x] 8. Refine the memo, report, repository, submission text and interview preparation.
 
 The clean v1.1 rebuild reproduced the answer table, PDF, analysis tables and dashboard data byte for byte. The automated checks in [verify.sh](verify.sh) cover all twelve answers, the eight persistence outcomes, the fee scenarios, the forecast backtest, empty-night accounting and the six operating measures in every filter combination. The [browser](tests/browser.py) and [visibility](tests/visibility.py) checks run separately against a live URL.
+
+## Final judge review
+
+- [x] 1. Resolve counts, rates, amounts and ranking intent. Retest all judge prompts.
+- [x] 2. Add explicit comparisons and chart the same observations used in chat answers.
+- [x] 3. Propagate sampling uncertainty into the store simulator.
+- [x] 4. Quantify how many later paid orders would recover the waiver.
+- [x] 5. Check matched-night precision and plan the service tests.
+- [x] 6. Validate demand by city, day type and price scenario.
+- [x] 7. Update the executive decision and CFO memo with uncertainty and pilot rules.
+- [x] 8. Rebuild the report, submission materials and documentation. Verify the release candidate in a clean checkout.
+
+The final clean release check matched the generated artifacts byte for byte. It includes 2,880 chart values across 45 scopes, 7,272 conditional store scenarios, 12 payback targets, pilot power simulations, 112 city-date forecasts and 448 daily backtest rows. The hosted release is checked separately in signed-out browser sessions using the two commands in the README.

@@ -59,7 +59,10 @@ def forecast(db):
     scenarios = (
         pd.read_csv("output/scenarios.csv").groupby("arm")[["orders", "cm4"]].sum()
     )
+    from demand import planning
+
     info = {
+        "planning": planning(db, level),
         "full_horizon": full,
         "scenarios": scenarios.to_dict(orient="index"),
         "method": name,

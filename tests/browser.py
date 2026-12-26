@@ -48,10 +48,18 @@ with sync_playwright() as pw:
     app.get_by_text("Did customers come back?", exact=True).wait_for()
     page.wait_for_timeout(600)
     page.screenshot(path="/tmp/owl-experiment.png")
+    app.get_by_text(
+        "How much later habit would cover the waiver?", exact=True
+    ).first.wait_for()
+    app.get_by_text("4,226", exact=True).first.wait_for()
     app.get_by_text("-0.024", exact=True).first.wait_for()
     assert app.get_by_role("combobox").count() == 0
     app.get_by_role("tab", name="Store simulator").click()
+    app.get_by_text(
+        "Can a four-week pilot clear the service limits?", exact=True
+    ).first.wait_for()
     app.get_by_text("88.7%", exact=True).first.wait_for()
+    app.get_by_text("Break-even uncertain", exact=True).first.wait_for()
     page.wait_for_timeout(500)
     page.screenshot(path="/tmp/owl-simulator.png")
     app.get_by_role("combobox").last.click()
@@ -63,10 +71,27 @@ with sync_playwright() as pw:
     app.get_by_text("Backtest against weeks 5–8", exact=True).wait_for()
     page.wait_for_timeout(600)
     page.screenshot(path="/tmp/owl-outlook.png")
+    picker = app.get_by_role("combobox").first
+    picker.evaluate("el=>el.scrollIntoView({block:'center'})")
+    page.wait_for_timeout(500)
+    picker.click()
+    page.wait_for_timeout(500)
+    page.screenshot(path="/tmp/owl-pick.png")
+    print("Forecast options", app.get_by_role("option").all_inner_texts(), flush=True)
+    app.get_by_role("option", name="Hyderabad", exact=True).first.click()
+    app.get_by_text("Hyderabad peaks on Thursday", exact=False).first.wait_for()
+    app.get_by_text("9.36 orders", exact=True).first.wait_for()
     app.get_by_role("tab", name="Ask the data").click()
     app.get_by_role("textbox").last.fill("Night AOV by city")
     app.get_by_role("button", name="Ask", exact=True).click()
     app.get_by_text("All cities · Night · W2 · Control", exact=False).first.wait_for()
+    app.get_by_role("textbox").last.fill(
+        "All cities night orders week 1 vs week 8 both groups"
+    )
+    app.get_by_role("button", name="Ask", exact=True).click()
+    app.get_by_text("W8 minus W1 -408", exact=False).first.wait_for()
+    app.locator('[data-testid="stChatMessage"] .js-plotly-plot').first.wait_for()
+    page.screenshot(path="/tmp/owl-comparison.png")
     app.get_by_role("textbox").last.fill("Week 8 lift")
     app.get_by_role("button", name="Ask", exact=True).click()
     app.get_by_text("Mumbai · Night · W8 · Both arms", exact=False).first.wait_for()

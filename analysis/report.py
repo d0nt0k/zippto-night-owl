@@ -53,6 +53,12 @@ policy = rows("policy")
 meta = js("cohorts")
 fc = js("forecast")
 habit = rows("habit")
+recovery = rows("payback")
+base_case = recovery[1]
+design = rows("pilot")
+city_plan = fc["planning"]["city"]
+assert base_case["rollout_target"] == "8411" and base_case["treated_target"] == "4226"
+assert [round(float(r["power14"]) * 100) for r in design] == [41, 19, 25, 26]
 paid = {r["city"]: r for r in rows("scenarios") if r["arm"] == "control"}
 night, day = econ[:2]
 network = fc["scenarios"]["control"]
@@ -130,7 +136,7 @@ def page(num, section, title, deck):
     for x, t, u in [(305, "Live dashboard", url), (405, "SQL & evidence", repo)]:
         label(x, 812, t, 8.6, "B", teal)
         c.linkURL(u, (x, H - 816, x + 74, H - 800), relative=0)
-    label(556, 812, f"{num:02}   /   12", 9, "K", navy, True)
+    label(556, 812, f"{num:02}   /   14", 9, "K", navy, True)
 
 
 def head(y, txt):
@@ -187,7 +193,7 @@ page(
     1,
     "CFO memo   /   26 Dec 2026",
     "End the blanket fee waiver",
-    "Charge ₹25 at night. Keep Bengaluru open and review Mumbai after four weeks. Pilot fewer stores in Gurugram and Hyderabad only if coverage and staffing savings are feasible.",
+    "Restore ₹25 at night. Keep Bengaluru open and review Mumbai after four weeks. In Gurugram and Hyderabad, confirm staffing savings and coverage before testing two stores.",
 )
 box(39, 153, 517, 91, navy, 12)
 for x, v, t in [
@@ -207,8 +213,8 @@ for y, i, title, body in [
     (
         384,
         "2",
-        "The waiver buys orders at a loss",
-        "Free delivery lifted orders per assigned user by 14.85% and participation in both halves by 1.44 percentage points. Yet night contribution before stores fell ₹12.48 per assigned user (95% CI ₹10.80 to ₹14.16 lost). The order gap faded by week eight.",
+        "How many later orders would repay the waiver?",
+        f"Free delivery lifted orders per assigned user by 14.85% and participation in both halves by 1.44 percentage points. Night earnings before stores fell ₹12.48 per user. At ₹{float(base_case['unit_cm']):.2f} per paid order, a full rollout would need {int(base_case['rollout_target']):,} extra paid orders later to recover that loss. We have no withdrawal data.",
     ),
     (
         488,
@@ -223,16 +229,19 @@ for y, i, title, body in [
     assert para(y + 21, body, 73, 481, 10.9, 15.7) < y + 95
 note(
     585,
-    "Decision rule for the next four weeks",
-    "Randomize matched city-nights. Expand only if the lower 95% bound on incremental all-day contribution is positive. Proposed limits are a 2 percentage point decline in on-time delivery and a 0.5 point rise in refunded GMV share. Require positive absolute night contribution for permanent rollout.",
-    92,
+    "Use four weeks to check feasibility",
+    "Randomize matched nights at ₹25. Require positive night contribution and a positive lower 95% bound on incremental all-day contribution. Proposed limits allow on-time delivery to fall by 2 percentage points and refunded GMV share to rise by 0.5 points. Keep four stores if either limit cannot be ruled out.",
+    96,
 )
-head(710, "Risks to the decision")
-para(
-    732,
-    "The experiment tested price. Committed labor, lost coverage and slower routing could erase closure savings. Mumbai’s estimate spans a loss and a gain. No one was observed after withdrawal of the waiver, so lasting habit remains unproven.",
-    size=10.7,
-    lead=15,
+head(708, "Why expansion should wait")
+assert (
+    para(
+        730,
+        "At 90% retention and full savings, both two-store profit intervals include losses. Labor commitments or slower routing add downside. Four weeks give only 19–41% power per service test under historical variability. Plan a separate fixed-sample test. Mumbai’s paid estimate also spans zero.",
+        size=10.6,
+        lead=14.5,
+    )
+    < 790
 )
 end()
 
@@ -576,7 +585,7 @@ table(
 )
 para(
     641,
-    "Conversion means at least one delivered night order. Repeat means at least two. Both use all assigned users and changes in percentage points (pp). Orders per buyer is conditional on purchase. AOV is total GMV divided by orders. All monetary measures use INR.",
+    "Conversion and repeat require one and two night orders respectively, among all assigned users. Changes are percentage points (pp). The waiver can change who buys, so orders per buyer can reflect selection. AOV is GMV per order. Money is in INR.",
     size=10.4,
     lead=14.2,
 )
@@ -725,7 +734,7 @@ page(
     9,
     "08   /   Daytime demand and forecast",
     "No clear daytime payoff",
-    "Night buyers placed 3.439 day orders on average after launch. Other assigned users placed 3.437. This comparison includes zero-order customers but night buying is self-selected.",
+    f"Night buyers averaged 3.439 day orders versus 3.437 for others. The raw difference was {meta['raw_day_diff']:+.3f} (Welch 95% CI {meta['raw_day_lo']:+.3f} to {meta['raw_day_hi']:+.3f}). Buyers self-select. Both groups include users with zero day orders.",
 )
 table(
     148,
@@ -783,11 +792,185 @@ para(
 )
 end()
 
-for num, start, stop in [(10, 0, 6), (11, 6, 12)]:
+page(
+    10,
+    "09   /   Demand by city",
+    "Staffing at the proposed ₹25 fee",
+    "The current-mix plan allocates 14,152 orders by recent city and weekday shares. The ₹25 plan scales each city’s paid orders per assigned user over weeks 5–8. Both keep four stores open per city.",
+)
+head(159, "Four weeks of demand by market")
+names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+table(
+    176,
+    ["City", "Current mix", "Paid", "Mon–Fri", "Sat–Sun", "Peak", "Per site"],
+    [
+        [
+            r["city"],
+            f"{r['current']:,.1f}",
+            f"{r['paid_late']:,.1f}",
+            f"{r['paid_weekday']:.1f}",
+            f"{r['paid_weekend']:.1f}",
+            names[r["busiest"]],
+            f"{r['peak'] / 4:.1f}",
+        ]
+        for r in city_plan
+    ],
+    [93, 90, 75, 70, 70, 55, 64],
+    23,
+    9.5,
+)
+assert (
+    para(
+        312,
+        "First two numeric columns are 28-night totals. Mon–Fri and Sat–Sun are average orders per paid night. The last columns show the busiest projected weekday and its average per site under equal loads. Four observations per weekday give a rough guide. Check site capacity before assigning shifts.",
+        size=10.5,
+        lead=14.4,
+    )
+    < 373
+)
+head(384, "Can the weekly forecast guide daily staffing?")
+table(
+    401,
+    ["Allocation rule", "Error per city-night"],
+    [
+        [method, f"{score:.2f} orders"]
+        for method, score in sorted(
+            fc["planning"]["city_day_mae"].items(), key=lambda pair: pair[1]
+        )
+    ],
+    [339, 178],
+    22,
+    10,
+)
+assert (
+    para(
+        533,
+        "Train on weeks 1–4 and compare 112 predictions with actual city-night counts in weeks 5–8. The first rule applies week four’s network volume to city-by-weekday shares over the first four weeks. Mean absolute error gives each city-night equal weight. This one window also informed model choice.",
+        size=10.5,
+        lead=14.5,
+    )
+    < 597
+)
+head(610, "A separate stability check for the paid plan")
+early = sum(r["paid_early"] for r in city_plan)
+mumbai = next(r for r in city_plan if r["city"] == "Mumbai")
+assert (
+    para(
+        630,
+        f"Projecting control demand from weeks 1–4 gives {early:,.0f} orders versus {network['orders']:,.0f} from weeks 5–8. The earlier estimate was {1 - early / network['orders']:.1%} lower. Neither period observed a fully paid network. Restoring the fee could change shared capacity or customer behavior.",
+        size=10.6,
+        lead=14.5,
+    )
+    < 690
+)
+note(
+    696,
+    "Why Mumbai needs a review",
+    f"At the same fee and footprint, estimated four-week contribution moved from a loss of ₹{-mumbai['paid_cm_early']:,.0f} to a gain of ₹{mumbai['paid_cm_late']:,.0f}. The recent interval includes zero. Track actual staffing bills, paid demand and refunds before making a long-term commitment.",
+    82,
+)
+end()
+
+page(
+    11,
+    "10   /   Decision thresholds",
+    "What would change the decision?",
+    "Growth needs incremental paid orders after withdrawal. Operations needs savings that survive routing costs and a service test. Neither was observed in the eight-week price experiment.",
+)
+head(155, "How many additional paid orders would recover the loss?")
+table(
+    172,
+    ["Unit CM", "Extra / user", "Free group · 21,098", "Full rollout · 42,000"],
+    [
+        [
+            f"₹{float(r['unit_cm']):.2f}",
+            f"{float(r['extra_per_user']):.3f}",
+            f"{int(r['treated_target']):,}",
+            f"{int(r['rollout_target']):,}",
+        ]
+        for r in recovery[:3]
+    ],
+    [85, 96, 165, 171],
+    21,
+    10,
+)
+assert (
+    para(
+        275,
+        f"Divide the ₹12.48 night loss per assigned user by paid variable CM per order. The middle row uses the projected paid totals on page 5. Other rows vary unit CM by ±20%. Round total orders up using full precision. Assume no new fixed costs or lost day sales. Crediting the uncertain daytime gain instead gives {int(recovery[4]['rollout_target']):,} orders for a full rollout.",
+        size=10.4,
+        lead=14.2,
+    )
+    < 339
+)
+head(352, "Two sites at 90% retention and full savings")
+table(
+    368,
+    ["City", "28-night CM", "Conditional 95% interval", "Savings needed"],
+    [
+        [
+            r["city"],
+            f"{float(r['pilot_cm']):,.0f}",
+            f"{float(r['pilot_lo']):,.0f} to {float(r['pilot_hi']):,.0f}",
+            f"{float(r['pilot_savings']):.1%}",
+        ]
+        for r in (g, h)
+    ],
+    [105, 103, 180, 129],
+    22,
+    9.7,
+)
+assert (
+    para(
+        453,
+        "Figures in INR. Multiply the bounds on variable earnings by 90% and deduct ₹128,800. Only sampling error is included. The last column gives the share of closed-store bills that must be avoidable. Both cities could still lose money.",
+        size=10.4,
+        lead=14.1,
+    )
+    < 498
+)
+head(513, "Can four weeks rule out service harm?")
+table(
+    527,
+    ["City", "Harm", "Limit", "Margin", "Power", "Pairs at 90%"],
+    [
+        [
+            r["city"],
+            "On-time drop" if r["measure"] == "ontime" else "Refund share rise",
+            r["limit"] + " pp",
+            f"{float(r['margin14']):.2f} pp",
+            f"{float(r['power14']):.1%}",
+            r["pairs90"],
+        ]
+        for r in design
+    ],
+    [89, 115, 65, 74, 72, 102],
+    20,
+    9.2,
+    2,
+)
+assert (
+    para(
+        645,
+        "Use historical variation from 28 weekday-matched pairs per city. For 14 pilot pairs, report one-sided 95% t margins. Power assumes zero true harm and independent normal differences. Sample sizes target 90% per test in whole weekday blocks. Future variance may differ.",
+        size=10.35,
+        lead=14,
+    )
+    < 693
+)
+note(
+    697,
+    "Set the decision rule before the confirmatory test",
+    "Require both upper harm bounds below their limits. If inconclusive, retain coverage. Use pilot variance and the minimum worthwhile profit gain to size a separate fixed-sample test. See PILOT.md for the full design and stopping rules.",
+    81,
+)
+end()
+
+for num, start, stop in [(12, 0, 6), (13, 6, 12)]:
     page(
         num,
-        "09   /   SQL answer table   •   " + str(num - 9) + " of 2",
-        "Business questions " + ("1 to 6" if num == 10 else "7 to 12"),
+        "11   /   SQL answer table   •   " + str(num - 11) + " of 2",
+        "Business questions " + ("1 to 6" if num == 12 else "7 to 12"),
         "DuckDB queries run after 01_clean.sql and 02_margin.sql. Launched contains delivered orders from 28 September onward. Raw retains all source rows. Results use unrounded inputs.",
     )
     y = 149
@@ -800,7 +983,7 @@ for num, start, stop in [(10, 0, 6), (11, 6, 12)]:
         if q == 12:
             result = result.replace("lift_pct", "lift") + "%"
         height = 55 + len(sql) * 11.4 + result.count("\n") * 13
-        if num == 10:
+        if num == 12:
             height += 2
         else:
             height -= 3
@@ -820,7 +1003,7 @@ for num, start, stop in [(10, 0, 6), (11, 6, 12)]:
             )
         y += height + 9
     print("answers end", y)
-    if num == 10:
+    if num == 12:
         note(
             y + 4,
             "On-time service depends on the promise",
@@ -837,8 +1020,8 @@ for num, start, stop in [(10, 0, 6), (11, 6, 12)]:
     end()
 
 page(
-    12,
-    "10   /   AI judgment and verification",
+    14,
+    "12   /   AI judgment and verification",
     "What was checked, and what failed",
     "Generative AI assisted with data profiling, SQL, statistical code, the dashboard, report drafting and test design. The files below expose both the calculations and the checks.",
 )
@@ -865,7 +1048,7 @@ head(321, "Cross-checking the analysis")
 assert (
     para(
         342,
-        "AI also omitted aliases on two file reads. DuckDB rejected the join. Explicit aliases and uniqueness checks protect the assignment count. A separate pandas calculation uses event IDs, timezone offsets and customer cities to reproduce all 12 answers.",
+        "Fresh prompts caught another error. The chat returned 2.72% of GMV for the share of refunded orders. Counting deliveries gives 1,357 / 29,343 = 4.62%. Both measures now have separate tests. Independent pandas calculations reproduce all 12 answers.",
         size=10.6,
         lead=13.6,
     )
@@ -893,7 +1076,7 @@ table(
 head(647, "Using the dashboard")
 para(
     668,
-    "Select a city, hour band, launch week and group. Open the store or hour breakdown. Repeat is recalculated within each selection. The experiment tab stays at network scope. Ask the data uses a fixed set of metric rules and reports its scope. It cannot run arbitrary SQL or infer causality.",
+    "Select a city, hour band, launch week and group. Open the store or hour breakdown. Repeat is recalculated within each selection. Experiment keeps network scope. Ask the data uses fixed rules. Compare two cities or enter Q1 to Q12 for full-scope answers. Check the displayed units and filters for unfamiliar wording.",
     size=10.5,
     lead=14.7,
 )

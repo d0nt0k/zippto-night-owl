@@ -67,7 +67,7 @@ def export(db):
         bundle[name] = json.loads(Path("output/" + name + ".json").read_text())
     import csv
 
-    for name in ["experiment", "policy", "habit", "scenarios"]:
+    for name in ["experiment", "policy", "habit", "scenarios", "payback", "pilot"]:
         with open("output/" + name + ".csv") as file:
             bundle[name] = list(csv.DictReader(file))
     Path("data/cube.json").write_text(

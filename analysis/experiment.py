@@ -181,7 +181,13 @@ def analyze(db):
         / (len(T) - X.shape[1])
     )
     half = 1.96 * np.sqrt(cov[1, 1])
+    # Descriptive difference in user means with a Welch interval, including zero orders.
+    left, right = post[n > 0], post[n == 0]
+    day_gap = stats.ttest_ind(left, right, equal_var=False).confidence_interval()
     meta.update(
+        raw_day_diff=left.mean() - right.mean(),
+        raw_day_lo=day_gap.low,
+        raw_day_hi=day_gap.high,
         day_buyer=post[n > 0].mean(),
         day_other=post[n == 0].mean(),
         pre_buyer=pre[n > 0].mean(),

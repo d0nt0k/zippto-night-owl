@@ -26,3 +26,40 @@ for name, k in [("Last week", 1), ("Two-week mean", 2), ("Four-week mean", 4)]:
 assert f["full_horizon"]["Last week"]["error"] == -40
 assert f["point"] * 4 == 14152 and f["mae"][f["method"]] == 45.4
 print(f["full_horizon"])
+
+plan = pd.read_csv("output/daily_plan.csv", parse_dates=["date"])
+cities = pd.read_csv("output/city_forecast.csv").set_index("city")
+results = pd.read_csv("output/daily_backtest.csv", parse_dates=["date"])
+assert (
+    len(plan) == 112
+    and len(results) == 448
+    and not plan.duplicated(["date", "city"]).any()
+)
+assert results.date.max() < plan.date.min()
+assert plan.date.min() == pd.Timestamp(
+    "2026-11-23"
+) and plan.date.max() == pd.Timestamp("2026-12-20")
+assert (plan.date.dt.day_name() == plan.weekday).all() and (
+    plan.weekend == (plan.date.dt.weekday >= 5)
+).all()
+np.testing.assert_allclose(
+    plan.groupby(plan.date.dt.isocalendar().week).current.sum(), 3538
+)
+np.testing.assert_allclose(plan.groupby("city").all_paid.sum(), cities.paid_late)
+np.testing.assert_allclose(plan.groupby("city").current.sum(), cities.current)
+np.testing.assert_allclose(plan.groupby("city").paid_per_store.max(), cities.peak / 4)
+for weekend, key in [(True, "paid_weekend"), (False, "paid_weekday")]:
+    np.testing.assert_allclose(
+        plan[plan.weekend == weekend].groupby("city").all_paid.mean(), cities[key]
+    )
+np.testing.assert_allclose(
+    [cities.paid_early.sum(), cities.paid_late.sum()], [13542.64614, 13766.31552]
+)
+for name, group in results.groupby("method"):
+    assert len(group) == 112 and group.actual.sum() == 14280
+    np.testing.assert_allclose(
+        group.absolute_error, abs(group.prediction - group.actual), atol=1e-7
+    )
+    assert np.isclose(group.absolute_error.mean(), f["planning"]["city_day_mae"][name])
+assert round(min(f["planning"]["city_day_mae"].values()), 2) == 9.36
+print("112 planning rows, 448 backtest rows and paid scenario stability matched.")

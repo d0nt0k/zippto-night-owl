@@ -203,6 +203,10 @@ with drill:
     html(
         f"""<div class="owl caption">Each order contributes <b>{money(base)}</b> before store costs. After <b>{money(m["Stores"] / n)}</b> per order in fixed costs, the selected orders contribute <b>{money(m["Total"])}</b> in total.</div>"""
     )
+    if s == ["*", "Night", "*", "*"]:
+        target = int(data["payback"][1]["rollout_target"])
+        html(f"""<div class="owl sheet"><div class="title">Restore ₹25 at night. Test coverage before closing stores.</div>
+        <div class="sub">A full waiver would need <b>{target:,} extra paid orders</b> after withdrawal to recover the estimated night loss at recent unit margins. See Experiment for payback and Store simulator for the risk of a two-store pilot.</div></div>""")
     trend = split(data, s, 2)
     if len(trend) == 1:
         trend = split(data, s, "hr")
@@ -287,7 +291,7 @@ with bridge:
     )
 
 
-def chart(fig, ytitle, height=315):
+def chart(fig, ytitle, height=315, key=None):
     fig.update_layout(
         height=height,
         margin={"l": 82, "r": 29, "t": 22, "b": 64},
@@ -307,7 +311,7 @@ def chart(fig, ytitle, height=315):
         zerolinecolor="#556680",
         fixedrange=True,
     )
-    st.plotly_chart(fig, theme=None, config={"displayModeBar": False})
+    st.plotly_chart(fig, key=key, theme=None, config={"displayModeBar": False})
 
 
 def estimates(title, note, rows, scale=1):
@@ -378,13 +382,39 @@ with trial:
     caption(
         f"Among {c['buyers']:,} night buyers, {c['repeat']:,} bought at least twice and {c['both_halves']:,} ordered in both halves. The fee waiver remained in place, so persistence after withdrawal is unknown."
     )
+    recovery = data["payback"]
+    central = recovery[1]
+    html(
+        table(
+            "How much later habit would cover the waiver?",
+            f"The estimated night loss of {money(float(central['loss_per_user']))} per assigned user divided by future contribution per paid order gives the extra orders needed per user. Counts round up using full precision.",
+            [
+                "Future unit CM",
+                "Extra per user",
+                "Free group · 21,098",
+                "Full rollout · 42,000",
+            ],
+            [
+                [
+                    money(float(r["unit_cm"])),
+                    f"{float(r['extra_per_user']):.3f}",
+                    f"{int(r['treated_target']):,}",
+                    f"{int(r['rollout_target']):,}",
+                ]
+                for r in recovery[:3]
+            ],
+        )
+    )
+    caption(
+        f"The middle row uses recent paid city projections. The others change unit CM by ±20%. Count only extra paid orders after withdrawal, holding fixed costs and daytime sales constant. Giving credit for the uncertain trial-period daytime gain instead lowers the full-rollout target to {int(recovery[4]['rollout_target']):,}. These are thresholds. No post-waiver outcomes were observed."
+    )
     estimates(
         "Eight-week fee experiment",
-        "Night measures unless labeled day or all. Currency in ₹. CM includes allocated overhead. Variable CM excludes stores. Orders per buyer conditions on a purchase. Conversion and repeat differences are percentage points.",
+        "Night measures unless labeled day or all. Currency in ₹. CM includes allocated overhead. Variable CM excludes stores. The waiver can change who buys, so changes in orders per buyer can reflect buyer composition. Conversion and repeat differences are percentage points.",
         ex[:11],
     )
     caption(
-        f"Day orders per user averaged {c['day_buyer']:.3f} for night buyers and {c['day_other']:.3f} for others. Adjusted association {c['adjusted']:+.3f} (95% CI {c['adj_lo']:.3f} to {c['adj_hi']:.3f}). Buyers self-select. See the report for controls and randomization checks."
+        f"Day orders per user averaged {c['day_buyer']:.3f} for night buyers and {c['day_other']:.3f} for others. Raw difference {c['raw_day_diff']:+.3f} (95% CI {c['raw_day_lo']:+.3f} to {c['raw_day_hi']:+.3f}). Adjusted association {c['adjusted']:+.3f} (95% CI {c['adj_lo']:.3f} to {c['adj_hi']:.3f}). Buyers self-select. See the report for controls and randomization checks."
     )
 with simulator:
     lead(
@@ -415,7 +445,17 @@ with simulator:
     )
     test = simulate(row, count, keep, save)
     threshold = test["threshold"]
-    status = "Covers costs" if test["cm"] >= 0 else "Below break-even"
+    status = test["status"]
+    tone = (
+        ("#fff3d8", "#7b4809")
+        if test["lo"] <= 0 <= test["hi"]
+        else ("#fceae5", "#913328")
+        if test["hi"] < 0
+        else ("#e6f1f2", "#145954")
+    )
+    html(f"""<div class="owl caption" style="background:{tone[0]};color:{tone[1]}">
+    <b>{status}</b> &nbsp; · &nbsp; Conditional 95% interval &nbsp; <b>{money(test["lo"])} to {money(test["hi"])}</b><br>
+    Sampling uncertainty in the assigned-user mean only. Future routing, retention and labor costs may differ.</div>""")
     html(
         '<div class="owl tiles pilot">'
         + tile("Four-store CM", money(float(row["cm4"])))
@@ -425,7 +465,7 @@ with simulator:
         + "</div>"
     )
     html(
-        f'<div class="owl caption"><b>{status}.</b> {money(float(row["variable"]) * keep)} in retained contribution less {money(test["bill"])} in store costs. '
+        f'<div class="owl caption">{money(float(row["variable"]) * keep)} in retained contribution less {money(test["bill"])} in store costs. '
         + (
             "Even full retention would leave a loss."
             if threshold > 1
@@ -434,10 +474,26 @@ with simulator:
         + "</div>"
     )
     if count < 4:
+        need = test["savings_needed"]
+        caption(
+            f"At {keep:.0%} retention the city needs to save {need:.1%} of closed-site costs to break even."
+            + (" This exceeds the maximum possible savings." if need > 1 else "")
+        )
+        curve = [simulate(row, count, i / 100, save) for i in range(101)]
         fig = go.Figure()
+        for bound in ["lo", "hi"]:
+            fig.add_scatter(
+                x=list(range(101)),
+                y=[r[bound] for r in curve],
+                line={"width": 0},
+                fill="tonexty" if bound == "hi" else None,
+                fillcolor="rgba(8,118,108,0.16)",
+                hoverinfo="skip",
+                showlegend=False,
+            )
         fig.add_scatter(
             x=list(range(101)),
-            y=[simulate(row, count, i / 100, save)["cm"] for i in range(101)],
+            y=[r["cm"] for r in curve],
             line_color="#08766c",
             name=f"{count} stores",
             hovertemplate="₹%{y:,.0f}<extra></extra>",
@@ -452,9 +508,9 @@ with simulator:
             hovertemplate="₹%{y:,.0f}<extra></extra>",
         )
         fig.update_xaxes(ticksuffix="%", title="Retained")
-        chart(fig, "28-night contribution (₹)", 280)
+        chart(fig, "28-night contribution (₹)", 330)
         caption(
-            "Dotted line shows the four-store benchmark. Each closed site can save at most ₹64,400 in 28 nights."
+            "Shading shows pointwise 95% intervals. The dotted line is the four-store benchmark. Each closed site can save at most ₹64,400 in 28 nights."
         )
     html(
         table(
@@ -477,6 +533,36 @@ with simulator:
     )
     caption(
         "A smaller footprint was never randomized. Confirm capacity and avoidable costs first. Proposed pilot limits are a 2 pp decline in on-time delivery and a 0.5 pp rise in refunded GMV share."
+    )
+    html(
+        table(
+            "Can a four-week pilot clear the service limits?",
+            "Both proposed cities · 14 matched pairs per city in four weeks. Power is the chance of ruling out the maximum harm if true harm is zero. Each service test uses a one-sided 95% upper bound.",
+            [
+                "City",
+                "Service risk",
+                "Limit",
+                "4-week margin",
+                "Power",
+                "Pairs for 90%",
+                "Weeks",
+            ],
+            [
+                [
+                    r["city"],
+                    "On-time drop" if r["measure"] == "ontime" else "Refund share rise",
+                    f"{r['limit']} pp",
+                    f"{float(r['margin14']):.2f} pp",
+                    f"{float(r['power14']):.1%}",
+                    r["pairs90"],
+                    r["weeks90"],
+                ]
+                for r in data["pilot"]
+            ],
+        )
+    )
+    caption(
+        "Planning estimates assume independent paired differences with historical variability. Four weeks can assess feasibility. If either bound exceeds its limit or results are inconclusive, keep four stores. Recheck sample size under paid service before a separate fixed-length test."
     )
 with outlook:
     fc = data["forecast"]
@@ -562,13 +648,97 @@ with outlook:
     caption(
         "¹ Mean absolute weekly error within the sole four-week window. The same observations informed model selection. Performance on a future month is uncertain."
     )
-with chat:
-    linked()
+    plan = fc["planning"]
+    markets = plan["city"]
+    html(
+        table(
+            "28-night city plan",
+            "Current mix allocates the network forecast by recent city and weekday shares. The paid scenario uses control orders per assigned user. Weekday and weekend columns are orders per night at ₹25.",
+            ["City", "Current mix", "All ₹25", "Mon–Fri", "Sat–Sun", "Peak / store"],
+            [
+                [
+                    r["city"],
+                    f"{r['current']:,.1f}",
+                    f"{r['paid_late']:,.1f}",
+                    f"{r['paid_weekday']:.1f}",
+                    f"{r['paid_weekend']:.1f}",
+                    f"{r['peak'] / 4:.1f}",
+                ]
+                for r in markets
+            ],
+        )
+    )
+    chosen = st.selectbox("Paid demand by weekday", OPTIONS[0][1:], key="city_plan")
+    names = [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+    ]
+    weekpath = [plan["weekday_profile"][chosen][n] for n in names]
+    fig = go.Figure(
+        go.Bar(
+            x=[n[:3] for n in names],
+            y=weekpath,
+            marker_color=["#16776e"] * 5 + ["#445c89"] * 2,
+            text=[f"{v:.1f}" for v in weekpath],
+            textposition="outside",
+            cliponaxis=False,
+            hovertemplate="%{y:,.1f} orders<extra></extra>",
+        )
+    )
+    fig.update_yaxes(range=[0, 1.22 * max(weekpath)])
+    chart(fig, "Paid orders per night", 270)
     caption(
-        "A rule-based chat for the published metrics. Questions inherit filters unless you name another scope. Try “Which city has the worst night margin?” or “Week 8 lift”. Lift compares both night groups. Forecasts always cover the whole network."
+        f"{chosen} peaks on {names[weekpath.index(max(weekpath))]} at {max(weekpath):.1f} orders, or {max(weekpath) / 4:.1f} per site if split evenly across four stores. The dark bars mark weekends. Four recent observations per weekday give a rough staffing guide. Actual site loads will vary."
+    )
+    html(
+        table(
+            "How stable was the ₹25 projection?",
+            "Apply the same scaling to the original control group in each half. Totals include all four stores in each city. No period observed universal paid service.",
+            ["City", "W1–4 orders", "W5–8 orders", "W1–4 CM", "W5–8 CM"],
+            [
+                [
+                    r["city"],
+                    f"{r['paid_early']:,.0f}",
+                    f"{r['paid_late']:,.0f}",
+                    money(r["paid_cm_early"]),
+                    money(r["paid_cm_late"]),
+                ]
+                for r in markets
+            ],
+        )
     )
     caption(
-        "Enter Q1 to Q12 for the full business answers, regardless of filters. Try “Who ordered in both halves?” for the network repeat comparison."
+        f"Using the first four weeks gives {sum(r['paid_early'] for r in markets):,.0f} paid orders, 1.6% below the later estimate of {paid:,.0f}. Mumbai changed sign. Check its local economics before committing."
+    )
+    html(
+        table(
+            "Daily allocation backtest",
+            "Train on weeks 1–4. Test on 112 city-dates in weeks 5–8. Each city-date counts equally. This is the same single test window as the weekly comparison.",
+            ["Demand rule", "Mean absolute error per city-night"],
+            [
+                [name, f"{err:.2f} orders"]
+                for name, err in sorted(
+                    plan["city_day_mae"].items(), key=lambda pair: pair[1]
+                )
+            ],
+        )
+    )
+    caption(
+        "The first rule scales the previous week’s network volume using four weeks of city and weekday shares. Demand shocks and holiday effects are unknown."
+    )
+with chat:
+    linked()
+    lead(
+        "Ask one measure at a time",
+        "Try “Day vs night AOV”, “Night orders by week” or “Which city has the most repeat buyers?” The latest breakdown includes a chart. Differences in rates use percentage points (pp).",
+    )
+    caption(
+        "This rule-based chat inherits the filters above. Lift compares both night groups. Forecasts use the network unless you name a city. Enter Q1 to Q12 for unfiltered business answers."
     )
     if "history" not in st.session_state:
         st.session_state.history = []
@@ -579,9 +749,30 @@ with chat:
         )
         sent = st.form_submit_button("Ask")
     if sent and q.strip():
-        st.session_state.history = [(q, ask(data, s, q))] + st.session_state.history[:4]
-    for prompt, response in st.session_state.history[:5]:
+        graph = {}
+        answer = ask(data, s, q, graph)
+        st.session_state.history = [(q, answer, graph)] + st.session_state.history[:4]
+    for i, item in enumerate(st.session_state.history[:5]):
+        prompt, response, *extra = item
         with st.chat_message("user"):
             st.text(prompt)
         with st.chat_message("assistant"):
             st.text(response)
+            if extra and extra[0] and i == 0:
+                graph = extra[0]
+                fig = go.Figure()
+                if graph["trend"]:
+                    fig.add_scatter(
+                        x=graph["labels"],
+                        y=graph["values"],
+                        mode="lines+markers",
+                        line_color="#08766c",
+                    )
+                else:
+                    fig.add_bar(
+                        x=graph["labels"],
+                        y=graph["values"],
+                        marker_color=[color(v) for v in graph["values"]],
+                    )
+                caption(graph["title"])
+                chart(fig, "", 300, key="answer_chart")
