@@ -2,7 +2,7 @@
 
 **End the blanket fee waiver.** Night delivery lost ₹631,513 over eight weeks. Charging ₹25 looks viable in Bengaluru, while Gurugram and Hyderabad need a lower cost of staying open.
 
-[Run the Streamlit dashboard](#run-locally) · [Read the report and CFO memo](https://github.com/d0nt0k/zippto-night-owl/blob/main/output/pdf/Night-Owl.pdf) · [See all 12 answers and SQL](ANSWERS.md)
+[Open the live Streamlit dashboard](https://zippto-night-owl-india.streamlit.app/) · [Read the report and CFO memo](https://github.com/d0nt0k/zippto-night-owl/blob/main/output/pdf/Night-Owl.pdf) · [See all 12 answers and SQL](ANSWERS.md)
 
 | Since 28 September 2026 | Night | Day |
 |---|---:|---:|
@@ -15,7 +15,7 @@
 
 The experiment randomized the delivery fee. Free delivery raised night orders per assigned customer by **14.85%** (95% CI 10.09% to 19.83%) and cost **₹12.48** per assigned user in variable contribution. The increase in conversion was inconclusive. The experiment cannot establish what would happen if a store closed.
 
-![Night view of the Streamlit dashboard](output/dashboard.png)
+[![Night view of the Streamlit dashboard](output/dashboard.png)](https://zippto-night-owl-india.streamlit.app/)
 
 ## Explore the evidence
 
@@ -49,9 +49,9 @@ bash verify.sh /path/to/1797833337810-zippto_night_owl_v1.1.zip
 
 The script executes DuckDB SQL, generates the tables and dashboard data, checks the 12 answers independently, simulates an empty store-night, reconciles 405 filter combinations, tests Streamlit controls and checks the PDF. The report is written for this fixed v1.1 snapshot. Its narrative is specific to these verified results.
 
-With Chrome installed and Streamlit running, use a second terminal in the same environment to exercise filters, check unhovered label contrast and test all four tabs at desktop and phone widths.
+With Chrome installed, run the following in the same environment to test the deployed app in fresh browser profiles. The tests check filters, drill-down, chat and tab contrast without hovering. To test a local instance, substitute its address for the live URL.
 
 ~~~bash
-python tests/browser.py http://localhost:8501/
-python tests/visibility.py http://localhost:8501/
+python tests/browser.py https://zippto-night-owl-india.streamlit.app/
+python tests/visibility.py https://zippto-night-owl-india.streamlit.app/
 ~~~

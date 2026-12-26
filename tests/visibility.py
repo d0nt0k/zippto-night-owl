@@ -24,11 +24,11 @@ def measure(tab):
     }""")
 
 
-def check(page, width):
+def check(page, app, width):
     page.set_viewport_size({"width": width, "height": 950})
     page.mouse.move(1, 1)
     page.wait_for_timeout(400)
-    tabs = page.get_by_role("tab")
+    tabs = app.get_by_role("tab")
     assert tabs.count() == 4
     for t in tabs.all():
         name, fg, bg, left, right, w, h = measure(t)
@@ -44,15 +44,20 @@ with sync_playwright() as pw:
         page = browser.new_page(
             color_scheme=theme, viewport={"width": 1440, "height": 1040}
         )
-        page.goto(sys.argv[1], wait_until="domcontentloaded")
-        page.get_by_text("29,343", exact=True).first.wait_for(timeout=90000)
+        page.goto(sys.argv[1], wait_until="domcontentloaded", timeout=60000)
+        app = (
+            page.frame_locator('iframe[title="streamlitApp"]')
+            if ".streamlit.app" in sys.argv[1]
+            else page
+        )
+        app.get_by_text("29,343", exact=True).first.wait_for(timeout=90000)
         page.wait_for_timeout(750)
         page.screenshot(path=f"/tmp/owl-{theme}-desktop.png", full_page=True)
-        check(page, 1440)
+        check(page, app, 1440)
         for width in [390, 320, 768]:
-            check(page, width)
+            check(page, app, width)
             if width == 390:
-                page.get_by_role("tablist").first.screenshot(
+                app.get_by_role("tablist").first.screenshot(
                     path=f"/tmp/owl-{theme}-tabs.png"
                 )
         for name, expected in [
@@ -61,8 +66,8 @@ with sync_playwright() as pw:
             ("Ask the data", "Ask"),
             ("Explore orders", "Break down by"),
         ]:
-            page.get_by_role("tab", name=name).click()
-            page.get_by_text(expected, exact=True).first.wait_for()
-            check(page, 768)
+            app.get_by_role("tab", name=name).click()
+            app.get_by_text(expected, exact=True).first.wait_for()
+            check(page, app, 768)
         page.close()
     browser.close()

@@ -34,7 +34,7 @@ red = "#B0402B"
 gray = "#4D6178"
 light = "#F1F5F9"
 white = "#FFFFFF"
-url = "https://github.com/d0nt0k/zippto-night-owl#run-locally"
+url = "https://zippto-night-owl-india.streamlit.app/"
 repo = "https://github.com/d0nt0k/zippto-night-owl"
 
 
@@ -87,7 +87,7 @@ def page(num, section, title, deck):
     assert para(110, deck, size=11.4, lead=15.6) < 154
     box(39, 792, 517, 1, "#DCE3ED")
     label(39, 812, "Zippto v1.1    /    INR    /    IST", 8.6, "B", gray)
-    for x, t, u in [(305, "Run dashboard", url), (405, "SQL & evidence", repo)]:
+    for x, t, u in [(305, "Live dashboard", url), (405, "SQL & evidence", repo)]:
         label(x, 812, t, 8.6, "B", teal)
         c.linkURL(u, (x, H - 816, x + 74, H - 800), relative=0)
     label(556, 812, f"{num:02}   /   10", 9, "K", navy, True)
