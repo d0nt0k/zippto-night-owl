@@ -1,0 +1,692 @@
+"""Render the submission from the verified v1.1 outputs. Coordinates in points from top."""
+
+import csv
+import json
+from pathlib import Path
+
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.utils import simpleSplit
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen.canvas import Canvas
+
+W, H = A4
+for f, name in [("R", "Regular"), ("B", "Bold"), ("K", "Heavy")]:
+    pdfmetrics.registerFont(
+        TTFont(f, "/usr/share/fonts/truetype/lato/Lato-" + name + ".ttf")
+    )
+pdfmetrics.registerFont(
+    TTFont("Mono", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf")
+)
+import os
+
+os.environ["SOURCE_DATE_EPOCH"] = "1798243200"
+c = Canvas("output/pdf/Night-Owl.pdf", pagesize=A4, invariant=1)
+c.setCreator("Night Owl analysis pipeline")
+c.setSubject("India AI Open | Eight weeks of delivery economics and experiment results")
+c.setTitle("Night Owl | The cost of free delivery")
+c.setAuthor("Zippto Night Owl analysis")
+navy = "#142A48"
+teal = "#006D67"
+mint = "#DDF3EE"
+red = "#B0402B"
+gray = "#4D6178"
+light = "#F1F5F9"
+white = "#FFFFFF"
+url = "https://d0nt0k.github.io/zippto-night-owl/"
+repo = "https://github.com/d0nt0k/zippto-night-owl"
+
+
+def js(name):
+    return json.loads(Path("output/" + name + ".json").read_text())
+
+
+def rows(name):
+    return list(csv.DictReader(open("output/" + name + ".csv")))
+
+
+answers = js("answers")
+econ = rows("economics")
+ex = rows("experiment")
+policy = rows("policy")
+meta = js("cohorts")
+fc = js("forecast")
+
+
+def label(x, y, txt, size=10, font="R", col=navy, right=False, limit=None):
+    txt = str(txt)
+    width = pdfmetrics.stringWidth(txt, font, size)
+    if limit and width > limit:
+        print("width", round(width), limit, txt)
+    assert x + (-width if right else width) <= W - 20, (txt, x, width)
+    c.setFillColor(HexColor(col))
+    c.setFont(font, size)
+    (c.drawRightString if right else c.drawString)(x, H - y, txt)
+
+
+def box(x, y, w, h, col, r=0):
+    c.setFillColor(HexColor(col))
+    c.roundRect(x, H - y - h, w, h, r, fill=1, stroke=0)
+
+
+def para(y, txt, x=39, w=517, size=11, lead=15.8, col=gray, font="R"):
+    for line in simpleSplit(txt, font, size, w):
+        label(x, y, line, size, font, col)
+        y += lead
+    return y
+
+
+def page(num, section, title, deck):
+    c.bookmarkPage("p" + str(num))
+    c.addOutlineEntry(section.title(), "p" + str(num))
+    box(0, 0, W, 6, teal)
+    label(39, 37, "ZIPPTO    /    NIGHT OWL", 9, "K", teal)
+    label(556, 37, section.upper(), 9, "B", gray, True)
+    label(39, 83, title, 25, "K", navy, limit=517)
+    assert para(110, deck, size=11.4, lead=15.6) < 154
+    box(39, 792, 517, 1, "#DCE3ED")
+    label(39, 812, "Zippto v1.1    /    INR    /    IST", 8.6, "B", gray)
+    for x, t, u in [(305, "Live dashboard", url), (405, "SQL & evidence", repo)]:
+        label(x, 812, t, 8.6, "B", teal)
+        c.linkURL(u, (x, H - 816, x + 74, H - 800), relative=0)
+    label(556, 812, f"{num:02}   /   10", 9, "K", navy, True)
+
+
+def head(y, txt):
+    label(39, y, txt, 14, "K")
+
+
+def table(y, headers, values, widths, rh=23, size=9.6, align=1):
+    assert sum(widths) == 517, widths
+    for i, row in enumerate([headers] + values):
+        box(39, y, 517, rh, navy if not i else (light if i % 2 else white))
+        x = 39
+        for j, (v, w) in enumerate(zip(row, widths)):
+            right = j >= align
+            col = white if i == 0 else (red if str(v).startswith("-") else navy)
+            label(
+                x + w - 7 if right else x + 7,
+                y + rh * 0.5 + size * 0.34,
+                v,
+                size,
+                "B" if i == 0 or j == 0 else "R",
+                col,
+                right,
+                w - 11,
+            )
+            x += w
+        y += rh
+    return y
+
+
+def note(y, title, body, height=76):
+    box(39, y, 517, height, mint, 9)
+    label(53, y + 21, title, 11.2, "K", teal)
+    end = para(y + 39, body, 53, 488, 10.4, 14.4, navy)
+    assert end - 10 <= y + height, (title, end, y + height)
+
+
+def end():
+    c.showPage()
+
+
+def fmt(v):
+    return f"{float(v):,.2f}"
+
+
+def pv(v):
+    return "<0.001" if float(v) < 0.001 else f"{float(v):.3f}"
+
+
+def ci(r, k=3):
+    return f"{float(r['lo']):.{k}f} to {float(r['hi']):.{k}f}"
+
+
+page(
+    1,
+    "CFO memo   /   26 Dec 2026",
+    "End the blanket fee waiver",
+    "Keep paid nights in Bengaluru. Give Mumbai a time-limited paid trial. Reduce the overnight footprint in Gurugram and Hyderabad where staffing costs can be avoided.",
+)
+box(39, 153, 517, 91, navy, 12)
+for x, v, t in [
+    (56, "-₹6.32 lakh", "Night contribution"),
+    (225, "-₹21.52", "Per night order"),
+    (391, "+₹97.17", "Per day order"),
+]:
+    label(x, 194, v, 21, "K", white)
+    label(x, 219, t, 10, "B", "#9FE1D7")
+for y, i, title, body in [
+    (
+        280,
+        "1",
+        "Volume falls short of the cost of opening",
+        "The 29,343 night orders contributed ₹48.71 each before store costs. Keeping 16 stores open cost ₹70.23 per order. At the current mix, a store needs 47.2 orders per night to break even. The average was 32.7.",
+    ),
+    (
+        384,
+        "2",
+        "The waiver buys orders at a loss",
+        "Free delivery raised orders per assigned user by 14.85%, but reduced night contribution before store costs by ₹12.48 per user (95% interval ₹10.80 to ₹14.16 lost). The conversion difference was inconclusive and the order lift faded by week eight.",
+    ),
+    (
+        488,
+        "3",
+        "Two cities account for 84% of the loss",
+        "Gurugram and Hyderabad lost ₹5.29 lakh together. Scaling the paid arm to each city suggests an eight-week gain of ₹75,430 in Bengaluru. Mumbai is near break-even and its estimate spans both a gain and a loss.",
+    ),
+]:
+    box(39, y - 16, 23, 23, mint, 6)
+    label(47, y, i, 10, "K", teal)
+    label(73, y, title, 13.3, "K")
+    assert para(y + 21, body, 73, 481, 10.9, 15.7) < y + 95
+note(
+    585,
+    "Decision rule for the next four weeks",
+    "Keep the ₹25 fee. Test fewer open stores on randomized matched nights. Expand only if the lower 95% bound on incremental all-day contribution is positive and service stays within agreed limits. Track refunds, travel times and repeat alongside profit.",
+    92,
+)
+head(710, "Risks to the decision")
+para(
+    732,
+    "The experiment tested price, not store closure. If labor is committed, closing can sacrifice positive variable earnings. Nearby stores may absorb demand or slow down. Eight weeks cannot establish long-term retention or a durable daytime benefit.",
+    size=10.7,
+    lead=15,
+)
+end()
+
+page(
+    2,
+    "01   /   Data quality",
+    "From 340,249 rows to 316,981 orders",
+    "The raw file mixes sales, cancellations, refunds and copies of the same event. The audit below counts each removal once. Time and city repairs leave the row count unchanged.",
+)
+table(
+    155,
+    ["Ledger step", "Before", "Removed", "After"],
+    [
+        ["Normalize timestamps and cities", "340,249", "0", "340,249"],
+        ["Collapse equivalent event IDs", "340,249", "3,702", "336,547"],
+        ["Exclude flagged test events", "336,547", "900", "335,647"],
+        ["Exclude cancellations", "335,647", "8,661", "326,986"],
+        ["Move refunds to parent deliveries", "326,986", "10,005", "316,981"],
+        ["Restrict to launch onward", "316,981", "143,255", "173,726"],
+    ],
+    [251, 88, 89, 89],
+    24,
+    10,
+)
+for y, title, body in [
+    (
+        355,
+        "Time first",
+        "102,224 UTC rows carry Z and match legacy_pos exactly. Add 330 minutes to these only. The other 238,025 are already IST. Ignoring the offset would change 17,710 raw band labels and put 201 raw rows on the wrong side of launch.",
+    ),
+    (
+        445,
+        "City and key checks",
+        "Store IDs resolve 13 city spellings to four cities, changing 102,359 raw rows. For example, BLR and Bangalore both map to Bengaluru. Customer and rider cities agree on every delivery. All 42,000 assigned customers join exactly once.",
+    ),
+    (
+        535,
+        "Copies and tests",
+        "Only 1,133 copies match every raw field. Another 2,569 match after normalizing time, source and city. No conflicting IDs remain. Of 917 raw test flags, 17 were copies. Exclude the remaining 870 test deliveries and 30 test cancellations.",
+    ),
+    (
+        625,
+        "Refunds belong to the purchase",
+        "Strip the trailing -R from each refund ID and attach its positive magnitude to the original delivery. All 10,005 matched once. No refunds exceeded the basket. Posting was six hours later, so 4,303 would switch bands and 36 posted after the last service date.",
+    ),
+]:
+    head(y, title)
+    assert para(y + 20, body, size=10.6, lead=14.4) < y + 86
+note(
+    704,
+    "Scope locked before aggregation",
+    "3 Aug to 22 Nov covers 16 weeks. Launch was 28 Sep at 00:00 IST. Night includes midnight and ends just before 04:00. Day covers all remaining hours. All dates are in 2026.",
+    69,
+)
+end()
+
+page(
+    3,
+    "02   /   Unit economics",
+    "Store costs turn a gain into a loss",
+    "The supplied cost sheet applies 22% to gross merchandise value (GMV) after discounts, then adds the delivery fee. Contribution margin (CM) deducts rider, packaging and store costs.",
+)
+
+
+def per(r, k):
+    return float(r[k]) / float(r["orders"])
+
+
+bridge = []
+for title, k in [
+    ("Basket GMV", "gross"),
+    ("Less discounts", "discounts"),
+    ("Goods margin at 22%", None),
+    ("Add delivery fee", "fees"),
+    ("Net revenue", "revenue"),
+    ("Less rider", "riders"),
+    ("Less packaging", "packaging"),
+    ("Before store cost", "before_store"),
+    ("Less store cost", "occupied"),
+    ("Contribution per order", "cm_per_order"),
+]:
+    bridge.append(
+        [title]
+        + [
+            fmt(
+                r[k]
+                if k in ("cm_per_order", "before_store")
+                else per(r, k)
+                if k
+                else 0.22 * (per(r, "gross") - per(r, "discounts"))
+            )
+            for r in econ[:2]
+        ]
+    )
+table(147, ["INR per order", "Night", "Day"], bridge, [271, 123, 123], 21.4, 10)
+head(412, "What each city earns per delivered order")
+table(
+    427,
+    ["City", "Band", "Orders", "Revenue", "Rider", "Pack", "Store", "CM"],
+    [
+        [
+            r["market"],
+            r["band"],
+            f"{int(r['orders']):,}",
+            fmt(per(r, "revenue")),
+            fmt(per(r, "riders")),
+            fmt(per(r, "packaging")),
+            fmt(per(r, "occupied")),
+            fmt(r["cm_per_order"]),
+        ]
+        for r in econ[2:]
+    ],
+    [91, 49, 62, 76, 58, 51, 62, 68],
+    21,
+    9.6,
+    2,
+)
+para(
+    640,
+    "Each of the 16 enabled stores costs ₹2,300 for each of 56 nights. The calendar includes all 896 slots. Zero were empty. Each bill is shared by that store’s night orders before filtering. Allocated costs reconcile to ₹2,060,800. Day orders carry no night cost.",
+    size=10.6,
+    lead=14.5,
+)
+note(
+    697,
+    "Refund sensitivity",
+    "Refunds reduce net GMV. The stated revenue formula uses GMV less discounts. If refunded goods also reverse the 22% goods margin, night CM falls to -₹24.36 and day CM to ₹94.88. The decision holds.",
+    81,
+)
+end()
+
+page(
+    4,
+    "03   /   Operating choices",
+    "Where could paid nights work?",
+    "A store needs enough orders to cover ₹2,300 from contribution before store costs. These thresholds hold each city’s observed mix of fees, discounts and baskets constant.",
+)
+head(162, "Orders per enabled store-night")
+label(39, 184, "Observed average", 9, "B", teal)
+label(161, 184, "|  Break-even threshold", 9, "B", red)
+for i, r in enumerate(sorted(econ[2::2], key=lambda r: -int(r["orders"]))):
+    y = 214 + i * 34
+    actual = int(r["orders"]) / 224
+    threshold = 2300 / float(r["before_store"])
+    label(39, y + 4, r["market"], 10.3, "B")
+    box(128, y - 7, 295, 12, light, 3)
+    box(128, y - 7, actual * 5.7, 12, teal, 3)
+    box(128 + threshold * 5.7, y - 11, 2, 20, red)
+    label(556, y + 4, f"{actual:.1f}   /   {threshold:.1f} needed", 10, "B", navy, True)
+head(368, "Eight-week night contribution under a uniform fee")
+label(
+    39,
+    388,
+    "Scenario in INR. Bounds reflect uncertainty in the paid arm’s mean.",
+    10,
+    "R",
+    gray,
+)
+table(
+    403,
+    ["Market", "All pay ₹25", "Paid scenario 95% interval", "All free"],
+    [
+        [
+            r["city"],
+            f"{float(r['paid']):,.0f}",
+            f"{float(r['paid_lo']):,.0f} to {float(r['paid_hi']):,.0f}",
+            f"{float(r['free']):,.0f}",
+        ]
+        for r in policy
+    ],
+    [100, 112, 202, 103],
+    24,
+    10,
+)
+para(
+    571,
+    "Multiply each arm’s variable CM per assigned customer by the eligible population, then subtract the full open-store bill once. The network row pools users. Its estimate differs slightly from adding city estimates because arm shares vary by city.",
+    size=10.6,
+    lead=14.6,
+)
+para(
+    632,
+    "Charging everyone may still leave a network loss of ₹3.68 lakh. This extrapolation assumes no capacity changes or customer spillovers. Each interval uses the arm’s user-level standard error, scaled by population. City comparisons are exploratory.",
+    size=10.6,
+    lead=14.6,
+)
+note(
+    697,
+    "What would make a smaller footprint worthwhile?",
+    "One fewer staffed store saves at most ₹2,300 per night. Count only avoidable costs, then deduct lost variable contribution and extra travel or service costs. Measure displaced day demand too.",
+    81,
+)
+end()
+page(
+    5,
+    "04   /   Randomized experiment",
+    "Free delivery raised order frequency",
+    "Compare all 21,098 customers assigned free delivery with all 20,902 assigned control, including customers who never ordered. All assignments start on 28 September.",
+)
+head(158, "Assignment and exposure checks")
+para(
+    179,
+    "The exact 50:50 binomial test gives p = 0.341. City mix is similar (chi-square p = 0.492). All 15,754 free-arm night deliveries cost ₹0 in fees and all 13,589 controls cost ₹25. Both arms paid ₹15 by day. Assignment integrity cannot be proved by balance alone.",
+    size=10.7,
+    lead=14.7,
+)
+table(
+    234,
+    ["Baseline", "Control", "Free", "Std. diff.", "p-value"],
+    [
+        [
+            r["metric"],
+            fmt(r["control"]),
+            fmt(r["free"]),
+            f"{float(r['smd']):.3f}",
+            pv(r["p"]),
+        ]
+        for r in rows("balance")[:3]
+    ],
+    [145, 96, 96, 90, 90],
+    22,
+    9.8,
+)
+para(
+    344,
+    "Tenure differs by 2.95 days, a small standardized difference. Adjusting for tenure, city and pre-launch orders gives +0.0968 night orders and -₹12.48 variable CM per user, close to the unadjusted results.",
+    size=10.5,
+    lead=14.3,
+)
+head(406, "Eight-week night outcomes")
+
+
+def estimate(r):
+    k = 3 if r["metric"].startswith("Orders") else 2
+    return (
+        [r["metric"]]
+        + [f"{float(r[key]):.{k}f}" for key in ("control", "free", "delta")]
+        + [ci(r, k), pv(r["p"])]
+    )
+
+
+table(
+    420,
+    ["Measure", "Control", "Free", "Change", "95% CI for change", "p-value"],
+    [estimate(r) for r in ex[:8]],
+    [155, 58, 53, 61, 133, 57],
+    22,
+    9.1,
+)
+para(
+    641,
+    "Conversion means at least one delivered night order. Repeat means at least two. Both use all assigned users and changes in percentage points (pp). Orders per buyer is conditional on purchase. AOV is total GMV divided by orders. All monetary measures use INR.",
+    size=10.4,
+    lead=14.2,
+)
+note(
+    697,
+    "The fee decision depends on variable contribution",
+    "Allocating a fixed store bill to more orders changes the arm’s share of that bill. Holding hours constant, use the pre-store effect of -₹12.48 per assigned user. CM per order and per user above include the observed allocation.",
+    81,
+)
+end()
+
+page(
+    6,
+    "05   /   Persistence and uncertainty",
+    "The lift largely disappeared by week 8",
+    "Orders per assigned user rose by 14.85% over eight weeks (95% CI 10.09% to 19.83%). The difference was concentrated near launch. Each week uses the original assignment denominator.",
+)
+head(159, "Additional night orders per 1,000 assigned users")
+label(
+    39,
+    179,
+    "Free minus control. Vertical lines are pointwise 95% intervals.",
+    10,
+    "R",
+    gray,
+)
+
+
+def pos(v):
+    return 323 - v * 3.1
+
+
+for tick in [-10, 0, 10, 20, 30, 40]:
+    box(72, pos(tick), 479, 1, "#899AAF" if tick == 0 else "#DAE3EC")
+    label(62, pos(tick) + 3, tick, 9, "R", gray, True)
+for i, r in enumerate(ex[11:19]):
+    x = 102 + 60 * i
+    lo, hi, mid = [pos(float(r[k]) * 1000) for k in ("lo", "hi", "delta")]
+    box(x - 1, hi, 2, lo - hi, teal)
+    box(x - 5, hi, 10, 1.3, teal)
+    box(x - 5, lo, 10, 1.3, teal)
+    box(x - 4, mid - 4, 8, 8, navy, 4)
+    label(x - 7, 371, r["metric"], 9, "B")
+table(
+    394,
+    ["Orders per 1,000"] + ["W" + str(i) for i in range(1, 9)],
+    [
+        [label_] + [f"{1000 * float(r[key]):z.1f}" for r in ex[11:19]]
+        for key, label_ in [
+            ("control", "Control"),
+            ("free", "Free delivery"),
+            ("delta", "Difference"),
+        ]
+    ],
+    [117] + [50] * 8,
+    22,
+    9.4,
+)
+head(519, "Test the change directly")
+para(
+    540,
+    "For each customer, subtract mean weekly orders in weeks 1 to 4 from weeks 5 to 8. The free arm declined by 11.92 more orders per 1,000 users per week than control (95% CI 7.92 to 15.93 fewer, p < 0.001). This uses the same customers across weeks. The pattern fits novelty, but other time-varying effects could explain it.",
+    size=10.7,
+    lead=15,
+)
+head(634, "How uncertainty was calculated")
+para(
+    655,
+    "Each customer is one independent unit. Arm differences use two-sided normal tests with separate arm variances. For a ratio R = sum(Y) / sum(X), the user contribution to variance is based on (Y - R × X) / mean(X). The relative lift interval uses the log ratio. Adjusted regressions use HC1 robust standard errors.",
+    size=10.5,
+    lead=14.4,
+)
+para(
+    727,
+    "Orders per assigned user is the main demand measure. Other tests are exploratory with no multiplicity adjustment. Shared stores may create interference. Intervals for allocated CM also condition on observed cost splits.",
+    size=10.5,
+    lead=14.4,
+)
+end()
+
+page(
+    7,
+    "06   /   Daytime demand and forecast",
+    "No clear daytime payoff",
+    "Night buyers placed 3.439 day orders on average after launch. Other assigned users placed 3.437. This comparison includes zero-order customers but night buying is self-selected.",
+)
+table(
+    148,
+    ["Day orders per customer", "Night buyers", "Others", "Difference"],
+    [
+        ["Before launch", "3.454", "3.399", "+0.055"],
+        ["After launch", "3.439", "3.437", "+0.002"],
+    ],
+    [189, 111, 100, 117],
+    24,
+    10,
+)
+para(
+    244,
+    "Adjusting for pre-launch orders, tenure, city and assignment gives a difference of -0.033 day orders (95% CI -0.089 to +0.022). In the randomized comparison, the waiver changed day orders by +0.033 per assigned user (95% CI -0.026 to +0.091, p = 0.275).",
+    size=10.6,
+    lead=14.8,
+)
+note(
+    306,
+    "Across both day and night",
+    "The estimated daytime contribution gain of ₹5.01 per assigned user is uncertain. Including nights, the waiver reduced variable contribution by ₹7.47 per assigned user (95% CI ₹1.16 to ₹13.77 lost, exploratory p = 0.020).",
+    82,
+)
+head(427, "Plan for 14,152 night orders over four weeks")
+para(
+    448,
+    "Forecast origin is 22 November. Keep the observed policy mix and store footprint constant. With eight weeks available, the best of three simple rules carries last week’s 3,538 orders forward. A flat path expresses limited evidence about trend.",
+    size=10.7,
+    lead=14.8,
+)
+table(
+    507,
+    ["Week beginning", "23 Nov", "30 Nov", "07 Dec", "14 Dec"],
+    [
+        ["Night orders"] + [f"{fc['point']:,.0f}"] * 4,
+        ["Recent-level range"] + [f"{fc['low']:,.0f} - {fc['high']:,.0f}"] * 4,
+    ],
+    [137, 95, 95, 95, 95],
+    24,
+    9.6,
+)
+head(613, "Backtest with earlier information only")
+para(
+    634,
+    "Train through weeks 4, 5, 6 and 7 in turn. Predict up to four observed weeks ahead at each cutoff. Across the 10 overlapping predictions, mean absolute error was 45.4 orders for last week, 67.3 for a two-week mean and 122.8 for a four-week mean. Only one four-week error is observable.",
+    size=10.6,
+    lead=14.8,
+)
+para(
+    715,
+    "The illustrative 95% range uses the last four weeks’ mean ± t(3) × sample SD × √1.25 for one new week under independent, stable normal demand. It is a separate stress check. Model selection used the same folds, so accuracy is uncertain. Refit after any fee change.",
+    size=10.5,
+    lead=14.6,
+)
+end()
+
+for num, start, stop in [(8, 0, 6), (9, 6, 12)]:
+    page(
+        num,
+        "07   /   SQL answer table   •   " + str(num - 7) + " of 2",
+        "Business questions " + ("1 to 6" if num == 8 else "7 to 12"),
+        "DuckDB queries run after 01_clean.sql and 02_margin.sql. Launched contains delivered orders from 28 September onward. Raw retains all source rows. Results use unrounded inputs.",
+    )
+    y = 149
+    for a in answers[start:stop]:
+        q = a["id"]
+        sql = a["sql"].splitlines()
+        result = a["answer"]
+        if q == 2:
+            result = result.replace(" · Gurugram", "\nGurugram")
+        if q == 12:
+            result = result.replace("lift_pct", "lift") + "%"
+        height = 55 + len(sql) * 11.4 + result.count("\n") * 13
+        if num == 8:
+            height += 2
+        else:
+            height -= 2
+        box(39, y, 517, height, light, 7)
+        label(51, y + 17, f"{q:02}     " + a["title"], 10.6, "K")
+        for j, row in enumerate(result.splitlines()):
+            label(51, y + 34 + 13 * j, row, 10.5, "B", teal, limit=487)
+        for j, line in enumerate(sql):
+            label(
+                51,
+                y + 50 + 13 * result.count("\n") + 11.4 * j,
+                line,
+                8.8,
+                "Mono",
+                navy,
+                limit=489,
+            )
+        y += height + 9
+    print("answers end", y)
+    if num == 8:
+        note(
+            y + 4,
+            "On-time service depends on the promise",
+            "At night the promise is 15 minutes, versus 10 by day. At a common 10-minute cutoff, 28.35% of night deliveries qualify versus 66.58% by day. Mean times are 12.51 and 9.12 minutes respectively.",
+            81,
+        )
+    elif y < 752:
+        para(
+            y + 13,
+            "Repeat counts 7,687 of 8,968 night buyers. Q12 includes every assigned user via the left join. Only the delivery table is filtered to night.",
+            size=10.5,
+            lead=14,
+        )
+    end()
+
+page(
+    10,
+    "08   /   AI judgment and verification",
+    "What was checked, and what failed",
+    "Generative AI assisted with data profiling, SQL, statistical code, the dashboard, report drafting and test design. The files below expose both the calculations and the checks.",
+)
+head(158, "A concrete AI error")
+para(
+    181,
+    "The first AI-generated assignment join referenced two read_csv calls without table aliases. DuckDB treated them as the same table name and raised an ambiguous reference error. Explicit aliases fixed the query. The pipeline now checks that both files have 42,000 unique, matched customers and that every delivery has an arm.",
+)
+head(273, "A cleaning shortcut that would have changed the answers")
+para(
+    296,
+    "Counting only identical raw copies finds 1,133 duplicates. Comparing normalized events revealed 3,702. A second implementation skips the normalization step for deduplication and keeps one row per event ID, then parses timezone offsets and uses customer cities. It agrees on all 12 answers.",
+)
+head(386, "Evidence map")
+table(
+    404,
+    ["Repository file", "What to verify"],
+    [
+        ["output/duplicates.csv", "Copies by status and test flag"],
+        ["output/cities.csv", "Every original spelling and canonical city"],
+        ["sql/02_margin.sql", "Calendar, bill allocation and cost build-up"],
+        ["tests/independent.py", "Separate pandas check of the 12 SQL results"],
+        ["analysis/experiment.py", "User-level inference and adjusted estimates"],
+        ["output/backtest.csv", "All forecast origins, predictions and errors"],
+        ["tests/cells.py", "Filter totals, repeat and chat checks"],
+        ["tests/browser.py", "Fresh browser interaction test"],
+    ],
+    [202, 315],
+    22.7,
+    9.7,
+    2,
+)
+head(647, "Using the dashboard")
+para(
+    668,
+    "Select a city, hour band, launch week and group. Open the store or hour breakdown. Repeat is recalculated within each selection. The experiment tab stays at network scope. Ask the data uses a fixed set of metric rules and reports its scope. It cannot run arbitrary SQL or infer causality.",
+    size=10.5,
+    lead=14.7,
+)
+para(
+    747,
+    "Source files come from India AI Open, Zippto Night Owl v1.1, including the cost sheet and questions. Financial figures are contribution under the specified costs. They exclude unspecified overhead.",
+    size=9.6,
+    lead=13.3,
+)
+end()
+c.save()

@@ -1,0 +1,7 @@
+raw/
+*.zip
+*.duckdb*
+__pycache__/
+.venv/
+tmp/
+.streamlit/secrets.toml

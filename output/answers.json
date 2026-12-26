@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "title": "Delivered orders, all 16 weeks",
+    "answer": "316,981",
+    "sql": "select count(*) as orders from delivered;",
+    "rows": [
+      {
+        "orders": 316981
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Net GMV by city (INR)",
+    "answer": "Bengaluru 32,123,771.74 \u00b7 Mumbai 29,164,027.49 \u00b7 Gurugram 17,017,372.66 \u00b7 Hyderabad 16,815,852.52",
+    "sql": "select city, sum(net_gmv) as net_gmv_inr\nfrom launched group by city order by 2 desc;",
+    "rows": [
+      {
+        "city": "Bengaluru",
+        "net_gmv_inr": 32123771.74
+      },
+      {
+        "city": "Mumbai",
+        "net_gmv_inr": 29164027.49
+      },
+      {
+        "city": "Gurugram",
+        "net_gmv_inr": 17017372.66
+      },
+      {
+        "city": "Hyderabad",
+        "net_gmv_inr": 16815852.52
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Night share (%)",
+    "answer": "16.89",
+    "sql": "select 100*avg((band='Night')::int) as night_pct\nfrom launched;",
+    "rows": [
+      {
+        "night_pct": 16.8903906151
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Gross AOV (INR)",
+    "answer": "Night 475.08 \u00b7 Day 575.30",
+    "sql": "select band, avg(gmv) as aov\nfrom launched group by band order by band desc;",
+    "rows": [
+      {
+        "band": "Night",
+        "aov": 475.0759724636
+      },
+      {
+        "band": "Day",
+        "aov": 575.3007707279
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Delivered on time (%)",
+    "answer": "Night 80.31 \u00b7 Day 66.58",
+    "sql": "select band, 100*avg(on_time) as on_time_pct\nfrom launched group by band order by band desc;",
+    "rows": [
+      {
+        "band": "Night",
+        "on_time_pct": 80.3121698531
+      },
+      {
+        "band": "Day",
+        "on_time_pct": 66.5840161238
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Contribution per order (INR)",
+    "answer": "Night -21.52 \u00b7 Day 97.17",
+    "sql": "select band, avg(cm) as cm_per_order\nfrom launched group by band order by band desc;",
+    "rows": [
+      {
+        "band": "Night",
+        "cm_per_order": -21.5217745152
+      },
+      {
+        "band": "Day",
+        "cm_per_order": 97.1742778527
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Lowest night contribution per order (INR)",
+    "answer": "Hyderabad -52.14",
+    "sql": "select city, avg(cm) as cm_per_order from launched\nwhere band='Night' group by city order by 2 limit 1;",
+    "rows": [
+      {
+        "city": "Hyderabad",
+        "cm_per_order": -52.1430891919
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Repeat among night buyers (%)",
+    "answer": "85.72",
+    "sql": "select 100*avg((n>=2)::int) as repeat_pct from (\n select customer_id, count(*) n from launched\n where band='Night' group by customer_id);",
+    "rows": [
+      {
+        "repeat_pct": 85.7158786798
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Refunded GMV / gross GMV (%)",
+    "answer": "Night 2.72 \u00b7 Day 1.81",
+    "sql": "select band, 100*sum(refund)/sum(gmv) as refund_pct\nfrom launched group by band order by band desc;",
+    "rows": [
+      {
+        "band": "Night",
+        "refund_pct": 2.7187524107
+      },
+      {
+        "band": "Day",
+        "refund_pct": 1.8103980846
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Duplicate event rows removed",
+    "answer": "3,702",
+    "sql": "select count(*)-count(distinct order_id) as removed\nfrom raw;",
+    "rows": [
+      {
+        "removed": 3702
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Raw UTC timestamps",
+    "answer": "102,224",
+    "sql": "select count(*) as utc_rows from raw\nwhere ends_with(created_at,'Z');",
+    "rows": [
+      {
+        "utc_rows": 102224
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Night orders per assigned user and relative lift",
+    "answer": "free 0.7467058 control 0.6501292 lift_pct 14.8549978",
+    "sql": "with rates as (\n select experiment_group, count(l.order_id)*1.0/\n count(distinct u.customer_id) as freq from users u\n left join launched l on l.customer_id=u.customer_id\n and l.band='Night' group by experiment_group)\nselect max(freq) filter(experiment_group='free_delivery') as free,\n max(freq) filter(experiment_group='control') as control,\n 100*(free/control-1) as lift_pct from rates;",
+    "rows": [
+      {
+        "free": 0.7467058489,
+        "control": 0.6501291742,
+        "lift_pct": 14.8549978189
+      }
+    ]
+  }
+]

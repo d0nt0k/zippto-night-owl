@@ -1,0 +1,19 @@
+{
+  "raw": 340249,
+  "events": 336547,
+  "valid": 335647,
+  "refunds": 10005,
+  "delivered": 316981,
+  "exact": 339116,
+  "utc": 102224,
+  "aliases": 102359,
+  "labels": 13,
+  "tests": 917,
+  "cancel": 8661,
+  "post": 173726,
+  "night": 29343,
+  "wrong_band": 17710,
+  "refund_cross": 4303,
+  "late": 36,
+  "wrong_launch": 201
+}
