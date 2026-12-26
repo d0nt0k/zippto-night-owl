@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-from model import OPTIONS, get, read
+from model import OPTIONS, ask, get, read
 
 a = json.loads(Path("output/answers.json").read_text())
 
@@ -187,5 +187,106 @@ for s in itertools.product(*OPTIONS):
     m = get(cube, s)
     actual = [m[k] for k in ["Orders", "GMV", "AOV", "Margin", "Repeat", "OnTime"]]
     np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-5)
+    assert m["Once"] == (group.customer_id.value_counts() == 1).sum()
+    assert abs(m["RefundBaskets"] - group.loc[group.return_amt > 0, "gmv"].sum()) < 1e-5
+    assert m["RefundCount"] == (group.return_amt > 0).sum()
+    once = (group.customer_id.value_counts() == 1).sum()
+    assert f"exactly one order {once:,}" in ask(
+        cube, s, "How many customers ordered exactly once?"
+    )
+    if s[0] == "*" and s[1] == "Night":
+        for phrase, values in [
+            ("biggest loss per order", group.groupby("city", observed=True).cm.mean()),
+            ("highest total loss", group.groupby("city", observed=True).cm.sum()),
+        ]:
+            reply = ask(cube, s, f"Which city recorded the {phrase}?")
+            assert f"{values.idxmin()} -₹{abs(values.min()):,.2f}" in reply, reply
     checked += 1
 print("Verified all six operating KPIs for", checked, "selections")
+
+# Recreate every forecast from pandas counts, independently of the planning code.
+counts = (
+    night.groupby([night.time.dt.normalize().dt.tz_localize(None), "city"])
+    .size()
+    .unstack(fill_value=0)
+)
+planning = json.loads(Path("output/forecast.json").read_text())["planning"]
+for file, key, weeks in [
+    ("daily_backtest", "city_day_mae", 4),
+    ("daily_rolling", "rolling_mae", 1),
+]:
+    test = pd.read_csv(f"output/{file}.csv", parse_dates=["date"])
+    assert len(test) == 560 and not test.duplicated(["method", "city", "date"]).any()
+    for end in [4] if weeks == 4 else [4, 5, 6, 7]:
+        i = end * 7
+        train = counts.iloc[i - 28 : i].to_numpy()
+        actual = counts.iloc[i : i + weeks * 7]
+        last = train[-7:]
+        level = last.sum()
+        dow = train.reshape(4, 7, 4).sum(axis=0)
+        for name, prediction in {
+            "Weekly level + flat city shares": train.sum(axis=0)
+            / train.sum()
+            * level
+            / 7,
+            "Weekly level + weekday shares": dow / train.sum() * level,
+            "Flat 28-day mean": train.mean(axis=0),
+            "Weekday mean": dow / 4,
+            "Repeat last week": last,
+        }.items():
+            r = test[(test.train_through == end) & (test.method == name)]
+            pd.testing.assert_frame_equal(
+                r.pivot(index="date", columns="city", values="actual"),
+                actual,
+                check_names=False,
+            )
+            weekly_values = np.broadcast_to(prediction, (7, 4))
+            np.testing.assert_allclose(
+                r.pivot(index="date", columns="city", values="prediction"),
+                np.tile(weekly_values, (weeks, 1)),
+                atol=1e-7,
+            )
+    np.testing.assert_allclose(
+        test.absolute_error, abs(test.actual - test.prediction), atol=1e-7
+    )
+    for name, score in test.groupby("method").absolute_error.mean().items():
+        assert np.isclose(score, planning[key][name])
+    assert min(planning[key], key=planning[key].get) == planning["method"]
+recent = counts.iloc[-28:].sum()
+np.testing.assert_allclose(
+    pd.read_csv("output/city_forecast.csv").set_index("city").current,
+    recent / recent.sum() * counts.iloc[-7:].sum().sum() * 4,
+)
+print(
+    "Reconstructed all 1,120 city-night predictions from dated orders and matched the 28-night allocation."
+)
+
+# Fit a line with an intercept for each assigned customer, including zero buyers.
+design = np.column_stack([np.ones(8), np.arange(1, 9)])
+slopes = np.linalg.lstsq(design, hist.to_numpy().T, rcond=None)[0][1]
+trial = pd.read_csv("output/experiment.csv").set_index("metric")
+for name, values in [
+    ("Weekly slope", slopes),
+    ("Late minus early", (late - early).to_numpy() / 4),
+]:
+    control, free = [values[arms.to_numpy() == a] for a in ("control", "free_delivery")]
+    delta = free.mean() - control.mean()
+    se = np.sqrt(free.var(ddof=1) / len(free) + control.var(ddof=1) / len(control))
+    np.testing.assert_allclose(
+        trial.loc[name, ["control", "free", "delta", "lo", "hi", "p"]],
+        [
+            control.mean(),
+            free.mean(),
+            delta,
+            delta - 1.96 * se,
+            delta + 1.96 * se,
+            2 * norm.sf(abs(delta / se)),
+        ],
+        rtol=1e-7,
+        atol=0,
+    )
+    print(
+        name,
+        "per 1,000",
+        np.round(1000 * np.array([delta, delta - 1.96 * se, delta + 1.96 * se]), 3),
+    )

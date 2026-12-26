@@ -35,6 +35,8 @@ with sync_playwright() as pw:
         print(app.locator("body").inner_text()[:1600])
         page.screenshot(path="/tmp/owl-screen.png", full_page=True)
     assert "29,343" in app.locator("body").inner_text()
+    app.get_by_text("₹1.73 lakh loss over 28 nights", exact=True).first.wait_for()
+    app.get_by_text("8,411 extra paid orders", exact=True).first.wait_for()
     assert not app.locator('[data-testid="stException"]').count()
     for i, label in enumerate(["Mumbai", "Day · 04–24", "W2 · 05 Oct", "Control"]):
         app.get_by_role("combobox").nth(i).click()
@@ -49,10 +51,12 @@ with sync_playwright() as pw:
     page.wait_for_timeout(600)
     page.screenshot(path="/tmp/owl-experiment.png")
     app.get_by_text(
-        "How much later habit would cover the waiver?", exact=True
+        "How many extra paid orders would repay the waiver?", exact=True
     ).first.wait_for()
     app.get_by_text("4,226", exact=True).first.wait_for()
     app.get_by_text("-0.024", exact=True).first.wait_for()
+    for value in ["-3.375", "-4.254 to -2.495", "-11.921"]:
+        app.get_by_text(value, exact=True).first.wait_for()
     assert app.get_by_role("combobox").count() == 0
     app.get_by_role("tab", name="Store simulator").click()
     app.get_by_text(
@@ -79,8 +83,9 @@ with sync_playwright() as pw:
     page.screenshot(path="/tmp/owl-pick.png")
     print("Forecast options", app.get_by_role("option").all_inner_texts(), flush=True)
     app.get_by_role("option", name="Hyderabad", exact=True).first.click()
-    app.get_by_text("Hyderabad peaks on Thursday", exact=False).first.wait_for()
-    app.get_by_text("9.36 orders", exact=True).first.wait_for()
+    app.get_by_text("Hyderabad peaked on Thursday", exact=False).first.wait_for()
+    for error in ("8.79", "9.36", "9.02", "9.27"):
+        app.get_by_text(f"{error} orders", exact=True).first.wait_for()
     app.get_by_role("tab", name="Ask the data").click()
     app.get_by_role("textbox").last.fill("Night AOV by city")
     app.get_by_role("button", name="Ask", exact=True).click()
@@ -95,6 +100,23 @@ with sync_playwright() as pw:
     app.get_by_role("textbox").last.fill("Week 8 lift")
     app.get_by_role("button", name="Ask", exact=True).click()
     app.get_by_text("Mumbai · Night · W8 · Both arms", exact=False).first.wait_for()
+    for question, expected in [
+        (
+            "Contribution margin per order for night and day orders since launch (net revenue after discounts, minus rider, packaging and night store cost, including store-nights with no orders).",
+            "Q6 · Since launch",
+        ),
+        (
+            "Which city had the highest loss per order at night since launch both groups?",
+            "Hyderabad -₹52.14",
+        ),
+        (
+            "How many night buyers placed one order all cities since launch both groups?",
+            "exactly one order 1,281",
+        ),
+    ]:
+        app.get_by_role("textbox").last.fill(question)
+        app.get_by_role("button", name="Ask", exact=True).click()
+        app.get_by_text(expected, exact=False).first.wait_for()
     app.get_by_role("textbox").last.fill("Q12")
     app.get_by_role("button", name="Ask", exact=True).click()
     app.get_by_text("14.8549978", exact=False).first.wait_for()

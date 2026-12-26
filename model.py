@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+from business import question_id, reference_answer
+
 CITIES = ["Bengaluru", "Mumbai", "Gurugram", "Hyderabad"]
 WEEKS = ["28 Sep", "05 Oct", "12 Oct", "19 Oct", "26 Oct", "02 Nov", "09 Nov", "16 Nov"]
 OPTIONS = [
@@ -34,10 +36,16 @@ def get(data, s, extra=""):
     row = data["cells"].get("|".join(s) + extra)
     if not row:
         return None
-    n, g, p, t, u, r, disc, fees, riders, stores, ref, pack, rev, returned = row
+    n, g, p, t, u, r, disc, fees, riders, stores, ref, pack, rev, returned, baskets = (
+        row
+    )
     return {
         "Orders": n,
         "RefundCount": returned,
+        "RefundBaskets": baskets,
+        "Once": u - r,
+        "NonBuyer": data["assigned"][s[0] + "|" + s[3]] - u,
+        "Late": n - t,
         "Timely": t,
         "Assigned": data["assigned"][s[0] + "|" + s[3]],
         "GMV": g,
@@ -64,8 +72,21 @@ def money(v):
     return ("-" if v < 0 else "") + f"₹{abs(v):,.2f}"
 
 
+COUNTS = {
+    "Buyers",
+    "Orders",
+    "Repeating",
+    "Assigned",
+    "RefundCount",
+    "Timely",
+    "Late",
+    "Once",
+    "NonBuyer",
+}
+
+
 def fmt(k, v):
-    if k in ["Orders", "Buyers", "Repeating", "Timely", "RefundCount", "Assigned"]:
+    if k in COUNTS:
         return f"{v:,.0f}"
     if k in ["Repeat", "OnTime", "Refund"]:
         return f"{v:.2f}%"
@@ -131,6 +152,10 @@ RATIOS = {
 }
 NAMES.update(
     GMV="Gross GMV",
+    Once="Buyers with exactly one order",
+    NonBuyer="Assigned users without orders",
+    Late="Late orders",
+    RefundBaskets="GMV of orders with refunds",
     Discount="Discount amount",
     RefundCount="Refunded orders",
     Timely="On-time orders",
@@ -148,8 +173,61 @@ WORDS = (
         """a an are all amount assigned at average arm arms app basket band before biggest both break breakdown broken buyer buyers by came can city cities compare contribution control conversion cost costs count cm customer customers day days daytime delivery deliveries delivered did difference discount discounts do does during each eight experiment fee fees first forecast for free from full get give gmv gross group groups had has have highest how hour hours i in include is it launch largest last least lift loss losses lost lose lowest many margin margins me money most much negative net night nights nighttime number of on one order orders over paid per percent percentage placed please predict profit profits profitable punctual rate rates refund refunded refunds repeat repeating revenue rider riders share show since smallest store stores the time to total up user users value variable volume vs was we week weekly weeks were what which who worst best zippto demand and when late my with about across overall compared biggest increase buyer buying made positive conversion converted highest lower higher lowest data summary network change timely""".split()  # noqa: SIM905
     )
     | {c.lower() for c in CITIES}
-    | {"aov", "gmv", "cm", "halves", "two", "or", "more", "ordered", "there"}
+    | {
+        "only",
+        "once",
+        "exactly",
+        "zero",
+        "no",
+        "fewest",
+        "greatest",
+        "bought",
+        "maximum",
+        "minimum",
+        "single",
+        "fewer",
+        "aov",
+        "gmv",
+        "cm",
+        "halves",
+        "two",
+        "or",
+        "more",
+        "ordered",
+        "recorded",
+        "among",
+        "there",
+    }
 )
+
+
+def _rank(has, key):
+    """A largest loss minimizes signed CM. A worst refund rate maximizes it."""
+    if has("best|worst"):
+        adverse = key in {
+            "Refund",
+            "RefundIncidence",
+            "RefundCount",
+            "Refunds",
+            "Late",
+            "NonBuyer",
+        }
+        return max if (has("worst") == adverse) else min
+    if has("most negative"):
+        return min
+    low = has("lowest|least|smallest|fewest|lower|minimum|fewer")
+    high = has("highest|most|largest|biggest|greatest|higher|maximum")
+    if low == high:
+        return None
+    loss = key in {
+        "Total",
+        "Margin",
+        "PerUserCM",
+        "Variable",
+        "VariablePerOrder",
+        "VariablePerUser",
+    } and has("loss|losses|lost|lose")
+    return min if high == loss else max
 
 
 def _lift(data, s):
@@ -172,10 +250,44 @@ def ask(data, selection, question, plot=None):
     """Return the scoped answer. Optionally fill the chart from the same numeric rows."""
     if plot is not None:
         plot.clear()
+    reference = question_id(question)
+    if reference is not None:
+        return reference_answer(data, reference)
     question = re.sub(r"(?i)\bwhat['’]s\b", "what is", question)
     q = " ".join(re.findall(r"[a-z0-9]+", question.lower().replace("%", " percent ")))
+    # An ordinal calendar day is not the Day operating band.
+    if re.search(r"\b(day (one|two|three|[0-9]+)|first day|last day|launch day)\b", q):
+        return (
+            "Specific dates are unsupported. Try launch week 1 or a breakdown by week."
+        )
+    q = re.sub(
+        r"\bchange (in |of )?(.+?) between (w(?:eek)? ?\d+) and (w(?:eek)? ?\d+)\b",
+        r"compare \2 \3 vs \4",
+        q,
+    )
+    q = re.sub(r"\b(?:all )?8 weeks\b", "eight weeks", q)
+    q = re.sub(r"\bat least (?:one|1)\b", "", q)
+    q = (
+        re.sub(r"\b(exactly |only )?1 (night |day )?orders?\b", r"one \2order", q)
+        if not re.search(r"\b(?:week|w|wk) ?1\b", q)
+        else q
+    )
+    q = re.sub(r"\b(?:0|zero) (night |day )?orders?\b", r"no \1orders", q)
+    q = re.sub(
+        r"\b(?:two or more|2 or more) (night |day )?orders\b", r"repeat \1orders", q
+    )
+    q = re.sub(r"\b(weekly forecast|forecast weekly)\b", "forecast", q)
+    if "lift" in q:
+        q = re.sub(
+            r"\b(free( delivery)? (vs|versus|and) (control|paid)|(control|paid) (vs|versus|and) free( delivery)?)\b",
+            "",
+            q,
+        )
     q = re.sub(r"\b(difference|comparison) between\b", "compare", q)
     q = re.sub(r"\bmore than once\b", "repeat", q)
+    q = re.sub(r"\b(?:orders? )?(?:on )?the first day\b", "first day", q)
+    q = re.sub(r"\b(gmv )?lost to refunds\b", "refunded gmv", q)
+    q = re.sub(r"\b(?:one time|single) (customers?|buyers?|users?)\b", r"\1 once", q)
     q = re.sub(r"\b(our|purchases?)\b", "", q)
     q = " ".join(q.split())
     q = re.sub(r"\bover time\b", "by week", q)
@@ -191,23 +303,6 @@ def ask(data, selection, question, plot=None):
         if "average order value" not in q
         else q
     )
-    reference = re.fullmatch(r"(?:q|question|answer) *(\d+)", q)
-    if reference:
-        num = int(reference.group(1))
-        if not 1 <= num <= 12:
-            return "Use Q1 to Q12 for a full-scope business answer."
-        result = data["answers"][num - 1]
-        detail = {
-            3: "29,343 night / 173,726 total orders.",
-            5: "Within each delivery promise, 15 minutes at night and 10 by day.",
-            6: "Contribution divided by 29,343 night or 144,383 day deliveries.",
-            8: "7,687 repeat buyers / 8,968 night buyers.",
-            9: "Refunded GMV divided by gross GMV.",
-            10: "3,461 of these copies were non-test deliveries.",
-            12: "Free 15,754 / 21,098 assigned. Control 13,589 / 20,902 assigned.",
-        }.get(num, "")
-        period = "All 16 weeks" if num in (1, 10, 11) else "Since launch"
-        return f"Q{num} · {period} · All cities and groups · {result['title']}\n{result['answer']}\n{detail}".strip()
     q = re.sub(r"\bper (night|day) order\b", r"\1 per order", q)
     q = re.sub(r"\b(4|four) week (demand )?forecast\b", "forecast", q)
     q = q.replace(
@@ -282,7 +377,7 @@ def ask(data, selection, question, plot=None):
         for pat, d in [
             ("by city|which city|across cities", 0),
             ("by week|which week|weekly", 2),
-            ("by group|by arm|by experiment group", 3),
+            ("by group|by arm|by experiment group|which (experiment )?(group|arm)", 3),
             ("by band", 1),
             ("by store|which store", "store_id"),
             ("by hour|which hour", "hr"),
@@ -350,7 +445,7 @@ def ask(data, selection, question, plot=None):
             s[i] = "*"
     if isinstance(dim, int):
         s[dim] = "*"
-    if has("and|vs|compare|compared|difference|change|increase|late") or (
+    if has("and|vs|compare|compared|difference|change|increase") or (
         has("weeks?|weekly")
         and not weeks
         and dim != 2
@@ -427,6 +522,9 @@ def ask(data, selection, question, plot=None):
                 title="Lift in orders per assigned user (%)",
                 trend=dim == 2,
             )
+        rank = _rank(has, "Lift")
+        if rank:
+            return output[values.index(rank(values))]
         return "\n".join(output)
     if has(
         "and|vs|compare|difference|change|increase|before|hour|hours|store|stores"
@@ -452,10 +550,40 @@ def ask(data, selection, question, plot=None):
         > 1
     ):
         return HELP
-    if has("refunds?|refunded"):
+    people = has("buyers?|customers?|users?")
+    once = has("once|one (night |day )?order|single (night |day )?order")
+    none = has("no (night |day )?orders?|zero (night |day )?orders?")
+    if once or none:
+        if (
+            not people
+            or rate
+            or has(
+                "gmv|aov|margin|discounts?|refunds?|profit|on time|fees?|repeat|lift"
+            )
+        ):
+            return HELP
+        key = "Once" if once else "NonBuyer"
+    elif has("only|exactly|single|zero|no"):
+        return HELP
+    elif has("late"):
+        if rate or not has("orders?") or has("gmv|refunds?|margin|on time|night"):
+            return HELP
+        key = "Late"
+    elif has("refunds?|refunded"):
         if has("aov|net|per order|buyers?|customers?|users?"):
             return HELP
-        if has("average"):
+        if (
+            has("value|gmv|basket")
+            and has("refunded orders?|orders? with refunds?")
+            and not rate
+        ):
+            if has("average"):
+                return HELP
+            if dim is None:
+                m = get(data, s)
+                return f"{scope(s)} · Gross value of refunded baskets {money(m['RefundBaskets'])} · Actual refunds {money(m['Refunds'])} · {m['RefundCount']:,.0f} affected deliveries."
+            key = "RefundBaskets"
+        elif has("average"):
             if rate or dim is not None:
                 return HELP
             if not get(data, s)["RefundCount"]:
@@ -489,7 +617,9 @@ def ask(data, selection, question, plot=None):
             else "Discount"
         )
     elif has("repeat|repeating"):
-        if has("gmv|aov|orders from|orders are from|orders by|repeat orders"):
+        if has("gmv|aov|orders from|orders are from|orders by") or (
+            has("repeat orders") and not people
+        ):
             return HELP
         key = (
             "Repeating"
@@ -586,6 +716,7 @@ def ask(data, selection, question, plot=None):
     ):
         return HELP
     if dim in ("store_id", "hr") and key in (
+        "NonBuyer",
         "Assigned",
         "Frequency",
         "PerUserCM",
@@ -651,7 +782,7 @@ def ask(data, selection, question, plot=None):
         "OnTime",
         "Share",
     }
-    counts = {"Buyers", "Orders", "Repeating", "Assigned", "RefundCount", "Timely"}
+    counts = COUNTS
     unit = (
         " (%)"
         if percent
@@ -699,19 +830,32 @@ def ask(data, selection, question, plot=None):
             else ("+" if delta > 0 else "") + money(delta)
         )
         difference = f" · {n1} minus {n0} {amount}"
-    if has("worst|best") and key in {
-        "Refund",
-        "RefundIncidence",
-        "RefundCount",
-        "Refunds",
-    }:
-        pairs = [max(pairs) if has("worst") else min(pairs)]
-    elif has("worst|lowest|least|most negative|smallest|biggest loss|largest loss") or (
-        has("biggest|largest|most") and has("loss|losses|lost|lose")
-    ):
-        pairs = [min(pairs)]
-    elif has("highest|best|most|largest|biggest"):
-        pairs = [max(pairs)]
+    rank = _rank(has, key)
+    if rank and comparison is None:
+        # Never describe a profitable group as a loss.
+        if has("loss|losses|lost|lose") and key in (
+            "Total",
+            "Margin",
+            "PerUserCM",
+            "Variable",
+            "VariablePerOrder",
+            "VariablePerUser",
+        ):
+            pairs = [p for p in pairs if p[0] < 0]
+            if not pairs:
+                return header + " · No losses in this breakdown."
+        if dim == 3 and key in {
+            "Repeat",
+            "RepeatAssigned",
+            "Conversion",
+            "OnTime",
+            "Refund",
+            "RefundIncidence",
+        }:
+            pairs.sort(key=lambda p: p[0], reverse=rank is max)
+        else:
+            target = rank(v for v, _, _ in pairs)
+            pairs = [p for p in pairs if p[0] == target]
     return (
         header
         + " · "

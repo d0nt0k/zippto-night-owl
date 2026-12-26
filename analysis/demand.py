@@ -3,6 +3,51 @@
 import numpy as np
 import pandas as pd
 
+FLAT = "Weekly level + flat city shares"
+SHAPED = "Weekly level + weekday shares"
+
+
+def evaluate(daily, origins, days):
+    """Forecast from the preceding 28 days, freezing the last available weekly level."""
+    rows = []
+    for origin in origins:
+        start = daily.d.min() + pd.Timedelta(weeks=origin)
+        train = daily[(daily.d >= start - pd.Timedelta(days=28)) & (daily.d < start)]
+        future = daily[(daily.d >= start) & (daily.d < start + pd.Timedelta(days=days))]
+        assert len(train) == 112 and len(future) == days * 4
+        scale = (
+            train[train.d >= start - pd.Timedelta(days=7)].orders.sum()
+            / train.orders.sum()
+        )
+        for city, r in future.groupby("city"):
+            e = train[train.city == city]
+            by_day = r.dow.map(e.groupby("dow").orders.sum()).to_numpy()
+            for method, pred in [
+                ("Flat 28-day mean", np.full(days, e.orders.mean())),
+                ("Repeat last week", np.tile(e.orders.to_numpy()[-7:], days // 7)),
+                ("Weekday mean", by_day / 4),
+                (SHAPED, by_day * scale),
+                (FLAT, np.full(days, e.orders.sum() * scale / 7)),
+            ]:
+                for date, p, y in zip(r.d, pred, r.orders, strict=True):
+                    rows.append((origin, city, date, method, p, y, abs(p - y)))
+    return pd.DataFrame(
+        rows,
+        columns=[
+            "train_through",
+            "city",
+            "date",
+            "method",
+            "prediction",
+            "actual",
+            "absolute_error",
+        ],
+    )
+
+
+def errors(frame):
+    return frame.groupby("method").absolute_error.mean().sort_values().to_dict()
+
 
 def planning(db, weekly):
     # Calendar ensures a missing delivery day would still enter the denominator.
@@ -26,57 +71,45 @@ def planning(db, weekly):
     split = pd.Timestamp("2026-10-26")
     early = daily[daily.d < split]
     recent = daily[daily.d >= split]
-    # A genuine 28-day forecast from the end of W4, preserving weekday alignment.
-    # Same inputs are used in model comparison, hence not independent validation.
-    tests = []
+    checks = evaluate(daily, [4], 28)
+    rolling = evaluate(daily, [4, 5, 6, 7], 7)
+    scores, next_week = errors(checks), errors(rolling)
+    # Locked to this archive. Revisit the allocation if either evaluation disagrees.
+    assert min(scores, key=scores.get) == min(next_week, key=next_week.get) == FLAT
     output = []
     summary = []
     for city, r in recent.groupby("city"):
         e = early[early.city == city]
-        actual = r.orders.to_numpy()
-        w4 = daily[daily.d.between("2026-10-19", "2026-10-25")].orders.sum()
-        for method, pred in [
-            ("Flat 28-day mean", np.full(28, e.orders.mean())),
-            ("Repeat last week", np.tile(e.orders.to_numpy()[-7:], 4)),
-            ("Weekday mean", r.dow.map(e.groupby("dow").orders.mean()).to_numpy()),
-            (
-                "Weekly level + weekday shares",
-                r.dow.map(e.groupby("dow").orders.sum()).to_numpy()
-                * w4
-                / early.orders.sum(),
-            ),
-        ]:
-            for date, p, y in zip(r.d, pred, actual, strict=True):
-                tests.append((city, date, method, p, y, abs(p - y)))
-        # Reconcile shares exactly to the selected network level. Paid demand is independent.
-        weekday = r.groupby("dow")[["orders", "paid"]].sum()
-        weekday["current"] = weekday.orders * weekly / recent.orders.sum()
-        weekday["all_paid"] = weekday.paid / 4
+        current = weekly * r.orders.sum() / recent.orders.sum() / 7
+        paid = r.paid.mean()
+        profile = r.groupby("dow").paid.mean()
         for date in pd.date_range("2026-11-23", periods=28):
-            row = weekday.loc[date.weekday()]
             output.append(
                 (
                     city,
                     date,
                     date.day_name(),
                     date.weekday() >= 5,
-                    row.current,
-                    row.all_paid,
-                    row.all_paid / 4,
+                    current,
+                    paid,
+                    paid / 4,
+                    profile.loc[date.weekday()],
                 )
             )
         summary.append(
             {
                 "city": city,
-                "current": weekday.current.sum() * 4,
+                "current": current * 28,
+                "current_nightly": current,
+                "paid_nightly": paid,
                 "paid_early": e.paid.sum(),
                 "paid_late": r.paid.sum(),
                 "paid_cm_early": e.cm.sum(),
                 "paid_cm_late": r.cm.sum(),
                 "paid_weekday": r[~r.weekend].paid.mean(),
                 "paid_weekend": r[r.weekend].paid.mean(),
-                "busiest": int(weekday.all_paid.idxmax()),
-                "peak": weekday.all_paid.max(),
+                "busiest": int(profile.idxmax()),
+                "peak": profile.max(),
             }
         )
     predictions = pd.DataFrame(
@@ -89,27 +122,24 @@ def planning(db, weekly):
             "current",
             "all_paid",
             "paid_per_store",
+            "paid_weekday_sensitivity",
         ],
-    )
-    checks = pd.DataFrame(
-        tests,
-        columns=["city", "date", "method", "prediction", "actual", "absolute_error"],
     )
     cities = pd.DataFrame(summary)
     for label, frame in [
         ("daily_plan", predictions),
         ("daily_backtest", checks),
+        ("daily_rolling", rolling),
         ("city_forecast", cities),
     ]:
         frame.to_csv(f"output/{label}.csv", index=False, float_format="%.12g")
     return {
         "city": summary,
-        "city_day_mae": checks.groupby("method")
-        .absolute_error.mean()
-        .sort_values()
-        .to_dict(),
+        "method": FLAT,
+        "city_day_mae": scores,
+        "rolling_mae": next_week,
         "weekday_profile": predictions.groupby(["city", "weekday"], sort=False)
-        .all_paid.mean()
+        .paid_weekday_sensitivity.mean()
         .unstack("city")
         .to_dict(),
     }

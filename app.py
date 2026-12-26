@@ -7,6 +7,7 @@ from pathlib import Path
 import plotly.graph_objects as go
 import streamlit as st
 
+import business
 import model
 from analysis import scenarios
 
@@ -16,15 +17,17 @@ st.set_page_config(
 
 
 @st.cache_resource
-def runtime(model_version, scenario_version, data_version):
+def runtime(business_version, model_version, scenario_version, data_version):
     # A warm Streamlit worker can pick up a new entry point but retain Python
     # imports from a previous release. Refresh once per source/data revision.
+    reload(business)
     metrics = reload(model)
     simulation = reload(scenarios)
     return metrics, simulation.simulate, metrics.read()
 
 
 metrics_api, simulate, data = runtime(
+    Path(business.__file__).stat().st_mtime_ns,
     Path(model.__file__).stat().st_mtime_ns,
     Path(scenarios.__file__).stat().st_mtime_ns,
     Path("data/cube.json").stat().st_mtime_ns,
@@ -216,8 +219,9 @@ with drill:
     )
     if s == ["*", "Night", "*", "*"]:
         target = int(data["payback"][1]["rollout_target"])
+        deficit = -data["forecast"]["scenarios"]["control"]["cm4"] / 100_000
         html(f"""<div class="owl sheet"><div class="title">Restore ₹25 at night. Test coverage before closing stores.</div>
-        <div class="sub">A full waiver would need <b>{target:,} extra paid orders</b> after withdrawal to recover the estimated night loss at recent unit margins. See Experiment for payback and Store simulator for the risk of a two-store pilot.</div></div>""")
+        <div class="sub">A full rollout would need <b>{target:,} extra paid orders</b> after withdrawal to recover only the waiver’s incremental night cost. At ₹25 and four stores per city, the network still faces a projected <b>₹{deficit:.2f} lakh loss over 28 nights</b>.</div></div>""")
     trend = split(data, s, 2)
     if len(trend) == 1:
         trend = split(data, s, "hr")
@@ -382,8 +386,14 @@ with trial:
         weeks,
         1000,
     )
-    html(
-        '<div class="owl caption">The weekly effect fell by <b>11.92 orders per 1,000</b> from the first to the second half (95% CI 7.92 to 15.93 fewer). The test compares the two halves within each user.</div>'
+    estimates(
+        "Did the order gap narrow?",
+        "Orders per 1,000 assigned. Compare each user’s weekly average in weeks 5–8 with weeks 1–4, then fit a straight line to each user’s eight weekly counts. The slope measures change per week.",
+        ex[19:21],
+        1000,
+    )
+    caption(
+        "Both checks show a shrinking advantage for free delivery. They reuse the same customers. The data cannot distinguish novelty from other changes over time."
     )
     estimates(
         "Did customers come back?",
@@ -397,8 +407,8 @@ with trial:
     central = recovery[1]
     html(
         table(
-            "How much later habit would cover the waiver?",
-            f"The estimated night loss of {money(float(central['loss_per_user']))} per assigned user divided by future contribution per paid order gives the extra orders needed per user. Counts round up using full precision.",
+            "How many extra paid orders would repay the waiver?",
+            f"The waiver’s incremental night cost of {money(float(central['loss_per_user']))} per assigned user divided by future contribution per paid order gives the extra orders needed per user. Counts round up using full precision.",
             [
                 "Future unit CM",
                 "Extra per user",
@@ -417,7 +427,7 @@ with trial:
         )
     )
     caption(
-        f"The middle row uses recent paid city projections. The others change unit CM by ±20%. Count only extra paid orders after withdrawal, holding fixed costs and daytime sales constant. Giving credit for the uncertain trial-period daytime gain instead lowers the full-rollout target to {int(recovery[4]['rollout_target']):,}. These are thresholds. No post-waiver outcomes were observed."
+        f"The middle row uses recent paid city projections. The others change unit CM by ±20%. Count only extra paid orders after withdrawal, holding fixed costs and daytime sales constant. Giving credit for the uncertain trial-period daytime gain instead lowers the full-rollout target to {int(recovery[4]['rollout_target']):,}. These thresholds cover only the fee experiment’s incremental cost. The operating deficit remains separate. No post-waiver outcomes were observed."
     )
     estimates(
         "Eight-week fee experiment",
@@ -664,22 +674,31 @@ with outlook:
     html(
         table(
             "28-night city plan",
-            "Current mix allocates the network forecast by recent city and weekday shares. The paid scenario uses control orders per assigned user. Weekday and weekend columns are orders per night at ₹25.",
-            ["City", "Current mix", "All ₹25", "Mon–Fri", "Sat–Sun", "Peak / store"],
+            "Split the last weekly volume by recent city shares and evenly across nights. The ₹25 scenario scales recent control demand separately. Per-store averages assume equal loads at four sites.",
+            [
+                "City",
+                "Current mix",
+                "All ₹25",
+                "Mix / night",
+                "₹25 / night",
+                "₹25 / store-night",
+            ],
             [
                 [
                     r["city"],
                     f"{r['current']:,.1f}",
                     f"{r['paid_late']:,.1f}",
-                    f"{r['paid_weekday']:.1f}",
-                    f"{r['paid_weekend']:.1f}",
-                    f"{r['peak'] / 4:.1f}",
+                    f"{r['current_nightly']:.1f}",
+                    f"{r['paid_nightly']:.1f}",
+                    f"{r['paid_nightly'] / 4:.1f}",
                 ]
                 for r in markets
             ],
         )
     )
-    chosen = st.selectbox("Paid demand by weekday", OPTIONS[0][1:], key="city_plan")
+    chosen = st.selectbox(
+        "Weeks 5–8 · Scaled control orders by weekday", OPTIONS[0][1:], key="city_plan"
+    )
     names = [
         "Monday",
         "Tuesday",
@@ -702,9 +721,9 @@ with outlook:
         )
     )
     fig.update_yaxes(range=[0, 1.22 * max(weekpath)])
-    chart(fig, "Paid orders per night", 270)
+    chart(fig, "Historical ₹25 scenario · orders per night", 270)
     caption(
-        f"{chosen} peaks on {names[weekpath.index(max(weekpath))]} at {max(weekpath):.1f} orders, or {max(weekpath) / 4:.1f} per site if split evenly across four stores. The dark bars mark weekends. Four recent observations per weekday give a rough staffing guide. Actual site loads will vary."
+        f"{chosen} peaked on {names[weekpath.index(max(weekpath))]} at {max(weekpath):.1f} orders, or {max(weekpath) / 4:.1f} per site if split evenly across four stores. The dark bars mark weekends. Only four observations inform each weekday. Keep the base plan level until new data show a reliable pattern."
     )
     html(
         table(
@@ -729,10 +748,10 @@ with outlook:
     html(
         table(
             "Daily allocation backtest",
-            "Train on weeks 1–4. Test on 112 city-dates in weeks 5–8. Each city-date counts equally. This is the same single test window as the weekly comparison.",
-            ["Demand rule", "Mean absolute error per city-night"],
+            "Mean absolute error per city-night. Forecast weeks 5–8 from week 4, then repeat one week ahead after weeks 4, 5, 6 and 7. Both checks use 28 days of history and score the same 112 city-dates.",
+            ["Demand rule", "Four weeks", "Rolling one week"],
             [
-                [name, f"{err:.2f} orders"]
+                [name, f"{err:.2f} orders", f"{plan['rolling_mae'][name]:.2f} orders"]
                 for name, err in sorted(
                     plan["city_day_mae"].items(), key=lambda pair: pair[1]
                 )
@@ -740,7 +759,7 @@ with outlook:
         )
     )
     caption(
-        "The first rule scales the previous week’s network volume using four weeks of city and weekday shares. Demand shocks and holiday effects are unknown."
+        "Flat allocation had the lowest average error in both checks. It was added after reviewing these dates. Future accuracy and the effect of universal paid service remain uncertain."
     )
 with chat:
     linked()
@@ -749,14 +768,14 @@ with chat:
         "Try “Day vs night AOV”, “Night orders by week” or “Which city has the most repeat buyers?” The latest breakdown includes a chart. Differences in rates use percentage points (pp).",
     )
     caption(
-        "This rule-based chat inherits the filters above. Lift compares both night groups. Forecasts use the network unless you name a city. Enter Q1 to Q12 for unfiltered business answers."
+        "This rule-based chat inherits the filters above. Lift compares both night groups. Forecasts use the network unless you name a city. Paste a complete contest question or enter Q1 to Q12 for the full result, independent of filters."
     )
     if "history" not in st.session_state:
         st.session_state.history = []
     with st.form("question", clear_on_submit=True):
         q = st.text_input(
             "Ask about orders, margin, AOV, repeat, on-time rate, refunds, lift or forecast",
-            max_chars=160,
+            max_chars=512,
         )
         sent = st.form_submit_button("Ask")
     if sent and q.strip():

@@ -32,7 +32,7 @@ cities = pd.read_csv("output/city_forecast.csv").set_index("city")
 results = pd.read_csv("output/daily_backtest.csv", parse_dates=["date"])
 assert (
     len(plan) == 112
-    and len(results) == 448
+    and len(results) == 560
     and not plan.duplicated(["date", "city"]).any()
 )
 assert results.date.max() < plan.date.min()
@@ -47,10 +47,13 @@ np.testing.assert_allclose(
 )
 np.testing.assert_allclose(plan.groupby("city").all_paid.sum(), cities.paid_late)
 np.testing.assert_allclose(plan.groupby("city").current.sum(), cities.current)
-np.testing.assert_allclose(plan.groupby("city").paid_per_store.max(), cities.peak / 4)
+np.testing.assert_allclose(
+    plan.groupby("city").paid_weekday_sensitivity.max(), cities.peak
+)
 for weekend, key in [(True, "paid_weekend"), (False, "paid_weekday")]:
     np.testing.assert_allclose(
-        plan[plan.weekend == weekend].groupby("city").all_paid.mean(), cities[key]
+        plan[plan.weekend == weekend].groupby("city").paid_weekday_sensitivity.mean(),
+        cities[key],
     )
 np.testing.assert_allclose(
     [cities.paid_early.sum(), cities.paid_late.sum()], [13542.64614, 13766.31552]
@@ -61,5 +64,12 @@ for name, group in results.groupby("method"):
         group.absolute_error, abs(group.prediction - group.actual), atol=1e-7
     )
     assert np.isclose(group.absolute_error.mean(), f["planning"]["city_day_mae"][name])
-assert round(min(f["planning"]["city_day_mae"].values()), 2) == 9.36
-print("112 planning rows, 448 backtest rows and paid scenario stability matched.")
+p = f["planning"]
+assert p["method"] == "Weekly level + flat city shares"
+assert round(p["city_day_mae"][p["method"]], 2) == 8.79
+assert round(p["rolling_mae"][p["method"]], 2) == 9.02
+assert (plan.groupby("city")[["current", "all_paid"]].nunique() == 1).all().all()
+np.testing.assert_allclose(plan.paid_per_store * 4, plan.all_paid)
+np.testing.assert_allclose(cities.current_nightly * 28, cities.current)
+np.testing.assert_allclose(cities.paid_nightly * 28, cities.paid_late)
+print("112 nightly estimates matched the city, network and fee scenarios.")

@@ -1,449 +1,561 @@
-city,date,method,prediction,actual,absolute_error
-Bengaluru,2026-10-26,Flat 28-day mean,186.642857143,179,7.64285714286
-Bengaluru,2026-10-27,Flat 28-day mean,186.642857143,172,14.6428571429
-Bengaluru,2026-10-28,Flat 28-day mean,186.642857143,178,8.64285714286
-Bengaluru,2026-10-29,Flat 28-day mean,186.642857143,166,20.6428571429
-Bengaluru,2026-10-30,Flat 28-day mean,186.642857143,184,2.64285714286
-Bengaluru,2026-10-31,Flat 28-day mean,186.642857143,184,2.64285714286
-Bengaluru,2026-11-01,Flat 28-day mean,186.642857143,167,19.6428571429
-Bengaluru,2026-11-02,Flat 28-day mean,186.642857143,166,20.6428571429
-Bengaluru,2026-11-03,Flat 28-day mean,186.642857143,193,6.35714285714
-Bengaluru,2026-11-04,Flat 28-day mean,186.642857143,169,17.6428571429
-Bengaluru,2026-11-05,Flat 28-day mean,186.642857143,144,42.6428571429
-Bengaluru,2026-11-06,Flat 28-day mean,186.642857143,176,10.6428571429
-Bengaluru,2026-11-07,Flat 28-day mean,186.642857143,179,7.64285714286
-Bengaluru,2026-11-08,Flat 28-day mean,186.642857143,190,3.35714285714
-Bengaluru,2026-11-09,Flat 28-day mean,186.642857143,145,41.6428571429
-Bengaluru,2026-11-10,Flat 28-day mean,186.642857143,166,20.6428571429
-Bengaluru,2026-11-11,Flat 28-day mean,186.642857143,172,14.6428571429
-Bengaluru,2026-11-12,Flat 28-day mean,186.642857143,171,15.6428571429
-Bengaluru,2026-11-13,Flat 28-day mean,186.642857143,158,28.6428571429
-Bengaluru,2026-11-14,Flat 28-day mean,186.642857143,174,12.6428571429
-Bengaluru,2026-11-15,Flat 28-day mean,186.642857143,188,1.35714285714
-Bengaluru,2026-11-16,Flat 28-day mean,186.642857143,182,4.64285714286
-Bengaluru,2026-11-17,Flat 28-day mean,186.642857143,186,0.642857142857
-Bengaluru,2026-11-18,Flat 28-day mean,186.642857143,173,13.6428571429
-Bengaluru,2026-11-19,Flat 28-day mean,186.642857143,144,42.6428571429
-Bengaluru,2026-11-20,Flat 28-day mean,186.642857143,178,8.64285714286
-Bengaluru,2026-11-21,Flat 28-day mean,186.642857143,182,4.64285714286
-Bengaluru,2026-11-22,Flat 28-day mean,186.642857143,178,8.64285714286
-Bengaluru,2026-10-26,Repeat last week,170,179,9
-Bengaluru,2026-10-27,Repeat last week,175,172,3
-Bengaluru,2026-10-28,Repeat last week,198,178,20
-Bengaluru,2026-10-29,Repeat last week,163,166,3
-Bengaluru,2026-10-30,Repeat last week,175,184,9
-Bengaluru,2026-10-31,Repeat last week,156,184,28
-Bengaluru,2026-11-01,Repeat last week,184,167,17
-Bengaluru,2026-11-02,Repeat last week,170,166,4
-Bengaluru,2026-11-03,Repeat last week,175,193,18
-Bengaluru,2026-11-04,Repeat last week,198,169,29
-Bengaluru,2026-11-05,Repeat last week,163,144,19
-Bengaluru,2026-11-06,Repeat last week,175,176,1
-Bengaluru,2026-11-07,Repeat last week,156,179,23
-Bengaluru,2026-11-08,Repeat last week,184,190,6
-Bengaluru,2026-11-09,Repeat last week,170,145,25
-Bengaluru,2026-11-10,Repeat last week,175,166,9
-Bengaluru,2026-11-11,Repeat last week,198,172,26
-Bengaluru,2026-11-12,Repeat last week,163,171,8
-Bengaluru,2026-11-13,Repeat last week,175,158,17
-Bengaluru,2026-11-14,Repeat last week,156,174,18
-Bengaluru,2026-11-15,Repeat last week,184,188,4
-Bengaluru,2026-11-16,Repeat last week,170,182,12
-Bengaluru,2026-11-17,Repeat last week,175,186,11
-Bengaluru,2026-11-18,Repeat last week,198,173,25
-Bengaluru,2026-11-19,Repeat last week,163,144,19
-Bengaluru,2026-11-20,Repeat last week,175,178,3
-Bengaluru,2026-11-21,Repeat last week,156,182,26
-Bengaluru,2026-11-22,Repeat last week,184,178,6
-Bengaluru,2026-10-26,Weekday mean,186,179,7
-Bengaluru,2026-10-27,Weekday mean,183.75,172,11.75
-Bengaluru,2026-10-28,Weekday mean,194.75,178,16.75
-Bengaluru,2026-10-29,Weekday mean,183.25,166,17.25
-Bengaluru,2026-10-30,Weekday mean,185.5,184,1.5
-Bengaluru,2026-10-31,Weekday mean,186.75,184,2.75
-Bengaluru,2026-11-01,Weekday mean,186.5,167,19.5
-Bengaluru,2026-11-02,Weekday mean,186,166,20
-Bengaluru,2026-11-03,Weekday mean,183.75,193,9.25
-Bengaluru,2026-11-04,Weekday mean,194.75,169,25.75
-Bengaluru,2026-11-05,Weekday mean,183.25,144,39.25
-Bengaluru,2026-11-06,Weekday mean,185.5,176,9.5
-Bengaluru,2026-11-07,Weekday mean,186.75,179,7.75
-Bengaluru,2026-11-08,Weekday mean,186.5,190,3.5
-Bengaluru,2026-11-09,Weekday mean,186,145,41
-Bengaluru,2026-11-10,Weekday mean,183.75,166,17.75
-Bengaluru,2026-11-11,Weekday mean,194.75,172,22.75
-Bengaluru,2026-11-12,Weekday mean,183.25,171,12.25
-Bengaluru,2026-11-13,Weekday mean,185.5,158,27.5
-Bengaluru,2026-11-14,Weekday mean,186.75,174,12.75
-Bengaluru,2026-11-15,Weekday mean,186.5,188,1.5
-Bengaluru,2026-11-16,Weekday mean,186,182,4
-Bengaluru,2026-11-17,Weekday mean,183.75,186,2.25
-Bengaluru,2026-11-18,Weekday mean,194.75,173,21.75
-Bengaluru,2026-11-19,Weekday mean,183.25,144,39.25
-Bengaluru,2026-11-20,Weekday mean,185.5,178,7.5
-Bengaluru,2026-11-21,Weekday mean,186.75,182,4.75
-Bengaluru,2026-11-22,Weekday mean,186.5,178,8.5
-Bengaluru,2026-10-26,Weekly level + weekday shares,175.837482573,179,3.16251742681
-Bengaluru,2026-10-27,Weekly level + weekday shares,173.710416252,172,1.71041625174
-Bengaluru,2026-10-28,Weekly level + weekday shares,184.109407157,178,6.10940715661
-Bengaluru,2026-10-29,Weekly level + weekday shares,173.237734847,166,7.23773484698
-Bengaluru,2026-10-30,Weekly level + weekday shares,175.364801168,184,8.63519883157
-Bengaluru,2026-10-31,Weekly level + weekday shares,176.54650468,184,7.45349531966
-Bengaluru,2026-11-01,Weekly level + weekday shares,176.310163978,167,9.31016397796
-Bengaluru,2026-11-02,Weekly level + weekday shares,175.837482573,166,9.83748257319
-Bengaluru,2026-11-03,Weekly level + weekday shares,173.710416252,193,19.2895837483
-Bengaluru,2026-11-04,Weekly level + weekday shares,184.109407157,169,15.1094071566
-Bengaluru,2026-11-05,Weekly level + weekday shares,173.237734847,144,29.237734847
-Bengaluru,2026-11-06,Weekly level + weekday shares,175.364801168,176,0.635198831574
-Bengaluru,2026-11-07,Weekly level + weekday shares,176.54650468,179,2.45349531966
-Bengaluru,2026-11-08,Weekly level + weekday shares,176.310163978,190,13.689836022
-Bengaluru,2026-11-09,Weekly level + weekday shares,175.837482573,145,30.8374825732
-Bengaluru,2026-11-10,Weekly level + weekday shares,173.710416252,166,7.71041625174
-Bengaluru,2026-11-11,Weekly level + weekday shares,184.109407157,172,12.1094071566
-Bengaluru,2026-11-12,Weekly level + weekday shares,173.237734847,171,2.23773484698
-Bengaluru,2026-11-13,Weekly level + weekday shares,175.364801168,158,17.3648011684
-Bengaluru,2026-11-14,Weekly level + weekday shares,176.54650468,174,2.54650468034
-Bengaluru,2026-11-15,Weekly level + weekday shares,176.310163978,188,11.689836022
-Bengaluru,2026-11-16,Weekly level + weekday shares,175.837482573,182,6.16251742681
-Bengaluru,2026-11-17,Weekly level + weekday shares,173.710416252,186,12.2895837483
-Bengaluru,2026-11-18,Weekly level + weekday shares,184.109407157,173,11.1094071566
-Bengaluru,2026-11-19,Weekly level + weekday shares,173.237734847,144,29.237734847
-Bengaluru,2026-11-20,Weekly level + weekday shares,175.364801168,178,2.63519883157
-Bengaluru,2026-11-21,Weekly level + weekday shares,176.54650468,182,5.45349531966
-Bengaluru,2026-11-22,Weekly level + weekday shares,176.310163978,178,1.68983602204
-Gurugram,2026-10-26,Flat 28-day mean,95.4285714286,77,18.4285714286
-Gurugram,2026-10-27,Flat 28-day mean,95.4285714286,99,3.57142857143
-Gurugram,2026-10-28,Flat 28-day mean,95.4285714286,90,5.42857142857
-Gurugram,2026-10-29,Flat 28-day mean,95.4285714286,80,15.4285714286
-Gurugram,2026-10-30,Flat 28-day mean,95.4285714286,98,2.57142857143
-Gurugram,2026-10-31,Flat 28-day mean,95.4285714286,97,1.57142857143
-Gurugram,2026-11-01,Flat 28-day mean,95.4285714286,91,4.42857142857
-Gurugram,2026-11-02,Flat 28-day mean,95.4285714286,100,4.57142857143
-Gurugram,2026-11-03,Flat 28-day mean,95.4285714286,84,11.4285714286
-Gurugram,2026-11-04,Flat 28-day mean,95.4285714286,96,0.571428571429
-Gurugram,2026-11-05,Flat 28-day mean,95.4285714286,105,9.57142857143
-Gurugram,2026-11-06,Flat 28-day mean,95.4285714286,92,3.42857142857
-Gurugram,2026-11-07,Flat 28-day mean,95.4285714286,96,0.571428571429
-Gurugram,2026-11-08,Flat 28-day mean,95.4285714286,81,14.4285714286
-Gurugram,2026-11-09,Flat 28-day mean,95.4285714286,104,8.57142857143
-Gurugram,2026-11-10,Flat 28-day mean,95.4285714286,93,2.42857142857
-Gurugram,2026-11-11,Flat 28-day mean,95.4285714286,91,4.42857142857
-Gurugram,2026-11-12,Flat 28-day mean,95.4285714286,94,1.42857142857
-Gurugram,2026-11-13,Flat 28-day mean,95.4285714286,91,4.42857142857
-Gurugram,2026-11-14,Flat 28-day mean,95.4285714286,99,3.57142857143
-Gurugram,2026-11-15,Flat 28-day mean,95.4285714286,90,5.42857142857
-Gurugram,2026-11-16,Flat 28-day mean,95.4285714286,92,3.42857142857
-Gurugram,2026-11-17,Flat 28-day mean,95.4285714286,79,16.4285714286
-Gurugram,2026-11-18,Flat 28-day mean,95.4285714286,97,1.57142857143
-Gurugram,2026-11-19,Flat 28-day mean,95.4285714286,88,7.42857142857
-Gurugram,2026-11-20,Flat 28-day mean,95.4285714286,98,2.57142857143
-Gurugram,2026-11-21,Flat 28-day mean,95.4285714286,82,13.4285714286
-Gurugram,2026-11-22,Flat 28-day mean,95.4285714286,83,12.4285714286
-Gurugram,2026-10-26,Repeat last week,77,77,0
-Gurugram,2026-10-27,Repeat last week,101,99,2
-Gurugram,2026-10-28,Repeat last week,94,90,4
-Gurugram,2026-10-29,Repeat last week,98,80,18
-Gurugram,2026-10-30,Repeat last week,98,98,0
-Gurugram,2026-10-31,Repeat last week,91,97,6
-Gurugram,2026-11-01,Repeat last week,98,91,7
-Gurugram,2026-11-02,Repeat last week,77,100,23
-Gurugram,2026-11-03,Repeat last week,101,84,17
-Gurugram,2026-11-04,Repeat last week,94,96,2
-Gurugram,2026-11-05,Repeat last week,98,105,7
-Gurugram,2026-11-06,Repeat last week,98,92,6
-Gurugram,2026-11-07,Repeat last week,91,96,5
-Gurugram,2026-11-08,Repeat last week,98,81,17
-Gurugram,2026-11-09,Repeat last week,77,104,27
-Gurugram,2026-11-10,Repeat last week,101,93,8
-Gurugram,2026-11-11,Repeat last week,94,91,3
-Gurugram,2026-11-12,Repeat last week,98,94,4
-Gurugram,2026-11-13,Repeat last week,98,91,7
-Gurugram,2026-11-14,Repeat last week,91,99,8
-Gurugram,2026-11-15,Repeat last week,98,90,8
-Gurugram,2026-11-16,Repeat last week,77,92,15
-Gurugram,2026-11-17,Repeat last week,101,79,22
-Gurugram,2026-11-18,Repeat last week,94,97,3
-Gurugram,2026-11-19,Repeat last week,98,88,10
-Gurugram,2026-11-20,Repeat last week,98,98,0
-Gurugram,2026-11-21,Repeat last week,91,82,9
-Gurugram,2026-11-22,Repeat last week,98,83,15
-Gurugram,2026-10-26,Weekday mean,86.75,77,9.75
-Gurugram,2026-10-27,Weekday mean,98,99,1
-Gurugram,2026-10-28,Weekday mean,95.25,90,5.25
-Gurugram,2026-10-29,Weekday mean,95.75,80,15.75
-Gurugram,2026-10-30,Weekday mean,98.5,98,0.5
-Gurugram,2026-10-31,Weekday mean,94.25,97,2.75
-Gurugram,2026-11-01,Weekday mean,99.5,91,8.5
-Gurugram,2026-11-02,Weekday mean,86.75,100,13.25
-Gurugram,2026-11-03,Weekday mean,98,84,14
-Gurugram,2026-11-04,Weekday mean,95.25,96,0.75
-Gurugram,2026-11-05,Weekday mean,95.75,105,9.25
-Gurugram,2026-11-06,Weekday mean,98.5,92,6.5
-Gurugram,2026-11-07,Weekday mean,94.25,96,1.75
-Gurugram,2026-11-08,Weekday mean,99.5,81,18.5
-Gurugram,2026-11-09,Weekday mean,86.75,104,17.25
-Gurugram,2026-11-10,Weekday mean,98,93,5
-Gurugram,2026-11-11,Weekday mean,95.25,91,4.25
-Gurugram,2026-11-12,Weekday mean,95.75,94,1.75
-Gurugram,2026-11-13,Weekday mean,98.5,91,7.5
-Gurugram,2026-11-14,Weekday mean,94.25,99,4.75
-Gurugram,2026-11-15,Weekday mean,99.5,90,9.5
-Gurugram,2026-11-16,Weekday mean,86.75,92,5.25
-Gurugram,2026-11-17,Weekday mean,98,79,19
-Gurugram,2026-11-18,Weekday mean,95.25,97,1.75
-Gurugram,2026-11-19,Weekday mean,95.75,88,7.75
-Gurugram,2026-11-20,Weekday mean,98.5,98,0.5
-Gurugram,2026-11-21,Weekday mean,94.25,82,12.25
-Gurugram,2026-11-22,Weekday mean,99.5,83,16.5
-Gurugram,2026-10-26,Weekly level + weekday shares,82.010223727,77,5.01022372701
-Gurugram,2026-10-27,Weekly level + weekday shares,92.6455553343,99,6.35444466574
-Gurugram,2026-10-28,Weekly level + weekday shares,90.045807608,90,0.0458076080462
-Gurugram,2026-10-29,Weekly level + weekday shares,90.5184890128,80,10.5184890128
-Gurugram,2026-10-30,Weekly level + weekday shares,93.118236739,98,4.88176326097
-Gurugram,2026-10-31,Weekly level + weekday shares,89.1004447985,97,7.89955520149
-Gurugram,2026-11-01,Weekly level + weekday shares,94.0635995486,91,3.06359954856
-Gurugram,2026-11-02,Weekly level + weekday shares,82.010223727,100,17.989776273
-Gurugram,2026-11-03,Weekly level + weekday shares,92.6455553343,84,8.64555533426
-Gurugram,2026-11-04,Weekly level + weekday shares,90.045807608,96,5.95419239195
-Gurugram,2026-11-05,Weekly level + weekday shares,90.5184890128,105,14.4815109872
-Gurugram,2026-11-06,Weekly level + weekday shares,93.118236739,92,1.11823673903
-Gurugram,2026-11-07,Weekly level + weekday shares,89.1004447985,96,6.89955520149
-Gurugram,2026-11-08,Weekly level + weekday shares,94.0635995486,81,13.0635995486
-Gurugram,2026-11-09,Weekly level + weekday shares,82.010223727,104,21.989776273
-Gurugram,2026-11-10,Weekly level + weekday shares,92.6455553343,93,0.354444665737
-Gurugram,2026-11-11,Weekly level + weekday shares,90.045807608,91,0.954192391954
-Gurugram,2026-11-12,Weekly level + weekday shares,90.5184890128,94,3.48151098719
-Gurugram,2026-11-13,Weekly level + weekday shares,93.118236739,91,2.11823673903
-Gurugram,2026-11-14,Weekly level + weekday shares,89.1004447985,99,9.89955520149
-Gurugram,2026-11-15,Weekly level + weekday shares,94.0635995486,90,4.06359954856
-Gurugram,2026-11-16,Weekly level + weekday shares,82.010223727,92,9.98977627299
-Gurugram,2026-11-17,Weekly level + weekday shares,92.6455553343,79,13.6455553343
-Gurugram,2026-11-18,Weekly level + weekday shares,90.045807608,97,6.95419239195
-Gurugram,2026-11-19,Weekly level + weekday shares,90.5184890128,88,2.51848901281
-Gurugram,2026-11-20,Weekly level + weekday shares,93.118236739,98,4.88176326097
-Gurugram,2026-11-21,Weekly level + weekday shares,89.1004447985,82,7.10044479851
-Gurugram,2026-11-22,Weekly level + weekday shares,94.0635995486,83,11.0635995486
-Hyderabad,2026-10-26,Flat 28-day mean,93.2142857143,79,14.2142857143
-Hyderabad,2026-10-27,Flat 28-day mean,93.2142857143,89,4.21428571429
-Hyderabad,2026-10-28,Flat 28-day mean,93.2142857143,114,20.7857142857
-Hyderabad,2026-10-29,Flat 28-day mean,93.2142857143,83,10.2142857143
-Hyderabad,2026-10-30,Flat 28-day mean,93.2142857143,87,6.21428571429
-Hyderabad,2026-10-31,Flat 28-day mean,93.2142857143,74,19.2142857143
-Hyderabad,2026-11-01,Flat 28-day mean,93.2142857143,88,5.21428571429
-Hyderabad,2026-11-02,Flat 28-day mean,93.2142857143,98,4.78571428571
-Hyderabad,2026-11-03,Flat 28-day mean,93.2142857143,82,11.2142857143
-Hyderabad,2026-11-04,Flat 28-day mean,93.2142857143,84,9.21428571429
-Hyderabad,2026-11-05,Flat 28-day mean,93.2142857143,99,5.78571428571
-Hyderabad,2026-11-06,Flat 28-day mean,93.2142857143,88,5.21428571429
-Hyderabad,2026-11-07,Flat 28-day mean,93.2142857143,89,4.21428571429
-Hyderabad,2026-11-08,Flat 28-day mean,93.2142857143,89,4.21428571429
-Hyderabad,2026-11-09,Flat 28-day mean,93.2142857143,100,6.78571428571
-Hyderabad,2026-11-10,Flat 28-day mean,93.2142857143,74,19.2142857143
-Hyderabad,2026-11-11,Flat 28-day mean,93.2142857143,92,1.21428571429
-Hyderabad,2026-11-12,Flat 28-day mean,93.2142857143,94,0.785714285714
-Hyderabad,2026-11-13,Flat 28-day mean,93.2142857143,85,8.21428571429
-Hyderabad,2026-11-14,Flat 28-day mean,93.2142857143,86,7.21428571429
-Hyderabad,2026-11-15,Flat 28-day mean,93.2142857143,92,1.21428571429
-Hyderabad,2026-11-16,Flat 28-day mean,93.2142857143,83,10.2142857143
-Hyderabad,2026-11-17,Flat 28-day mean,93.2142857143,80,13.2142857143
-Hyderabad,2026-11-18,Flat 28-day mean,93.2142857143,96,2.78571428571
-Hyderabad,2026-11-19,Flat 28-day mean,93.2142857143,84,9.21428571429
-Hyderabad,2026-11-20,Flat 28-day mean,93.2142857143,73,20.2142857143
-Hyderabad,2026-11-21,Flat 28-day mean,93.2142857143,75,18.2142857143
-Hyderabad,2026-11-22,Flat 28-day mean,93.2142857143,94,0.785714285714
-Hyderabad,2026-10-26,Repeat last week,93,79,14
-Hyderabad,2026-10-27,Repeat last week,91,89,2
-Hyderabad,2026-10-28,Repeat last week,88,114,26
-Hyderabad,2026-10-29,Repeat last week,97,83,14
-Hyderabad,2026-10-30,Repeat last week,90,87,3
-Hyderabad,2026-10-31,Repeat last week,74,74,0
-Hyderabad,2026-11-01,Repeat last week,75,88,13
-Hyderabad,2026-11-02,Repeat last week,93,98,5
-Hyderabad,2026-11-03,Repeat last week,91,82,9
-Hyderabad,2026-11-04,Repeat last week,88,84,4
-Hyderabad,2026-11-05,Repeat last week,97,99,2
-Hyderabad,2026-11-06,Repeat last week,90,88,2
-Hyderabad,2026-11-07,Repeat last week,74,89,15
-Hyderabad,2026-11-08,Repeat last week,75,89,14
-Hyderabad,2026-11-09,Repeat last week,93,100,7
-Hyderabad,2026-11-10,Repeat last week,91,74,17
-Hyderabad,2026-11-11,Repeat last week,88,92,4
-Hyderabad,2026-11-12,Repeat last week,97,94,3
-Hyderabad,2026-11-13,Repeat last week,90,85,5
-Hyderabad,2026-11-14,Repeat last week,74,86,12
-Hyderabad,2026-11-15,Repeat last week,75,92,17
-Hyderabad,2026-11-16,Repeat last week,93,83,10
-Hyderabad,2026-11-17,Repeat last week,91,80,11
-Hyderabad,2026-11-18,Repeat last week,88,96,8
-Hyderabad,2026-11-19,Repeat last week,97,84,13
-Hyderabad,2026-11-20,Repeat last week,90,73,17
-Hyderabad,2026-11-21,Repeat last week,74,75,1
-Hyderabad,2026-11-22,Repeat last week,75,94,19
-Hyderabad,2026-10-26,Weekday mean,93.5,79,14.5
-Hyderabad,2026-10-27,Weekday mean,87.25,89,1.75
-Hyderabad,2026-10-28,Weekday mean,108.5,114,5.5
-Hyderabad,2026-10-29,Weekday mean,90.75,83,7.75
-Hyderabad,2026-10-30,Weekday mean,90.5,87,3.5
-Hyderabad,2026-10-31,Weekday mean,91,74,17
-Hyderabad,2026-11-01,Weekday mean,91,88,3
-Hyderabad,2026-11-02,Weekday mean,93.5,98,4.5
-Hyderabad,2026-11-03,Weekday mean,87.25,82,5.25
-Hyderabad,2026-11-04,Weekday mean,108.5,84,24.5
-Hyderabad,2026-11-05,Weekday mean,90.75,99,8.25
-Hyderabad,2026-11-06,Weekday mean,90.5,88,2.5
-Hyderabad,2026-11-07,Weekday mean,91,89,2
-Hyderabad,2026-11-08,Weekday mean,91,89,2
-Hyderabad,2026-11-09,Weekday mean,93.5,100,6.5
-Hyderabad,2026-11-10,Weekday mean,87.25,74,13.25
-Hyderabad,2026-11-11,Weekday mean,108.5,92,16.5
-Hyderabad,2026-11-12,Weekday mean,90.75,94,3.25
-Hyderabad,2026-11-13,Weekday mean,90.5,85,5.5
-Hyderabad,2026-11-14,Weekday mean,91,86,5
-Hyderabad,2026-11-15,Weekday mean,91,92,1
-Hyderabad,2026-11-16,Weekday mean,93.5,83,10.5
-Hyderabad,2026-11-17,Weekday mean,87.25,80,7.25
-Hyderabad,2026-11-18,Weekday mean,108.5,96,12.5
-Hyderabad,2026-11-19,Weekday mean,90.75,84,6.75
-Hyderabad,2026-11-20,Weekday mean,90.5,73,17.5
-Hyderabad,2026-11-21,Weekday mean,91,75,16
-Hyderabad,2026-11-22,Weekday mean,91,94,3
-Hyderabad,2026-10-26,Weekly level + weekday shares,88.3914226914,79,9.39142269136
-Hyderabad,2026-10-27,Weekly level + weekday shares,82.4829051318,89,6.51709486822
-Hyderabad,2026-10-28,Weekly level + weekday shares,102.571864834,114,11.4281351656
-Hyderabad,2026-10-29,Weekly level + weekday shares,85.7916749651,83,2.79167496515
-Hyderabad,2026-10-30,Weekly level + weekday shares,85.5553342628,87,1.44466573724
-Hyderabad,2026-10-31,Weekly level + weekday shares,86.0280156675,74,12.0280156675
-Hyderabad,2026-11-01,Weekly level + weekday shares,86.0280156675,88,1.97198433247
-Hyderabad,2026-11-02,Weekly level + weekday shares,88.3914226914,98,9.60857730864
-Hyderabad,2026-11-03,Weekly level + weekday shares,82.4829051318,82,0.48290513178
-Hyderabad,2026-11-04,Weekly level + weekday shares,102.571864834,84,18.5718648344
-Hyderabad,2026-11-05,Weekly level + weekday shares,85.7916749651,99,13.2083250349
-Hyderabad,2026-11-06,Weekly level + weekday shares,85.5553342628,88,2.44466573724
-Hyderabad,2026-11-07,Weekly level + weekday shares,86.0280156675,89,2.97198433247
-Hyderabad,2026-11-08,Weekly level + weekday shares,86.0280156675,89,2.97198433247
-Hyderabad,2026-11-09,Weekly level + weekday shares,88.3914226914,100,11.6085773086
-Hyderabad,2026-11-10,Weekly level + weekday shares,82.4829051318,74,8.48290513178
-Hyderabad,2026-11-11,Weekly level + weekday shares,102.571864834,92,10.5718648344
-Hyderabad,2026-11-12,Weekly level + weekday shares,85.7916749651,94,8.20832503485
-Hyderabad,2026-11-13,Weekly level + weekday shares,85.5553342628,85,0.555334262763
-Hyderabad,2026-11-14,Weekly level + weekday shares,86.0280156675,86,0.0280156675297
-Hyderabad,2026-11-15,Weekly level + weekday shares,86.0280156675,92,5.97198433247
-Hyderabad,2026-11-16,Weekly level + weekday shares,88.3914226914,83,5.39142269136
-Hyderabad,2026-11-17,Weekly level + weekday shares,82.4829051318,80,2.48290513178
-Hyderabad,2026-11-18,Weekly level + weekday shares,102.571864834,96,6.57186483436
-Hyderabad,2026-11-19,Weekly level + weekday shares,85.7916749651,84,1.79167496515
-Hyderabad,2026-11-20,Weekly level + weekday shares,85.5553342628,73,12.5553342628
-Hyderabad,2026-11-21,Weekly level + weekday shares,86.0280156675,75,11.0280156675
-Hyderabad,2026-11-22,Weekly level + weekday shares,86.0280156675,94,7.97198433247
-Mumbai,2026-10-26,Flat 28-day mean,162.678571429,145,17.6785714286
-Mumbai,2026-10-27,Flat 28-day mean,162.678571429,162,0.678571428571
-Mumbai,2026-10-28,Flat 28-day mean,162.678571429,161,1.67857142857
-Mumbai,2026-10-29,Flat 28-day mean,162.678571429,142,20.6785714286
-Mumbai,2026-10-30,Flat 28-day mean,162.678571429,152,10.6785714286
-Mumbai,2026-10-31,Flat 28-day mean,162.678571429,139,23.6785714286
-Mumbai,2026-11-01,Flat 28-day mean,162.678571429,161,1.67857142857
-Mumbai,2026-11-02,Flat 28-day mean,162.678571429,157,5.67857142857
-Mumbai,2026-11-03,Flat 28-day mean,162.678571429,166,3.32142857143
-Mumbai,2026-11-04,Flat 28-day mean,162.678571429,153,9.67857142857
-Mumbai,2026-11-05,Flat 28-day mean,162.678571429,174,11.3214285714
-Mumbai,2026-11-06,Flat 28-day mean,162.678571429,168,5.32142857143
-Mumbai,2026-11-07,Flat 28-day mean,162.678571429,165,2.32142857143
-Mumbai,2026-11-08,Flat 28-day mean,162.678571429,154,8.67857142857
-Mumbai,2026-11-09,Flat 28-day mean,162.678571429,160,2.67857142857
-Mumbai,2026-11-10,Flat 28-day mean,162.678571429,189,26.3214285714
-Mumbai,2026-11-11,Flat 28-day mean,162.678571429,149,13.6785714286
-Mumbai,2026-11-12,Flat 28-day mean,162.678571429,151,11.6785714286
-Mumbai,2026-11-13,Flat 28-day mean,162.678571429,171,8.32142857143
-Mumbai,2026-11-14,Flat 28-day mean,162.678571429,165,2.32142857143
-Mumbai,2026-11-15,Flat 28-day mean,162.678571429,123,39.6785714286
-Mumbai,2026-11-16,Flat 28-day mean,162.678571429,142,20.6785714286
-Mumbai,2026-11-17,Flat 28-day mean,162.678571429,171,8.32142857143
-Mumbai,2026-11-18,Flat 28-day mean,162.678571429,185,22.3214285714
-Mumbai,2026-11-19,Flat 28-day mean,162.678571429,131,31.6785714286
-Mumbai,2026-11-20,Flat 28-day mean,162.678571429,167,4.32142857143
-Mumbai,2026-11-21,Flat 28-day mean,162.678571429,166,3.32142857143
-Mumbai,2026-11-22,Flat 28-day mean,162.678571429,149,13.6785714286
-Mumbai,2026-10-26,Repeat last week,150,145,5
-Mumbai,2026-10-27,Repeat last week,154,162,8
-Mumbai,2026-10-28,Repeat last week,147,161,14
-Mumbai,2026-10-29,Repeat last week,138,142,4
-Mumbai,2026-10-30,Repeat last week,158,152,6
-Mumbai,2026-10-31,Repeat last week,151,139,12
-Mumbai,2026-11-01,Repeat last week,176,161,15
-Mumbai,2026-11-02,Repeat last week,150,157,7
-Mumbai,2026-11-03,Repeat last week,154,166,12
-Mumbai,2026-11-04,Repeat last week,147,153,6
-Mumbai,2026-11-05,Repeat last week,138,174,36
-Mumbai,2026-11-06,Repeat last week,158,168,10
-Mumbai,2026-11-07,Repeat last week,151,165,14
-Mumbai,2026-11-08,Repeat last week,176,154,22
-Mumbai,2026-11-09,Repeat last week,150,160,10
-Mumbai,2026-11-10,Repeat last week,154,189,35
-Mumbai,2026-11-11,Repeat last week,147,149,2
-Mumbai,2026-11-12,Repeat last week,138,151,13
-Mumbai,2026-11-13,Repeat last week,158,171,13
-Mumbai,2026-11-14,Repeat last week,151,165,14
-Mumbai,2026-11-15,Repeat last week,176,123,53
-Mumbai,2026-11-16,Repeat last week,150,142,8
-Mumbai,2026-11-17,Repeat last week,154,171,17
-Mumbai,2026-11-18,Repeat last week,147,185,38
-Mumbai,2026-11-19,Repeat last week,138,131,7
-Mumbai,2026-11-20,Repeat last week,158,167,9
-Mumbai,2026-11-21,Repeat last week,151,166,15
-Mumbai,2026-11-22,Repeat last week,176,149,27
-Mumbai,2026-10-26,Weekday mean,165,145,20
-Mumbai,2026-10-27,Weekday mean,169.75,162,7.75
-Mumbai,2026-10-28,Weekday mean,153.5,161,7.5
-Mumbai,2026-10-29,Weekday mean,161.75,142,19.75
-Mumbai,2026-10-30,Weekday mean,161.5,152,9.5
-Mumbai,2026-10-31,Weekday mean,156.5,139,17.5
-Mumbai,2026-11-01,Weekday mean,170.75,161,9.75
-Mumbai,2026-11-02,Weekday mean,165,157,8
-Mumbai,2026-11-03,Weekday mean,169.75,166,3.75
-Mumbai,2026-11-04,Weekday mean,153.5,153,0.5
-Mumbai,2026-11-05,Weekday mean,161.75,174,12.25
-Mumbai,2026-11-06,Weekday mean,161.5,168,6.5
-Mumbai,2026-11-07,Weekday mean,156.5,165,8.5
-Mumbai,2026-11-08,Weekday mean,170.75,154,16.75
-Mumbai,2026-11-09,Weekday mean,165,160,5
-Mumbai,2026-11-10,Weekday mean,169.75,189,19.25
-Mumbai,2026-11-11,Weekday mean,153.5,149,4.5
-Mumbai,2026-11-12,Weekday mean,161.75,151,10.75
-Mumbai,2026-11-13,Weekday mean,161.5,171,9.5
-Mumbai,2026-11-14,Weekday mean,156.5,165,8.5
-Mumbai,2026-11-15,Weekday mean,170.75,123,47.75
-Mumbai,2026-11-16,Weekday mean,165,142,23
-Mumbai,2026-11-17,Weekday mean,169.75,171,1.25
-Mumbai,2026-11-18,Weekday mean,153.5,185,31.5
-Mumbai,2026-11-19,Weekday mean,161.75,131,30.75
-Mumbai,2026-11-20,Weekday mean,161.5,167,5.5
-Mumbai,2026-11-21,Weekday mean,156.5,166,9.5
-Mumbai,2026-11-22,Weekday mean,170.75,149,21.75
-Mumbai,2026-10-26,Weekly level + weekday shares,155.984863573,145,10.984863573
-Mumbai,2026-10-27,Weekly level + weekday shares,160.475336918,162,1.52466308172
-Mumbai,2026-10-28,Weekly level + weekday shares,145.113191263,161,15.8868087366
-Mumbai,2026-10-29,Weekly level + weekday shares,152.912434442,142,10.912434442
-Mumbai,2026-10-30,Weekly level + weekday shares,152.67609374,152,0.676093739627
-Mumbai,2026-10-31,Weekly level + weekday shares,147.949279692,139,8.94927969196
-Mumbai,2026-11-01,Weekly level + weekday shares,161.420699728,161,0.42069972781
-Mumbai,2026-11-02,Weekly level + weekday shares,155.984863573,157,1.01513642701
-Mumbai,2026-11-03,Weekly level + weekday shares,160.475336918,166,5.52466308172
-Mumbai,2026-11-04,Weekly level + weekday shares,145.113191263,153,7.88680873664
-Mumbai,2026-11-05,Weekly level + weekday shares,152.912434442,174,21.087565558
-Mumbai,2026-11-06,Weekly level + weekday shares,152.67609374,168,15.3239062604
-Mumbai,2026-11-07,Weekly level + weekday shares,147.949279692,165,17.050720308
-Mumbai,2026-11-08,Weekly level + weekday shares,161.420699728,154,7.42069972781
-Mumbai,2026-11-09,Weekly level + weekday shares,155.984863573,160,4.01513642701
-Mumbai,2026-11-10,Weekly level + weekday shares,160.475336918,189,28.5246630817
-Mumbai,2026-11-11,Weekly level + weekday shares,145.113191263,149,3.88680873664
-Mumbai,2026-11-12,Weekly level + weekday shares,152.912434442,151,1.91243444201
-Mumbai,2026-11-13,Weekly level + weekday shares,152.67609374,171,18.3239062604
-Mumbai,2026-11-14,Weekly level + weekday shares,147.949279692,165,17.050720308
-Mumbai,2026-11-15,Weekly level + weekday shares,161.420699728,123,38.4206997278
-Mumbai,2026-11-16,Weekly level + weekday shares,155.984863573,142,13.984863573
-Mumbai,2026-11-17,Weekly level + weekday shares,160.475336918,171,10.5246630817
-Mumbai,2026-11-18,Weekly level + weekday shares,145.113191263,185,39.8868087366
-Mumbai,2026-11-19,Weekly level + weekday shares,152.912434442,131,21.912434442
-Mumbai,2026-11-20,Weekly level + weekday shares,152.67609374,167,14.3239062604
-Mumbai,2026-11-21,Weekly level + weekday shares,147.949279692,166,18.050720308
-Mumbai,2026-11-22,Weekly level + weekday shares,161.420699728,149,12.4206997278
+train_through,city,date,method,prediction,actual,absolute_error
+4,Bengaluru,2026-10-26,Flat 28-day mean,186.642857143,179,7.64285714286
+4,Bengaluru,2026-10-27,Flat 28-day mean,186.642857143,172,14.6428571429
+4,Bengaluru,2026-10-28,Flat 28-day mean,186.642857143,178,8.64285714286
+4,Bengaluru,2026-10-29,Flat 28-day mean,186.642857143,166,20.6428571429
+4,Bengaluru,2026-10-30,Flat 28-day mean,186.642857143,184,2.64285714286
+4,Bengaluru,2026-10-31,Flat 28-day mean,186.642857143,184,2.64285714286
+4,Bengaluru,2026-11-01,Flat 28-day mean,186.642857143,167,19.6428571429
+4,Bengaluru,2026-11-02,Flat 28-day mean,186.642857143,166,20.6428571429
+4,Bengaluru,2026-11-03,Flat 28-day mean,186.642857143,193,6.35714285714
+4,Bengaluru,2026-11-04,Flat 28-day mean,186.642857143,169,17.6428571429
+4,Bengaluru,2026-11-05,Flat 28-day mean,186.642857143,144,42.6428571429
+4,Bengaluru,2026-11-06,Flat 28-day mean,186.642857143,176,10.6428571429
+4,Bengaluru,2026-11-07,Flat 28-day mean,186.642857143,179,7.64285714286
+4,Bengaluru,2026-11-08,Flat 28-day mean,186.642857143,190,3.35714285714
+4,Bengaluru,2026-11-09,Flat 28-day mean,186.642857143,145,41.6428571429
+4,Bengaluru,2026-11-10,Flat 28-day mean,186.642857143,166,20.6428571429
+4,Bengaluru,2026-11-11,Flat 28-day mean,186.642857143,172,14.6428571429
+4,Bengaluru,2026-11-12,Flat 28-day mean,186.642857143,171,15.6428571429
+4,Bengaluru,2026-11-13,Flat 28-day mean,186.642857143,158,28.6428571429
+4,Bengaluru,2026-11-14,Flat 28-day mean,186.642857143,174,12.6428571429
+4,Bengaluru,2026-11-15,Flat 28-day mean,186.642857143,188,1.35714285714
+4,Bengaluru,2026-11-16,Flat 28-day mean,186.642857143,182,4.64285714286
+4,Bengaluru,2026-11-17,Flat 28-day mean,186.642857143,186,0.642857142857
+4,Bengaluru,2026-11-18,Flat 28-day mean,186.642857143,173,13.6428571429
+4,Bengaluru,2026-11-19,Flat 28-day mean,186.642857143,144,42.6428571429
+4,Bengaluru,2026-11-20,Flat 28-day mean,186.642857143,178,8.64285714286
+4,Bengaluru,2026-11-21,Flat 28-day mean,186.642857143,182,4.64285714286
+4,Bengaluru,2026-11-22,Flat 28-day mean,186.642857143,178,8.64285714286
+4,Bengaluru,2026-10-26,Repeat last week,170,179,9
+4,Bengaluru,2026-10-27,Repeat last week,175,172,3
+4,Bengaluru,2026-10-28,Repeat last week,198,178,20
+4,Bengaluru,2026-10-29,Repeat last week,163,166,3
+4,Bengaluru,2026-10-30,Repeat last week,175,184,9
+4,Bengaluru,2026-10-31,Repeat last week,156,184,28
+4,Bengaluru,2026-11-01,Repeat last week,184,167,17
+4,Bengaluru,2026-11-02,Repeat last week,170,166,4
+4,Bengaluru,2026-11-03,Repeat last week,175,193,18
+4,Bengaluru,2026-11-04,Repeat last week,198,169,29
+4,Bengaluru,2026-11-05,Repeat last week,163,144,19
+4,Bengaluru,2026-11-06,Repeat last week,175,176,1
+4,Bengaluru,2026-11-07,Repeat last week,156,179,23
+4,Bengaluru,2026-11-08,Repeat last week,184,190,6
+4,Bengaluru,2026-11-09,Repeat last week,170,145,25
+4,Bengaluru,2026-11-10,Repeat last week,175,166,9
+4,Bengaluru,2026-11-11,Repeat last week,198,172,26
+4,Bengaluru,2026-11-12,Repeat last week,163,171,8
+4,Bengaluru,2026-11-13,Repeat last week,175,158,17
+4,Bengaluru,2026-11-14,Repeat last week,156,174,18
+4,Bengaluru,2026-11-15,Repeat last week,184,188,4
+4,Bengaluru,2026-11-16,Repeat last week,170,182,12
+4,Bengaluru,2026-11-17,Repeat last week,175,186,11
+4,Bengaluru,2026-11-18,Repeat last week,198,173,25
+4,Bengaluru,2026-11-19,Repeat last week,163,144,19
+4,Bengaluru,2026-11-20,Repeat last week,175,178,3
+4,Bengaluru,2026-11-21,Repeat last week,156,182,26
+4,Bengaluru,2026-11-22,Repeat last week,184,178,6
+4,Bengaluru,2026-10-26,Weekday mean,186,179,7
+4,Bengaluru,2026-10-27,Weekday mean,183.75,172,11.75
+4,Bengaluru,2026-10-28,Weekday mean,194.75,178,16.75
+4,Bengaluru,2026-10-29,Weekday mean,183.25,166,17.25
+4,Bengaluru,2026-10-30,Weekday mean,185.5,184,1.5
+4,Bengaluru,2026-10-31,Weekday mean,186.75,184,2.75
+4,Bengaluru,2026-11-01,Weekday mean,186.5,167,19.5
+4,Bengaluru,2026-11-02,Weekday mean,186,166,20
+4,Bengaluru,2026-11-03,Weekday mean,183.75,193,9.25
+4,Bengaluru,2026-11-04,Weekday mean,194.75,169,25.75
+4,Bengaluru,2026-11-05,Weekday mean,183.25,144,39.25
+4,Bengaluru,2026-11-06,Weekday mean,185.5,176,9.5
+4,Bengaluru,2026-11-07,Weekday mean,186.75,179,7.75
+4,Bengaluru,2026-11-08,Weekday mean,186.5,190,3.5
+4,Bengaluru,2026-11-09,Weekday mean,186,145,41
+4,Bengaluru,2026-11-10,Weekday mean,183.75,166,17.75
+4,Bengaluru,2026-11-11,Weekday mean,194.75,172,22.75
+4,Bengaluru,2026-11-12,Weekday mean,183.25,171,12.25
+4,Bengaluru,2026-11-13,Weekday mean,185.5,158,27.5
+4,Bengaluru,2026-11-14,Weekday mean,186.75,174,12.75
+4,Bengaluru,2026-11-15,Weekday mean,186.5,188,1.5
+4,Bengaluru,2026-11-16,Weekday mean,186,182,4
+4,Bengaluru,2026-11-17,Weekday mean,183.75,186,2.25
+4,Bengaluru,2026-11-18,Weekday mean,194.75,173,21.75
+4,Bengaluru,2026-11-19,Weekday mean,183.25,144,39.25
+4,Bengaluru,2026-11-20,Weekday mean,185.5,178,7.5
+4,Bengaluru,2026-11-21,Weekday mean,186.75,182,4.75
+4,Bengaluru,2026-11-22,Weekday mean,186.5,178,8.5
+4,Bengaluru,2026-10-26,Weekly level + weekday shares,175.837482573,179,3.16251742681
+4,Bengaluru,2026-10-27,Weekly level + weekday shares,173.710416252,172,1.71041625174
+4,Bengaluru,2026-10-28,Weekly level + weekday shares,184.109407157,178,6.10940715661
+4,Bengaluru,2026-10-29,Weekly level + weekday shares,173.237734847,166,7.23773484698
+4,Bengaluru,2026-10-30,Weekly level + weekday shares,175.364801168,184,8.63519883157
+4,Bengaluru,2026-10-31,Weekly level + weekday shares,176.54650468,184,7.45349531966
+4,Bengaluru,2026-11-01,Weekly level + weekday shares,176.310163978,167,9.31016397796
+4,Bengaluru,2026-11-02,Weekly level + weekday shares,175.837482573,166,9.83748257319
+4,Bengaluru,2026-11-03,Weekly level + weekday shares,173.710416252,193,19.2895837483
+4,Bengaluru,2026-11-04,Weekly level + weekday shares,184.109407157,169,15.1094071566
+4,Bengaluru,2026-11-05,Weekly level + weekday shares,173.237734847,144,29.237734847
+4,Bengaluru,2026-11-06,Weekly level + weekday shares,175.364801168,176,0.635198831574
+4,Bengaluru,2026-11-07,Weekly level + weekday shares,176.54650468,179,2.45349531966
+4,Bengaluru,2026-11-08,Weekly level + weekday shares,176.310163978,190,13.689836022
+4,Bengaluru,2026-11-09,Weekly level + weekday shares,175.837482573,145,30.8374825732
+4,Bengaluru,2026-11-10,Weekly level + weekday shares,173.710416252,166,7.71041625174
+4,Bengaluru,2026-11-11,Weekly level + weekday shares,184.109407157,172,12.1094071566
+4,Bengaluru,2026-11-12,Weekly level + weekday shares,173.237734847,171,2.23773484698
+4,Bengaluru,2026-11-13,Weekly level + weekday shares,175.364801168,158,17.3648011684
+4,Bengaluru,2026-11-14,Weekly level + weekday shares,176.54650468,174,2.54650468034
+4,Bengaluru,2026-11-15,Weekly level + weekday shares,176.310163978,188,11.689836022
+4,Bengaluru,2026-11-16,Weekly level + weekday shares,175.837482573,182,6.16251742681
+4,Bengaluru,2026-11-17,Weekly level + weekday shares,173.710416252,186,12.2895837483
+4,Bengaluru,2026-11-18,Weekly level + weekday shares,184.109407157,173,11.1094071566
+4,Bengaluru,2026-11-19,Weekly level + weekday shares,173.237734847,144,29.237734847
+4,Bengaluru,2026-11-20,Weekly level + weekday shares,175.364801168,178,2.63519883157
+4,Bengaluru,2026-11-21,Weekly level + weekday shares,176.54650468,182,5.45349531966
+4,Bengaluru,2026-11-22,Weekly level + weekday shares,176.310163978,178,1.68983602204
+4,Bengaluru,2026-10-26,Weekly level + flat city shares,176.445215808,179,2.55478419211
+4,Bengaluru,2026-10-27,Weekly level + flat city shares,176.445215808,172,4.44521580789
+4,Bengaluru,2026-10-28,Weekly level + flat city shares,176.445215808,178,1.55478419211
+4,Bengaluru,2026-10-29,Weekly level + flat city shares,176.445215808,166,10.4452158079
+4,Bengaluru,2026-10-30,Weekly level + flat city shares,176.445215808,184,7.55478419211
+4,Bengaluru,2026-10-31,Weekly level + flat city shares,176.445215808,184,7.55478419211
+4,Bengaluru,2026-11-01,Weekly level + flat city shares,176.445215808,167,9.44521580789
+4,Bengaluru,2026-11-02,Weekly level + flat city shares,176.445215808,166,10.4452158079
+4,Bengaluru,2026-11-03,Weekly level + flat city shares,176.445215808,193,16.5547841921
+4,Bengaluru,2026-11-04,Weekly level + flat city shares,176.445215808,169,7.44521580789
+4,Bengaluru,2026-11-05,Weekly level + flat city shares,176.445215808,144,32.4452158079
+4,Bengaluru,2026-11-06,Weekly level + flat city shares,176.445215808,176,0.445215807893
+4,Bengaluru,2026-11-07,Weekly level + flat city shares,176.445215808,179,2.55478419211
+4,Bengaluru,2026-11-08,Weekly level + flat city shares,176.445215808,190,13.5547841921
+4,Bengaluru,2026-11-09,Weekly level + flat city shares,176.445215808,145,31.4452158079
+4,Bengaluru,2026-11-10,Weekly level + flat city shares,176.445215808,166,10.4452158079
+4,Bengaluru,2026-11-11,Weekly level + flat city shares,176.445215808,172,4.44521580789
+4,Bengaluru,2026-11-12,Weekly level + flat city shares,176.445215808,171,5.44521580789
+4,Bengaluru,2026-11-13,Weekly level + flat city shares,176.445215808,158,18.4452158079
+4,Bengaluru,2026-11-14,Weekly level + flat city shares,176.445215808,174,2.44521580789
+4,Bengaluru,2026-11-15,Weekly level + flat city shares,176.445215808,188,11.5547841921
+4,Bengaluru,2026-11-16,Weekly level + flat city shares,176.445215808,182,5.55478419211
+4,Bengaluru,2026-11-17,Weekly level + flat city shares,176.445215808,186,9.55478419211
+4,Bengaluru,2026-11-18,Weekly level + flat city shares,176.445215808,173,3.44521580789
+4,Bengaluru,2026-11-19,Weekly level + flat city shares,176.445215808,144,32.4452158079
+4,Bengaluru,2026-11-20,Weekly level + flat city shares,176.445215808,178,1.55478419211
+4,Bengaluru,2026-11-21,Weekly level + flat city shares,176.445215808,182,5.55478419211
+4,Bengaluru,2026-11-22,Weekly level + flat city shares,176.445215808,178,1.55478419211
+4,Gurugram,2026-10-26,Flat 28-day mean,95.4285714286,77,18.4285714286
+4,Gurugram,2026-10-27,Flat 28-day mean,95.4285714286,99,3.57142857143
+4,Gurugram,2026-10-28,Flat 28-day mean,95.4285714286,90,5.42857142857
+4,Gurugram,2026-10-29,Flat 28-day mean,95.4285714286,80,15.4285714286
+4,Gurugram,2026-10-30,Flat 28-day mean,95.4285714286,98,2.57142857143
+4,Gurugram,2026-10-31,Flat 28-day mean,95.4285714286,97,1.57142857143
+4,Gurugram,2026-11-01,Flat 28-day mean,95.4285714286,91,4.42857142857
+4,Gurugram,2026-11-02,Flat 28-day mean,95.4285714286,100,4.57142857143
+4,Gurugram,2026-11-03,Flat 28-day mean,95.4285714286,84,11.4285714286
+4,Gurugram,2026-11-04,Flat 28-day mean,95.4285714286,96,0.571428571429
+4,Gurugram,2026-11-05,Flat 28-day mean,95.4285714286,105,9.57142857143
+4,Gurugram,2026-11-06,Flat 28-day mean,95.4285714286,92,3.42857142857
+4,Gurugram,2026-11-07,Flat 28-day mean,95.4285714286,96,0.571428571429
+4,Gurugram,2026-11-08,Flat 28-day mean,95.4285714286,81,14.4285714286
+4,Gurugram,2026-11-09,Flat 28-day mean,95.4285714286,104,8.57142857143
+4,Gurugram,2026-11-10,Flat 28-day mean,95.4285714286,93,2.42857142857
+4,Gurugram,2026-11-11,Flat 28-day mean,95.4285714286,91,4.42857142857
+4,Gurugram,2026-11-12,Flat 28-day mean,95.4285714286,94,1.42857142857
+4,Gurugram,2026-11-13,Flat 28-day mean,95.4285714286,91,4.42857142857
+4,Gurugram,2026-11-14,Flat 28-day mean,95.4285714286,99,3.57142857143
+4,Gurugram,2026-11-15,Flat 28-day mean,95.4285714286,90,5.42857142857
+4,Gurugram,2026-11-16,Flat 28-day mean,95.4285714286,92,3.42857142857
+4,Gurugram,2026-11-17,Flat 28-day mean,95.4285714286,79,16.4285714286
+4,Gurugram,2026-11-18,Flat 28-day mean,95.4285714286,97,1.57142857143
+4,Gurugram,2026-11-19,Flat 28-day mean,95.4285714286,88,7.42857142857
+4,Gurugram,2026-11-20,Flat 28-day mean,95.4285714286,98,2.57142857143
+4,Gurugram,2026-11-21,Flat 28-day mean,95.4285714286,82,13.4285714286
+4,Gurugram,2026-11-22,Flat 28-day mean,95.4285714286,83,12.4285714286
+4,Gurugram,2026-10-26,Repeat last week,77,77,0
+4,Gurugram,2026-10-27,Repeat last week,101,99,2
+4,Gurugram,2026-10-28,Repeat last week,94,90,4
+4,Gurugram,2026-10-29,Repeat last week,98,80,18
+4,Gurugram,2026-10-30,Repeat last week,98,98,0
+4,Gurugram,2026-10-31,Repeat last week,91,97,6
+4,Gurugram,2026-11-01,Repeat last week,98,91,7
+4,Gurugram,2026-11-02,Repeat last week,77,100,23
+4,Gurugram,2026-11-03,Repeat last week,101,84,17
+4,Gurugram,2026-11-04,Repeat last week,94,96,2
+4,Gurugram,2026-11-05,Repeat last week,98,105,7
+4,Gurugram,2026-11-06,Repeat last week,98,92,6
+4,Gurugram,2026-11-07,Repeat last week,91,96,5
+4,Gurugram,2026-11-08,Repeat last week,98,81,17
+4,Gurugram,2026-11-09,Repeat last week,77,104,27
+4,Gurugram,2026-11-10,Repeat last week,101,93,8
+4,Gurugram,2026-11-11,Repeat last week,94,91,3
+4,Gurugram,2026-11-12,Repeat last week,98,94,4
+4,Gurugram,2026-11-13,Repeat last week,98,91,7
+4,Gurugram,2026-11-14,Repeat last week,91,99,8
+4,Gurugram,2026-11-15,Repeat last week,98,90,8
+4,Gurugram,2026-11-16,Repeat last week,77,92,15
+4,Gurugram,2026-11-17,Repeat last week,101,79,22
+4,Gurugram,2026-11-18,Repeat last week,94,97,3
+4,Gurugram,2026-11-19,Repeat last week,98,88,10
+4,Gurugram,2026-11-20,Repeat last week,98,98,0
+4,Gurugram,2026-11-21,Repeat last week,91,82,9
+4,Gurugram,2026-11-22,Repeat last week,98,83,15
+4,Gurugram,2026-10-26,Weekday mean,86.75,77,9.75
+4,Gurugram,2026-10-27,Weekday mean,98,99,1
+4,Gurugram,2026-10-28,Weekday mean,95.25,90,5.25
+4,Gurugram,2026-10-29,Weekday mean,95.75,80,15.75
+4,Gurugram,2026-10-30,Weekday mean,98.5,98,0.5
+4,Gurugram,2026-10-31,Weekday mean,94.25,97,2.75
+4,Gurugram,2026-11-01,Weekday mean,99.5,91,8.5
+4,Gurugram,2026-11-02,Weekday mean,86.75,100,13.25
+4,Gurugram,2026-11-03,Weekday mean,98,84,14
+4,Gurugram,2026-11-04,Weekday mean,95.25,96,0.75
+4,Gurugram,2026-11-05,Weekday mean,95.75,105,9.25
+4,Gurugram,2026-11-06,Weekday mean,98.5,92,6.5
+4,Gurugram,2026-11-07,Weekday mean,94.25,96,1.75
+4,Gurugram,2026-11-08,Weekday mean,99.5,81,18.5
+4,Gurugram,2026-11-09,Weekday mean,86.75,104,17.25
+4,Gurugram,2026-11-10,Weekday mean,98,93,5
+4,Gurugram,2026-11-11,Weekday mean,95.25,91,4.25
+4,Gurugram,2026-11-12,Weekday mean,95.75,94,1.75
+4,Gurugram,2026-11-13,Weekday mean,98.5,91,7.5
+4,Gurugram,2026-11-14,Weekday mean,94.25,99,4.75
+4,Gurugram,2026-11-15,Weekday mean,99.5,90,9.5
+4,Gurugram,2026-11-16,Weekday mean,86.75,92,5.25
+4,Gurugram,2026-11-17,Weekday mean,98,79,19
+4,Gurugram,2026-11-18,Weekday mean,95.25,97,1.75
+4,Gurugram,2026-11-19,Weekday mean,95.75,88,7.75
+4,Gurugram,2026-11-20,Weekday mean,98.5,98,0.5
+4,Gurugram,2026-11-21,Weekday mean,94.25,82,12.25
+4,Gurugram,2026-11-22,Weekday mean,99.5,83,16.5
+4,Gurugram,2026-10-26,Weekly level + weekday shares,82.010223727,77,5.01022372701
+4,Gurugram,2026-10-27,Weekly level + weekday shares,92.6455553343,99,6.35444466574
+4,Gurugram,2026-10-28,Weekly level + weekday shares,90.045807608,90,0.0458076080462
+4,Gurugram,2026-10-29,Weekly level + weekday shares,90.5184890128,80,10.5184890128
+4,Gurugram,2026-10-30,Weekly level + weekday shares,93.118236739,98,4.88176326097
+4,Gurugram,2026-10-31,Weekly level + weekday shares,89.1004447985,97,7.89955520149
+4,Gurugram,2026-11-01,Weekly level + weekday shares,94.0635995486,91,3.06359954856
+4,Gurugram,2026-11-02,Weekly level + weekday shares,82.010223727,100,17.989776273
+4,Gurugram,2026-11-03,Weekly level + weekday shares,92.6455553343,84,8.64555533426
+4,Gurugram,2026-11-04,Weekly level + weekday shares,90.045807608,96,5.95419239195
+4,Gurugram,2026-11-05,Weekly level + weekday shares,90.5184890128,105,14.4815109872
+4,Gurugram,2026-11-06,Weekly level + weekday shares,93.118236739,92,1.11823673903
+4,Gurugram,2026-11-07,Weekly level + weekday shares,89.1004447985,96,6.89955520149
+4,Gurugram,2026-11-08,Weekly level + weekday shares,94.0635995486,81,13.0635995486
+4,Gurugram,2026-11-09,Weekly level + weekday shares,82.010223727,104,21.989776273
+4,Gurugram,2026-11-10,Weekly level + weekday shares,92.6455553343,93,0.354444665737
+4,Gurugram,2026-11-11,Weekly level + weekday shares,90.045807608,91,0.954192391954
+4,Gurugram,2026-11-12,Weekly level + weekday shares,90.5184890128,94,3.48151098719
+4,Gurugram,2026-11-13,Weekly level + weekday shares,93.118236739,91,2.11823673903
+4,Gurugram,2026-11-14,Weekly level + weekday shares,89.1004447985,99,9.89955520149
+4,Gurugram,2026-11-15,Weekly level + weekday shares,94.0635995486,90,4.06359954856
+4,Gurugram,2026-11-16,Weekly level + weekday shares,82.010223727,92,9.98977627299
+4,Gurugram,2026-11-17,Weekly level + weekday shares,92.6455553343,79,13.6455553343
+4,Gurugram,2026-11-18,Weekly level + weekday shares,90.045807608,97,6.95419239195
+4,Gurugram,2026-11-19,Weekly level + weekday shares,90.5184890128,88,2.51848901281
+4,Gurugram,2026-11-20,Weekly level + weekday shares,93.118236739,98,4.88176326097
+4,Gurugram,2026-11-21,Weekly level + weekday shares,89.1004447985,82,7.10044479851
+4,Gurugram,2026-11-22,Weekly level + weekday shares,94.0635995486,83,11.0635995486
+4,Gurugram,2026-10-26,Weekly level + flat city shares,90.2146223955,77,13.2146223955
+4,Gurugram,2026-10-27,Weekly level + flat city shares,90.2146223955,99,8.78537760454
+4,Gurugram,2026-10-28,Weekly level + flat city shares,90.2146223955,90,0.214622395463
+4,Gurugram,2026-10-29,Weekly level + flat city shares,90.2146223955,80,10.2146223955
+4,Gurugram,2026-10-30,Weekly level + flat city shares,90.2146223955,98,7.78537760454
+4,Gurugram,2026-10-31,Weekly level + flat city shares,90.2146223955,97,6.78537760454
+4,Gurugram,2026-11-01,Weekly level + flat city shares,90.2146223955,91,0.785377604537
+4,Gurugram,2026-11-02,Weekly level + flat city shares,90.2146223955,100,9.78537760454
+4,Gurugram,2026-11-03,Weekly level + flat city shares,90.2146223955,84,6.21462239546
+4,Gurugram,2026-11-04,Weekly level + flat city shares,90.2146223955,96,5.78537760454
+4,Gurugram,2026-11-05,Weekly level + flat city shares,90.2146223955,105,14.7853776045
+4,Gurugram,2026-11-06,Weekly level + flat city shares,90.2146223955,92,1.78537760454
+4,Gurugram,2026-11-07,Weekly level + flat city shares,90.2146223955,96,5.78537760454
+4,Gurugram,2026-11-08,Weekly level + flat city shares,90.2146223955,81,9.21462239546
+4,Gurugram,2026-11-09,Weekly level + flat city shares,90.2146223955,104,13.7853776045
+4,Gurugram,2026-11-10,Weekly level + flat city shares,90.2146223955,93,2.78537760454
+4,Gurugram,2026-11-11,Weekly level + flat city shares,90.2146223955,91,0.785377604537
+4,Gurugram,2026-11-12,Weekly level + flat city shares,90.2146223955,94,3.78537760454
+4,Gurugram,2026-11-13,Weekly level + flat city shares,90.2146223955,91,0.785377604537
+4,Gurugram,2026-11-14,Weekly level + flat city shares,90.2146223955,99,8.78537760454
+4,Gurugram,2026-11-15,Weekly level + flat city shares,90.2146223955,90,0.214622395463
+4,Gurugram,2026-11-16,Weekly level + flat city shares,90.2146223955,92,1.78537760454
+4,Gurugram,2026-11-17,Weekly level + flat city shares,90.2146223955,79,11.2146223955
+4,Gurugram,2026-11-18,Weekly level + flat city shares,90.2146223955,97,6.78537760454
+4,Gurugram,2026-11-19,Weekly level + flat city shares,90.2146223955,88,2.21462239546
+4,Gurugram,2026-11-20,Weekly level + flat city shares,90.2146223955,98,7.78537760454
+4,Gurugram,2026-11-21,Weekly level + flat city shares,90.2146223955,82,8.21462239546
+4,Gurugram,2026-11-22,Weekly level + flat city shares,90.2146223955,83,7.21462239546
+4,Hyderabad,2026-10-26,Flat 28-day mean,93.2142857143,79,14.2142857143
+4,Hyderabad,2026-10-27,Flat 28-day mean,93.2142857143,89,4.21428571429
+4,Hyderabad,2026-10-28,Flat 28-day mean,93.2142857143,114,20.7857142857
+4,Hyderabad,2026-10-29,Flat 28-day mean,93.2142857143,83,10.2142857143
+4,Hyderabad,2026-10-30,Flat 28-day mean,93.2142857143,87,6.21428571429
+4,Hyderabad,2026-10-31,Flat 28-day mean,93.2142857143,74,19.2142857143
+4,Hyderabad,2026-11-01,Flat 28-day mean,93.2142857143,88,5.21428571429
+4,Hyderabad,2026-11-02,Flat 28-day mean,93.2142857143,98,4.78571428571
+4,Hyderabad,2026-11-03,Flat 28-day mean,93.2142857143,82,11.2142857143
+4,Hyderabad,2026-11-04,Flat 28-day mean,93.2142857143,84,9.21428571429
+4,Hyderabad,2026-11-05,Flat 28-day mean,93.2142857143,99,5.78571428571
+4,Hyderabad,2026-11-06,Flat 28-day mean,93.2142857143,88,5.21428571429
+4,Hyderabad,2026-11-07,Flat 28-day mean,93.2142857143,89,4.21428571429
+4,Hyderabad,2026-11-08,Flat 28-day mean,93.2142857143,89,4.21428571429
+4,Hyderabad,2026-11-09,Flat 28-day mean,93.2142857143,100,6.78571428571
+4,Hyderabad,2026-11-10,Flat 28-day mean,93.2142857143,74,19.2142857143
+4,Hyderabad,2026-11-11,Flat 28-day mean,93.2142857143,92,1.21428571429
+4,Hyderabad,2026-11-12,Flat 28-day mean,93.2142857143,94,0.785714285714
+4,Hyderabad,2026-11-13,Flat 28-day mean,93.2142857143,85,8.21428571429
+4,Hyderabad,2026-11-14,Flat 28-day mean,93.2142857143,86,7.21428571429
+4,Hyderabad,2026-11-15,Flat 28-day mean,93.2142857143,92,1.21428571429
+4,Hyderabad,2026-11-16,Flat 28-day mean,93.2142857143,83,10.2142857143
+4,Hyderabad,2026-11-17,Flat 28-day mean,93.2142857143,80,13.2142857143
+4,Hyderabad,2026-11-18,Flat 28-day mean,93.2142857143,96,2.78571428571
+4,Hyderabad,2026-11-19,Flat 28-day mean,93.2142857143,84,9.21428571429
+4,Hyderabad,2026-11-20,Flat 28-day mean,93.2142857143,73,20.2142857143
+4,Hyderabad,2026-11-21,Flat 28-day mean,93.2142857143,75,18.2142857143
+4,Hyderabad,2026-11-22,Flat 28-day mean,93.2142857143,94,0.785714285714
+4,Hyderabad,2026-10-26,Repeat last week,93,79,14
+4,Hyderabad,2026-10-27,Repeat last week,91,89,2
+4,Hyderabad,2026-10-28,Repeat last week,88,114,26
+4,Hyderabad,2026-10-29,Repeat last week,97,83,14
+4,Hyderabad,2026-10-30,Repeat last week,90,87,3
+4,Hyderabad,2026-10-31,Repeat last week,74,74,0
+4,Hyderabad,2026-11-01,Repeat last week,75,88,13
+4,Hyderabad,2026-11-02,Repeat last week,93,98,5
+4,Hyderabad,2026-11-03,Repeat last week,91,82,9
+4,Hyderabad,2026-11-04,Repeat last week,88,84,4
+4,Hyderabad,2026-11-05,Repeat last week,97,99,2
+4,Hyderabad,2026-11-06,Repeat last week,90,88,2
+4,Hyderabad,2026-11-07,Repeat last week,74,89,15
+4,Hyderabad,2026-11-08,Repeat last week,75,89,14
+4,Hyderabad,2026-11-09,Repeat last week,93,100,7
+4,Hyderabad,2026-11-10,Repeat last week,91,74,17
+4,Hyderabad,2026-11-11,Repeat last week,88,92,4
+4,Hyderabad,2026-11-12,Repeat last week,97,94,3
+4,Hyderabad,2026-11-13,Repeat last week,90,85,5
+4,Hyderabad,2026-11-14,Repeat last week,74,86,12
+4,Hyderabad,2026-11-15,Repeat last week,75,92,17
+4,Hyderabad,2026-11-16,Repeat last week,93,83,10
+4,Hyderabad,2026-11-17,Repeat last week,91,80,11
+4,Hyderabad,2026-11-18,Repeat last week,88,96,8
+4,Hyderabad,2026-11-19,Repeat last week,97,84,13
+4,Hyderabad,2026-11-20,Repeat last week,90,73,17
+4,Hyderabad,2026-11-21,Repeat last week,74,75,1
+4,Hyderabad,2026-11-22,Repeat last week,75,94,19
+4,Hyderabad,2026-10-26,Weekday mean,93.5,79,14.5
+4,Hyderabad,2026-10-27,Weekday mean,87.25,89,1.75
+4,Hyderabad,2026-10-28,Weekday mean,108.5,114,5.5
+4,Hyderabad,2026-10-29,Weekday mean,90.75,83,7.75
+4,Hyderabad,2026-10-30,Weekday mean,90.5,87,3.5
+4,Hyderabad,2026-10-31,Weekday mean,91,74,17
+4,Hyderabad,2026-11-01,Weekday mean,91,88,3
+4,Hyderabad,2026-11-02,Weekday mean,93.5,98,4.5
+4,Hyderabad,2026-11-03,Weekday mean,87.25,82,5.25
+4,Hyderabad,2026-11-04,Weekday mean,108.5,84,24.5
+4,Hyderabad,2026-11-05,Weekday mean,90.75,99,8.25
+4,Hyderabad,2026-11-06,Weekday mean,90.5,88,2.5
+4,Hyderabad,2026-11-07,Weekday mean,91,89,2
+4,Hyderabad,2026-11-08,Weekday mean,91,89,2
+4,Hyderabad,2026-11-09,Weekday mean,93.5,100,6.5
+4,Hyderabad,2026-11-10,Weekday mean,87.25,74,13.25
+4,Hyderabad,2026-11-11,Weekday mean,108.5,92,16.5
+4,Hyderabad,2026-11-12,Weekday mean,90.75,94,3.25
+4,Hyderabad,2026-11-13,Weekday mean,90.5,85,5.5
+4,Hyderabad,2026-11-14,Weekday mean,91,86,5
+4,Hyderabad,2026-11-15,Weekday mean,91,92,1
+4,Hyderabad,2026-11-16,Weekday mean,93.5,83,10.5
+4,Hyderabad,2026-11-17,Weekday mean,87.25,80,7.25
+4,Hyderabad,2026-11-18,Weekday mean,108.5,96,12.5
+4,Hyderabad,2026-11-19,Weekday mean,90.75,84,6.75
+4,Hyderabad,2026-11-20,Weekday mean,90.5,73,17.5
+4,Hyderabad,2026-11-21,Weekday mean,91,75,16
+4,Hyderabad,2026-11-22,Weekday mean,91,94,3
+4,Hyderabad,2026-10-26,Weekly level + weekday shares,88.3914226914,79,9.39142269136
+4,Hyderabad,2026-10-27,Weekly level + weekday shares,82.4829051318,89,6.51709486822
+4,Hyderabad,2026-10-28,Weekly level + weekday shares,102.571864834,114,11.4281351656
+4,Hyderabad,2026-10-29,Weekly level + weekday shares,85.7916749651,83,2.79167496515
+4,Hyderabad,2026-10-30,Weekly level + weekday shares,85.5553342628,87,1.44466573724
+4,Hyderabad,2026-10-31,Weekly level + weekday shares,86.0280156675,74,12.0280156675
+4,Hyderabad,2026-11-01,Weekly level + weekday shares,86.0280156675,88,1.97198433247
+4,Hyderabad,2026-11-02,Weekly level + weekday shares,88.3914226914,98,9.60857730864
+4,Hyderabad,2026-11-03,Weekly level + weekday shares,82.4829051318,82,0.48290513178
+4,Hyderabad,2026-11-04,Weekly level + weekday shares,102.571864834,84,18.5718648344
+4,Hyderabad,2026-11-05,Weekly level + weekday shares,85.7916749651,99,13.2083250349
+4,Hyderabad,2026-11-06,Weekly level + weekday shares,85.5553342628,88,2.44466573724
+4,Hyderabad,2026-11-07,Weekly level + weekday shares,86.0280156675,89,2.97198433247
+4,Hyderabad,2026-11-08,Weekly level + weekday shares,86.0280156675,89,2.97198433247
+4,Hyderabad,2026-11-09,Weekly level + weekday shares,88.3914226914,100,11.6085773086
+4,Hyderabad,2026-11-10,Weekly level + weekday shares,82.4829051318,74,8.48290513178
+4,Hyderabad,2026-11-11,Weekly level + weekday shares,102.571864834,92,10.5718648344
+4,Hyderabad,2026-11-12,Weekly level + weekday shares,85.7916749651,94,8.20832503485
+4,Hyderabad,2026-11-13,Weekly level + weekday shares,85.5553342628,85,0.555334262763
+4,Hyderabad,2026-11-14,Weekly level + weekday shares,86.0280156675,86,0.0280156675297
+4,Hyderabad,2026-11-15,Weekly level + weekday shares,86.0280156675,92,5.97198433247
+4,Hyderabad,2026-11-16,Weekly level + weekday shares,88.3914226914,83,5.39142269136
+4,Hyderabad,2026-11-17,Weekly level + weekday shares,82.4829051318,80,2.48290513178
+4,Hyderabad,2026-11-18,Weekly level + weekday shares,102.571864834,96,6.57186483436
+4,Hyderabad,2026-11-19,Weekly level + weekday shares,85.7916749651,84,1.79167496515
+4,Hyderabad,2026-11-20,Weekly level + weekday shares,85.5553342628,73,12.5553342628
+4,Hyderabad,2026-11-21,Weekly level + weekday shares,86.0280156675,75,11.0280156675
+4,Hyderabad,2026-11-22,Weekly level + weekday shares,86.0280156675,94,7.97198433247
+4,Hyderabad,2026-10-26,Weekly level + flat city shares,88.1213190315,79,9.1213190315
+4,Hyderabad,2026-10-27,Weekly level + flat city shares,88.1213190315,89,0.878680968504
+4,Hyderabad,2026-10-28,Weekly level + flat city shares,88.1213190315,114,25.8786809685
+4,Hyderabad,2026-10-29,Weekly level + flat city shares,88.1213190315,83,5.1213190315
+4,Hyderabad,2026-10-30,Weekly level + flat city shares,88.1213190315,87,1.1213190315
+4,Hyderabad,2026-10-31,Weekly level + flat city shares,88.1213190315,74,14.1213190315
+4,Hyderabad,2026-11-01,Weekly level + flat city shares,88.1213190315,88,0.121319031496
+4,Hyderabad,2026-11-02,Weekly level + flat city shares,88.1213190315,98,9.8786809685
+4,Hyderabad,2026-11-03,Weekly level + flat city shares,88.1213190315,82,6.1213190315
+4,Hyderabad,2026-11-04,Weekly level + flat city shares,88.1213190315,84,4.1213190315
+4,Hyderabad,2026-11-05,Weekly level + flat city shares,88.1213190315,99,10.8786809685
+4,Hyderabad,2026-11-06,Weekly level + flat city shares,88.1213190315,88,0.121319031496
+4,Hyderabad,2026-11-07,Weekly level + flat city shares,88.1213190315,89,0.878680968504
+4,Hyderabad,2026-11-08,Weekly level + flat city shares,88.1213190315,89,0.878680968504
+4,Hyderabad,2026-11-09,Weekly level + flat city shares,88.1213190315,100,11.8786809685
+4,Hyderabad,2026-11-10,Weekly level + flat city shares,88.1213190315,74,14.1213190315
+4,Hyderabad,2026-11-11,Weekly level + flat city shares,88.1213190315,92,3.8786809685
+4,Hyderabad,2026-11-12,Weekly level + flat city shares,88.1213190315,94,5.8786809685
+4,Hyderabad,2026-11-13,Weekly level + flat city shares,88.1213190315,85,3.1213190315
+4,Hyderabad,2026-11-14,Weekly level + flat city shares,88.1213190315,86,2.1213190315
+4,Hyderabad,2026-11-15,Weekly level + flat city shares,88.1213190315,92,3.8786809685
+4,Hyderabad,2026-11-16,Weekly level + flat city shares,88.1213190315,83,5.1213190315
+4,Hyderabad,2026-11-17,Weekly level + flat city shares,88.1213190315,80,8.1213190315
+4,Hyderabad,2026-11-18,Weekly level + flat city shares,88.1213190315,96,7.8786809685
+4,Hyderabad,2026-11-19,Weekly level + flat city shares,88.1213190315,84,4.1213190315
+4,Hyderabad,2026-11-20,Weekly level + flat city shares,88.1213190315,73,15.1213190315
+4,Hyderabad,2026-11-21,Weekly level + flat city shares,88.1213190315,75,13.1213190315
+4,Hyderabad,2026-11-22,Weekly level + flat city shares,88.1213190315,94,5.8786809685
+4,Mumbai,2026-10-26,Flat 28-day mean,162.678571429,145,17.6785714286
+4,Mumbai,2026-10-27,Flat 28-day mean,162.678571429,162,0.678571428571
+4,Mumbai,2026-10-28,Flat 28-day mean,162.678571429,161,1.67857142857
+4,Mumbai,2026-10-29,Flat 28-day mean,162.678571429,142,20.6785714286
+4,Mumbai,2026-10-30,Flat 28-day mean,162.678571429,152,10.6785714286
+4,Mumbai,2026-10-31,Flat 28-day mean,162.678571429,139,23.6785714286
+4,Mumbai,2026-11-01,Flat 28-day mean,162.678571429,161,1.67857142857
+4,Mumbai,2026-11-02,Flat 28-day mean,162.678571429,157,5.67857142857
+4,Mumbai,2026-11-03,Flat 28-day mean,162.678571429,166,3.32142857143
+4,Mumbai,2026-11-04,Flat 28-day mean,162.678571429,153,9.67857142857
+4,Mumbai,2026-11-05,Flat 28-day mean,162.678571429,174,11.3214285714
+4,Mumbai,2026-11-06,Flat 28-day mean,162.678571429,168,5.32142857143
+4,Mumbai,2026-11-07,Flat 28-day mean,162.678571429,165,2.32142857143
+4,Mumbai,2026-11-08,Flat 28-day mean,162.678571429,154,8.67857142857
+4,Mumbai,2026-11-09,Flat 28-day mean,162.678571429,160,2.67857142857
+4,Mumbai,2026-11-10,Flat 28-day mean,162.678571429,189,26.3214285714
+4,Mumbai,2026-11-11,Flat 28-day mean,162.678571429,149,13.6785714286
+4,Mumbai,2026-11-12,Flat 28-day mean,162.678571429,151,11.6785714286
+4,Mumbai,2026-11-13,Flat 28-day mean,162.678571429,171,8.32142857143
+4,Mumbai,2026-11-14,Flat 28-day mean,162.678571429,165,2.32142857143
+4,Mumbai,2026-11-15,Flat 28-day mean,162.678571429,123,39.6785714286
+4,Mumbai,2026-11-16,Flat 28-day mean,162.678571429,142,20.6785714286
+4,Mumbai,2026-11-17,Flat 28-day mean,162.678571429,171,8.32142857143
+4,Mumbai,2026-11-18,Flat 28-day mean,162.678571429,185,22.3214285714
+4,Mumbai,2026-11-19,Flat 28-day mean,162.678571429,131,31.6785714286
+4,Mumbai,2026-11-20,Flat 28-day mean,162.678571429,167,4.32142857143
+4,Mumbai,2026-11-21,Flat 28-day mean,162.678571429,166,3.32142857143
+4,Mumbai,2026-11-22,Flat 28-day mean,162.678571429,149,13.6785714286
+4,Mumbai,2026-10-26,Repeat last week,150,145,5
+4,Mumbai,2026-10-27,Repeat last week,154,162,8
+4,Mumbai,2026-10-28,Repeat last week,147,161,14
+4,Mumbai,2026-10-29,Repeat last week,138,142,4
+4,Mumbai,2026-10-30,Repeat last week,158,152,6
+4,Mumbai,2026-10-31,Repeat last week,151,139,12
+4,Mumbai,2026-11-01,Repeat last week,176,161,15
+4,Mumbai,2026-11-02,Repeat last week,150,157,7
+4,Mumbai,2026-11-03,Repeat last week,154,166,12
+4,Mumbai,2026-11-04,Repeat last week,147,153,6
+4,Mumbai,2026-11-05,Repeat last week,138,174,36
+4,Mumbai,2026-11-06,Repeat last week,158,168,10
+4,Mumbai,2026-11-07,Repeat last week,151,165,14
+4,Mumbai,2026-11-08,Repeat last week,176,154,22
+4,Mumbai,2026-11-09,Repeat last week,150,160,10
+4,Mumbai,2026-11-10,Repeat last week,154,189,35
+4,Mumbai,2026-11-11,Repeat last week,147,149,2
+4,Mumbai,2026-11-12,Repeat last week,138,151,13
+4,Mumbai,2026-11-13,Repeat last week,158,171,13
+4,Mumbai,2026-11-14,Repeat last week,151,165,14
+4,Mumbai,2026-11-15,Repeat last week,176,123,53
+4,Mumbai,2026-11-16,Repeat last week,150,142,8
+4,Mumbai,2026-11-17,Repeat last week,154,171,17
+4,Mumbai,2026-11-18,Repeat last week,147,185,38
+4,Mumbai,2026-11-19,Repeat last week,138,131,7
+4,Mumbai,2026-11-20,Repeat last week,158,167,9
+4,Mumbai,2026-11-21,Repeat last week,151,166,15
+4,Mumbai,2026-11-22,Repeat last week,176,149,27
+4,Mumbai,2026-10-26,Weekday mean,165,145,20
+4,Mumbai,2026-10-27,Weekday mean,169.75,162,7.75
+4,Mumbai,2026-10-28,Weekday mean,153.5,161,7.5
+4,Mumbai,2026-10-29,Weekday mean,161.75,142,19.75
+4,Mumbai,2026-10-30,Weekday mean,161.5,152,9.5
+4,Mumbai,2026-10-31,Weekday mean,156.5,139,17.5
+4,Mumbai,2026-11-01,Weekday mean,170.75,161,9.75
+4,Mumbai,2026-11-02,Weekday mean,165,157,8
+4,Mumbai,2026-11-03,Weekday mean,169.75,166,3.75
+4,Mumbai,2026-11-04,Weekday mean,153.5,153,0.5
+4,Mumbai,2026-11-05,Weekday mean,161.75,174,12.25
+4,Mumbai,2026-11-06,Weekday mean,161.5,168,6.5
+4,Mumbai,2026-11-07,Weekday mean,156.5,165,8.5
+4,Mumbai,2026-11-08,Weekday mean,170.75,154,16.75
+4,Mumbai,2026-11-09,Weekday mean,165,160,5
+4,Mumbai,2026-11-10,Weekday mean,169.75,189,19.25
+4,Mumbai,2026-11-11,Weekday mean,153.5,149,4.5
+4,Mumbai,2026-11-12,Weekday mean,161.75,151,10.75
+4,Mumbai,2026-11-13,Weekday mean,161.5,171,9.5
+4,Mumbai,2026-11-14,Weekday mean,156.5,165,8.5
+4,Mumbai,2026-11-15,Weekday mean,170.75,123,47.75
+4,Mumbai,2026-11-16,Weekday mean,165,142,23
+4,Mumbai,2026-11-17,Weekday mean,169.75,171,1.25
+4,Mumbai,2026-11-18,Weekday mean,153.5,185,31.5
+4,Mumbai,2026-11-19,Weekday mean,161.75,131,30.75
+4,Mumbai,2026-11-20,Weekday mean,161.5,167,5.5
+4,Mumbai,2026-11-21,Weekday mean,156.5,166,9.5
+4,Mumbai,2026-11-22,Weekday mean,170.75,149,21.75
+4,Mumbai,2026-10-26,Weekly level + weekday shares,155.984863573,145,10.984863573
+4,Mumbai,2026-10-27,Weekly level + weekday shares,160.475336918,162,1.52466308172
+4,Mumbai,2026-10-28,Weekly level + weekday shares,145.113191263,161,15.8868087366
+4,Mumbai,2026-10-29,Weekly level + weekday shares,152.912434442,142,10.912434442
+4,Mumbai,2026-10-30,Weekly level + weekday shares,152.67609374,152,0.676093739627
+4,Mumbai,2026-10-31,Weekly level + weekday shares,147.949279692,139,8.94927969196
+4,Mumbai,2026-11-01,Weekly level + weekday shares,161.420699728,161,0.42069972781
+4,Mumbai,2026-11-02,Weekly level + weekday shares,155.984863573,157,1.01513642701
+4,Mumbai,2026-11-03,Weekly level + weekday shares,160.475336918,166,5.52466308172
+4,Mumbai,2026-11-04,Weekly level + weekday shares,145.113191263,153,7.88680873664
+4,Mumbai,2026-11-05,Weekly level + weekday shares,152.912434442,174,21.087565558
+4,Mumbai,2026-11-06,Weekly level + weekday shares,152.67609374,168,15.3239062604
+4,Mumbai,2026-11-07,Weekly level + weekday shares,147.949279692,165,17.050720308
+4,Mumbai,2026-11-08,Weekly level + weekday shares,161.420699728,154,7.42069972781
+4,Mumbai,2026-11-09,Weekly level + weekday shares,155.984863573,160,4.01513642701
+4,Mumbai,2026-11-10,Weekly level + weekday shares,160.475336918,189,28.5246630817
+4,Mumbai,2026-11-11,Weekly level + weekday shares,145.113191263,149,3.88680873664
+4,Mumbai,2026-11-12,Weekly level + weekday shares,152.912434442,151,1.91243444201
+4,Mumbai,2026-11-13,Weekly level + weekday shares,152.67609374,171,18.3239062604
+4,Mumbai,2026-11-14,Weekly level + weekday shares,147.949279692,165,17.050720308
+4,Mumbai,2026-11-15,Weekly level + weekday shares,161.420699728,123,38.4206997278
+4,Mumbai,2026-11-16,Weekly level + weekday shares,155.984863573,142,13.984863573
+4,Mumbai,2026-11-17,Weekly level + weekday shares,160.475336918,171,10.5246630817
+4,Mumbai,2026-11-18,Weekly level + weekday shares,145.113191263,185,39.8868087366
+4,Mumbai,2026-11-19,Weekly level + weekday shares,152.912434442,131,21.912434442
+4,Mumbai,2026-11-20,Weekly level + weekday shares,152.67609374,167,14.3239062604
+4,Mumbai,2026-11-21,Weekly level + weekday shares,147.949279692,166,18.050720308
+4,Mumbai,2026-11-22,Weekly level + weekday shares,161.420699728,149,12.4206997278
+4,Mumbai,2026-10-26,Weekly level + flat city shares,153.790271337,145,8.79027133658
+4,Mumbai,2026-10-27,Weekly level + flat city shares,153.790271337,162,8.20972866342
+4,Mumbai,2026-10-28,Weekly level + flat city shares,153.790271337,161,7.20972866342
+4,Mumbai,2026-10-29,Weekly level + flat city shares,153.790271337,142,11.7902713366
+4,Mumbai,2026-10-30,Weekly level + flat city shares,153.790271337,152,1.79027133658
+4,Mumbai,2026-10-31,Weekly level + flat city shares,153.790271337,139,14.7902713366
+4,Mumbai,2026-11-01,Weekly level + flat city shares,153.790271337,161,7.20972866342
+4,Mumbai,2026-11-02,Weekly level + flat city shares,153.790271337,157,3.20972866342
+4,Mumbai,2026-11-03,Weekly level + flat city shares,153.790271337,166,12.2097286634
+4,Mumbai,2026-11-04,Weekly level + flat city shares,153.790271337,153,0.790271336577
+4,Mumbai,2026-11-05,Weekly level + flat city shares,153.790271337,174,20.2097286634
+4,Mumbai,2026-11-06,Weekly level + flat city shares,153.790271337,168,14.2097286634
+4,Mumbai,2026-11-07,Weekly level + flat city shares,153.790271337,165,11.2097286634
+4,Mumbai,2026-11-08,Weekly level + flat city shares,153.790271337,154,0.209728663423
+4,Mumbai,2026-11-09,Weekly level + flat city shares,153.790271337,160,6.20972866342
+4,Mumbai,2026-11-10,Weekly level + flat city shares,153.790271337,189,35.2097286634
+4,Mumbai,2026-11-11,Weekly level + flat city shares,153.790271337,149,4.79027133658
+4,Mumbai,2026-11-12,Weekly level + flat city shares,153.790271337,151,2.79027133658
+4,Mumbai,2026-11-13,Weekly level + flat city shares,153.790271337,171,17.2097286634
+4,Mumbai,2026-11-14,Weekly level + flat city shares,153.790271337,165,11.2097286634
+4,Mumbai,2026-11-15,Weekly level + flat city shares,153.790271337,123,30.7902713366
+4,Mumbai,2026-11-16,Weekly level + flat city shares,153.790271337,142,11.7902713366
+4,Mumbai,2026-11-17,Weekly level + flat city shares,153.790271337,171,17.2097286634
+4,Mumbai,2026-11-18,Weekly level + flat city shares,153.790271337,185,31.2097286634
+4,Mumbai,2026-11-19,Weekly level + flat city shares,153.790271337,131,22.7902713366
+4,Mumbai,2026-11-20,Weekly level + flat city shares,153.790271337,167,13.2097286634
+4,Mumbai,2026-11-21,Weekly level + flat city shares,153.790271337,166,12.2097286634
+4,Mumbai,2026-11-22,Weekly level + flat city shares,153.790271337,149,4.79027133658

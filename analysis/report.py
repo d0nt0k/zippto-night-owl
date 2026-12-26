@@ -197,7 +197,11 @@ page(
 )
 box(39, 153, 517, 91, navy, 12)
 for x, v, t in [
-    (56, f"-₹{-float(night['contribution']) / 1e5:.2f} lakh", "Night contribution"),
+    (
+        56,
+        f"-₹{-float(night['contribution']) / 1e5:.2f} lakh",
+        "8-week night contribution",
+    ),
     (225, f"-₹{-float(night['cm_per_order']):.2f}", "Per night order"),
     (391, f"+₹{float(day['cm_per_order']):.2f}", "Per day order"),
 ]:
@@ -214,13 +218,13 @@ for y, i, title, body in [
         384,
         "2",
         "How many later orders would repay the waiver?",
-        f"Free delivery lifted orders per assigned user by 14.85% and participation in both halves by 1.44 percentage points. Night earnings before stores fell ₹12.48 per user. At ₹{float(base_case['unit_cm']):.2f} per paid order, a full rollout would need {int(base_case['rollout_target']):,} extra paid orders later to recover that loss. We have no withdrawal data.",
+        f"Free delivery lifted orders per user by 14.85% and repeat across halves by 1.44 percentage points. It cost ₹12.48 per user before stores. At ₹{float(base_case['unit_cm']):.2f} each, a full rollout needs {int(base_case['rollout_target']):,} extra paid orders after withdrawal to recover only the waiver’s incremental night cost. That demand is unobserved.",
     ),
     (
         488,
         "3",
         "Two cities account for 84% of the loss",
-        f"Gurugram and Hyderabad lost ₹5.29 lakh together. At ₹25 with four stores per city, recent demand implies a network loss of ₹{-network['cm4'] / 1e5:.2f} lakh over 28 nights. With two stores each and full cost savings, the two cities need to retain {pct(g)} and {pct(h)} of variable contribution respectively.",
+        f"Gurugram and Hyderabad lost ₹5.29 lakh together. Even at ₹25 with four stores per city, the network would still lose an estimated ₹{-network['cm4'] / 1e5:.2f} lakh over 28 nights. With two stores each and full cost savings, the two cities need to retain {pct(g)} and {pct(h)} of variable contribution respectively.",
     ),
 ]:
     box(39, y - 16, 23, 23, mint, 6)
@@ -644,12 +648,14 @@ table(
     22,
     9.4,
 )
-head(519, "Test the change directly")
+trend = next(r for r in ex if r["metric"] == "Weekly slope")
+assert float(trend["p"]) < 0.001
+head(519, "Does the finding depend on splitting the trial in half?")
 para(
     540,
-    "For each customer, subtract mean weekly orders in weeks 1 to 4 from weeks 5 to 8. The free arm declined by 11.92 more orders per 1,000 users per week than control (95% CI 7.92 to 15.93 fewer, p < 0.001). This uses the same customers across weeks. The pattern fits novelty, but other time-varying effects could explain it.",
-    size=10.7,
-    lead=15,
+    f"The weekly gap fell by 11.92 orders per 1,000 assigned users from weeks 1–4 to 5–8 (95% CI 7.92 to 15.93 fewer). Fitting a line to each user’s eight counts gives a decline in the gap of {-1000 * float(trend['delta']):.3f} per 1,000 per week (95% CI {-1000 * float(trend['hi']):.3f} to {-1000 * float(trend['lo']):.3f} fewer). Both p < 0.001. These checks reuse the same users. Novelty is one possible explanation.",
+    size=10.5,
+    lead=14.5,
 )
 head(634, "How uncertainty was calculated")
 para(
@@ -796,33 +802,38 @@ page(
     10,
     "09   /   Demand by city",
     "Staffing at the proposed ₹25 fee",
-    "The current-mix plan allocates 14,152 orders by recent city and weekday shares. The ₹25 plan scales each city’s paid orders per assigned user over weeks 5–8. Both keep four stores open per city.",
+    "The current-mix plan allocates 14,152 orders by city share, evenly across nights. The ₹25 plan scales each city’s paid orders per assigned user over weeks 5–8. Both keep four stores open per city.",
 )
-head(159, "Four weeks of demand by market")
-names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+head(159, "Four weeks of demand and a nightly baseline")
 table(
     176,
-    ["City", "Current mix", "Paid", "Mon–Fri", "Sat–Sun", "Peak", "Per site"],
+    [
+        "City",
+        "Mix total",
+        "₹25 total",
+        "Mix / night",
+        "₹25 / night",
+        "₹25 / site-night",
+    ],
     [
         [
             r["city"],
             f"{r['current']:,.1f}",
             f"{r['paid_late']:,.1f}",
-            f"{r['paid_weekday']:.1f}",
-            f"{r['paid_weekend']:.1f}",
-            names[r["busiest"]],
-            f"{r['peak'] / 4:.1f}",
+            f"{r['current_nightly']:.1f}",
+            f"{r['paid_nightly']:.1f}",
+            f"{r['paid_nightly'] / 4:.1f}",
         ]
         for r in city_plan
     ],
-    [93, 90, 75, 70, 70, 55, 64],
+    [93, 76, 78, 80, 85, 105],
     23,
     9.5,
 )
 assert (
     para(
         312,
-        "First two numeric columns are 28-night totals. Mon–Fri and Sat–Sun are average orders per paid night. The last columns show the busiest projected weekday and its average per site under equal loads. Four observations per weekday give a rough guide. Check site capacity before assigning shifts.",
+        "Each city gets its share of the latest weekly volume based on the past 28 nights. The last column assumes equal loads across sites at ₹25. With only four examples of each weekday, treat historical peaks as provisional. Check local capacity before assigning shifts.",
         size=10.5,
         lead=14.4,
     )
@@ -831,25 +842,29 @@ assert (
 head(384, "Can the weekly forecast guide daily staffing?")
 table(
     401,
-    ["Allocation rule", "Error per city-night"],
+    ["Allocation rule", "Four weeks", "Rolling one week"],
     [
-        [method, f"{score:.2f} orders"]
+        [
+            method,
+            f"{score:.2f} orders",
+            f"{fc['planning']['rolling_mae'][method]:.2f} orders",
+        ]
         for method, score in sorted(
             fc["planning"]["city_day_mae"].items(), key=lambda pair: pair[1]
         )
     ],
-    [339, 178],
-    22,
+    [275, 112, 130],
+    20,
     10,
 )
 assert (
     para(
-        533,
-        "Train on weeks 1–4 and compare 112 predictions with actual city-night counts in weeks 5–8. The first rule applies week four’s network volume to city-by-weekday shares over the first four weeks. Mean absolute error gives each city-night equal weight. This one window also informed model choice.",
-        size=10.5,
-        lead=14.5,
+        535,
+        "Mean absolute error across the same 112 city-nights in weeks 5–8. Use 28 days of history to predict four weeks from week 4 or one week from weeks 4 to 7. Splitting city totals evenly beat weekday shares on average. This rule was added after seeing these dates. Future accuracy remains untested.",
+        size=10.3,
+        lead=14,
     )
-    < 597
+    < 604
 )
 head(610, "A separate stability check for the paid plan")
 early = sum(r["paid_early"] for r in city_plan)
@@ -875,9 +890,9 @@ page(
     11,
     "10   /   Decision thresholds",
     "What would change the decision?",
-    "Growth needs incremental paid orders after withdrawal. Operations needs savings that survive routing costs and a service test. Neither was observed in the eight-week price experiment.",
+    "The thresholds below cover only the waiver’s incremental night cost. At ₹25 the network still faces a projected ₹1.73 lakh deficit over 28 nights with four stores per city.",
 )
-head(155, "How many additional paid orders would recover the loss?")
+head(155, "Extra paid orders needed after withdrawal")
 table(
     172,
     ["Unit CM", "Extra / user", "Free group · 21,098", "Full rollout · 42,000"],
@@ -897,7 +912,7 @@ table(
 assert (
     para(
         275,
-        f"Divide the ₹12.48 night loss per assigned user by paid variable CM per order. The middle row uses the projected paid totals on page 5. Other rows vary unit CM by ±20%. Round total orders up using full precision. Assume no new fixed costs or lost day sales. Crediting the uncertain daytime gain instead gives {int(recovery[4]['rollout_target']):,} orders for a full rollout.",
+        f"Divide the ₹12.48 incremental loss per assigned user by paid variable CM per order. The middle row uses the projected paid totals on page 5. Other rows vary unit CM by ±20%. Round total orders up using full precision. Assume no new fixed costs or lost day sales. Crediting the uncertain daytime gain instead gives {int(recovery[4]['rollout_target']):,} orders for a full rollout.",
         size=10.4,
         lead=14.2,
     )

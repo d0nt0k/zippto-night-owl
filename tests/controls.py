@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from streamlit.testing.v1 import AppTest
 
 from model import fmt, get, read
@@ -41,6 +43,14 @@ print("Contextual chart, comparison and reference history passed.")
 for name in ["Gurugram", "Hyderabad", "Mumbai"]:
     a.selectbox[7].select(name).run()
     assert not a.exception and any(
-        name + " peaks on" in row.value for row in a.markdown
+        name + " peaked on" in row.value for row in a.markdown
     )
-print("City-level weekday forecasts rendered.")
+print("Historical weekday profiles rendered.")
+long_prompt = Path("raw/questions.md").read_text().strip().splitlines()[-7]
+assert 160 < len(long_prompt) <= a.text_input[0].max_chars
+a.text_input[0].set_value(long_prompt)
+a.button[0].click().run()
+assert not a.exception and a.session_state["history"][0][1].startswith(
+    "Q6 · Since launch"
+)
+print("Full-length written Q6 reached the intended reference answer with filters set.")

@@ -39,3 +39,8 @@ np.testing.assert_allclose(
     atol=0.00001,
 )
 print("All 12 payback thresholds and the raw daytime comparison passed.")
+# A separate operating result over four weeks under paid service at all 16 sites.
+scenario = json.loads(Path("output/forecast.json").read_text())["scenarios"]["control"]
+assert abs(rate.recent_cm - 16 * 28 * 2300 - scenario["cm4"]) < 1e-6
+assert round(scenario["cm4"]) == -172677
+print("Paid 28-night operating deficit independently matched after all 448 bills.")

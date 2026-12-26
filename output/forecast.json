@@ -4,6 +4,8 @@
       {
         "city": "Bengaluru",
         "current": 4800.580392156863,
+        "current_nightly": 171.44929971988796,
+        "paid_nightly": 171.1911584692874,
         "paid_early": 4759.027672425904,
         "paid_late": 4793.352437140047,
         "paid_cm_early": 42735.94851372388,
@@ -16,6 +18,8 @@
       {
         "city": "Gurugram",
         "current": 2543.9904761904763,
+        "current_nightly": 90.85680272108844,
+        "paid_nightly": 84.51100203114423,
         "paid_early": 2360.3625592417065,
         "paid_late": 2366.3080568720384,
         "paid_cm_early": -114122.41485150077,
@@ -28,6 +32,8 @@
       {
         "city": "Hyderabad",
         "current": 2429.0302521008402,
+        "current_nightly": 86.75108043217287,
+        "paid_nightly": 86.73919286288626,
         "paid_early": 2380.723130528009,
         "paid_late": 2428.697400160815,
         "paid_cm_early": -108946.31044706513,
@@ -40,6 +46,8 @@
       {
         "city": "Mumbai",
         "current": 4378.398879551821,
+        "current_nightly": 156.37138855542216,
+        "paid_nightly": 149.21277239709443,
         "paid_early": 4042.532779021427,
         "paid_late": 4177.957627118644,
         "paid_cm_early": -15019.506721905966,
@@ -50,11 +58,20 @@
         "peak": 162.71194435561242
       }
     ],
+    "method": "Weekly level + flat city shares",
     "city_day_mae": {
-      "Weekly level + weekday shares": 9.364673134738856,
+      "Weekly level + flat city shares": 8.793902683558983,
+      "Weekly level + weekday shares": 9.36467313473886,
       "Flat 28-day mean": 10.390943877551019,
       "Weekday mean": 11.058035714285714,
       "Repeat last week": 12.053571428571429
+    },
+    "rolling_mae": {
+      "Weekly level + flat city shares": 9.023759860066848,
+      "Weekly level + weekday shares": 9.273484936459157,
+      "Flat 28-day mean": 9.522959183673468,
+      "Weekday mean": 9.950892857142858,
+      "Repeat last week": 11.464285714285714
     },
     "weekday_profile": {
       "Bengaluru": {

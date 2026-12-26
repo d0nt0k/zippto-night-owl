@@ -14,7 +14,15 @@ for s in itertools.product(*OPTIONS):
     )
     for dim in [0, 1, 2, 3, "hr", "store_id"]:
         rows = split(data, s, dim)
-        for k in ["Orders", "GMV", "Total", "Refunds", "Stores"]:
+        for k in [
+            "Orders",
+            "GMV",
+            "Total",
+            "Refunds",
+            "Stores",
+            "RefundBaskets",
+            "RefundCount",
+        ]:
             assert abs(sum(r[k] for _, r in rows) - m[k]) < 1e-4, (s, dim, k)
     n += 1
 s = ["*", "Night", "*", "*"]

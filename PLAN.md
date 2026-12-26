@@ -41,3 +41,12 @@ The clean v1.1 rebuild reproduced the answer table, PDF, analysis tables and das
 - [x] 8. Rebuild the report, submission materials and documentation. Verify the release candidate in a clean checkout.
 
 The final clean release check matched the generated artifacts byte for byte. It includes 2,880 chart values across 45 scopes, 7,272 conditional store scenarios, 12 payback targets, pilot power simulations, 112 city-date forecasts and 448 daily backtest rows. The hosted release is checked separately in signed-out browser sessions using the two commands in the README.
+
+## Four follow-up checks
+
+- [x] 1. Test ranking direction, customer frequency, money, groups and ambiguous scopes.
+- [x] 2. Test typed questions from the brief and archive, plus independent variants.
+- [x] 3. Compare daily allocations at fixed weekly demand and rolling origins.
+- [x] 4. Separate payback from operating profitability and verify the weekly trend.
+
+The updated checks include 57 interpretation probes, 60 complete prompt variants, 10 custom scopes and independent reconstruction of 1,120 city-night predictions. The daily comparisons use 560 rows per evaluation and share the same 112 city-dates. The experiment check fits a line to each assigned customer’s eight weekly counts. The financial check reconciles the paid projection with 448 store bills over 28 nights.

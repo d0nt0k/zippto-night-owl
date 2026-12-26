@@ -29,11 +29,11 @@ def export(db):
             sql = f"""with buyers as (
                select {select},customer_id,count(*) as qty,sum(gmv) gross,sum(cm) profit,
                sum(on_time) timely,sum(discount) promo,sum(delivery_fee) fees,sum(rider) rides,
-               sum(fixed_cost) stores,sum(refund) refunds,sum(pack) packs,sum(revenue) rev, count(*) filter(refund>0) returned
+               sum(fixed_cost) stores,sum(refund) refunds,sum(pack) packs,sum(revenue) rev, count(*) filter(refund>0) returned, sum(if(refund>0,gmv,0)) refunded_baskets
                from launched group by grouping sets ({sets}))
                select {",".join(allcols)},sum(qty),sum(gross),sum(profit),sum(timely),
                 count(*),countif(qty>1),sum(promo),sum(fees),sum(rides),sum(stores),
-                sum(refunds),sum(packs),sum(rev),sum(returned) from buyers group by all"""
+                sum(refunds),sum(packs),sum(rev),sum(returned),sum(refunded_baskets) from buyers group by all"""
             for row in db.sql(sql).fetchall():
                 key = dict(zip(allcols, row))
                 label = "|".join(
