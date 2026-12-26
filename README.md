@@ -2,7 +2,7 @@
 
 **End the blanket fee waiver.** Night delivery lost ₹631,513 over eight weeks. Charging ₹25 looks viable in Bengaluru, while Gurugram and Hyderabad need a lower cost of staying open.
 
-[Open the Streamlit dashboard](https://d0nt0k.github.io/zippto-night-owl/) · [Read the report and CFO memo](https://d0nt0k.github.io/zippto-night-owl/output/pdf/Night-Owl.pdf) · [See all 12 answers and SQL](ANSWERS.md)
+[Open the Streamlit dashboard](https://zippto-night-owl.niceblock32.chatgpt.site/) · [Read the report and CFO memo](https://github.com/d0nt0k/zippto-night-owl/blob/main/output/pdf/Night-Owl.pdf) · [See all 12 answers and SQL](ANSWERS.md)
 
 | Since 28 September 2026 | Night | Day |
 |---|---:|---:|
@@ -15,9 +15,11 @@
 
 The experiment randomized the delivery fee. Free delivery raised night orders per assigned customer by **14.85%** (95% CI 10.09% to 19.83%) and cost **₹12.48** per assigned user in variable contribution. The increase in conversion was inconclusive. The experiment cannot establish what would happen if a store closed.
 
+[![Night view of the live Streamlit dashboard](output/dashboard.png)](https://zippto-night-owl.niceblock32.chatgpt.site/)
+
 ## Explore the evidence
 
-- **Dashboard** — GitHub Pages serves [Streamlit via stlite](https://github.com/whitphx/stlite). The first visit downloads a Python runtime. Select a city to see stores, then a week for hourly demand. The operating filters apply to order metrics and the margin calculation. The randomized readout always uses the full experiment. No sign-in or API key is needed.
+- **Dashboard** — The public site serves [Streamlit via stlite](https://github.com/whitphx/stlite). The first visit downloads a Python runtime. Select a city to see stores, then a week for hourly demand. The operating filters apply to order metrics and the margin calculation. The randomized readout always uses the full experiment. No sign-in or API key is needed.
 - **Ask the data** — try “Which city has the worst night margin?”, “Mumbai day AOV by week” or “Forecast”. This is a rule-based question interpreter over precomputed results. Check the echoed scope. It supports one city, band, week and arm at a time. It does not execute user code.
 - **Cleaning** — [ledger](output/audit.json), [duplicate breakdown](output/duplicates.csv), [city mapping](output/cities.csv) and [SQL](sql/01_clean.sql). Of 3,702 duplicate rows across all statuses, 3,461 are non-test deliveries. UTC is counted before deduplication. Refunds follow the original purchase.
 - **Economics** — [calendar and margin logic](sql/02_margin.sql), [cost by city and band](output/economics.csv), [store-night checks](output/store_nights.csv) and [pricing scenarios](output/policy.csv). Night covers 00:00 inclusive to 04:00 exclusive IST. The cost sheet applies 22% to GMV less discounts and adds fees. Net GMV separately deducts refunds. A refund-adjusted sensitivity also loses money.
@@ -50,5 +52,5 @@ The script executes DuckDB SQL, generates the tables and dashboard data, checks 
 To test the deployed browser version with Chrome installed, run the following in the same environment.
 
 ~~~bash
-python tests/browser.py https://d0nt0k.github.io/zippto-night-owl/
+python tests/browser.py https://zippto-night-owl.niceblock32.chatgpt.site/
 ~~~

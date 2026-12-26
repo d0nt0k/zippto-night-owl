@@ -34,7 +34,7 @@ red = "#B0402B"
 gray = "#4D6178"
 light = "#F1F5F9"
 white = "#FFFFFF"
-url = "https://d0nt0k.github.io/zippto-night-owl/"
+url = "https://zippto-night-owl.niceblock32.chatgpt.site/"
 repo = "https://github.com/d0nt0k/zippto-night-owl"
 
 

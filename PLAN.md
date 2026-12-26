@@ -10,4 +10,6 @@ Verify each stage before using its output in the next.
 - [x] 6. Exercise filters, drill-down, empty selections and financial reconciliation in Streamlit.
 - [x] 7. Generate and inspect the PDF with a one-page CFO memo, SQL answer table and AI audit.
 - [x] 8. Run a clean rebuild, check the release contents and prepare the three-line entry.
-- [ ] 9. Verify anonymous links after authorized publication. Contestant reviews authorship and submits personally.
+- [x] 9. Verify anonymous links after authorized publication.
+
+The personal declaration and final contest submission remain with the contestant.

@@ -54,7 +54,7 @@ div[data-baseweb=select]>div{background:white;border:1px solid #d6deea;color:#14
 </style>""")
 html("""<div class="owl mast"><div><div class="brand">ZIPPTO &nbsp; / &nbsp; FINANCE &amp; GROWTH</div>
 <div class="name">Night Owl</div><div class="sub">28 Sep – 22 Nov 2026 &nbsp; · &nbsp; Delivered orders &nbsp; · &nbsp; IST</div></div>
-<a href="https://d0nt0k.github.io/zippto-night-owl/output/pdf/Night-Owl.pdf" target="_blank">CFO memo &amp; report ↗</a></div>""")
+<a href="https://github.com/d0nt0k/zippto-night-owl/blob/main/output/pdf/Night-Owl.pdf" target="_blank">CFO memo &amp; report</a></div>""")
 cols = st.columns(4)
 s = []
 for i, title in enumerate(["City", "Hour band", "Launch week", "Experiment group"]):
