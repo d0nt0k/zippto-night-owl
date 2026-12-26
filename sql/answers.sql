@@ -13,11 +13,12 @@ from launched group by band order by band desc;
 select band, 100*avg(on_time) as on_time_pct
 from launched group by band order by band desc;
 -- Q6 | Contribution per order (INR)
-select band, avg(cm) as cm_per_order
-from launched group by band order by band desc;
+select band, sum(contribution)/nullif(sum(orders),0) as cm_per_order
+from city_ledger group by band order by band desc;
 -- Q7 | Lowest night contribution per order (INR)
-select city, avg(cm) as cm_per_order from launched
-where band='Night' group by city order by 2 limit 1;
+select city, sum(contribution)/sum(orders) as cm_per_order
+from city_ledger where band='Night' group by city
+having sum(orders)>0 order by 2 limit 1;
 -- Q8 | Repeat among night buyers (%)
 select 100*avg((n>=2)::int) as repeat_pct from (
  select customer_id, count(*) n from launched

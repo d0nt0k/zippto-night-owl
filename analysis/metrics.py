@@ -12,7 +12,10 @@ def compute(db):
         (896, 2060800)
     ]
     assert db.sql("""select count(*) from (select city,d,sum(bill) b from calendar group by all)
-     full join (select city,d,sum(fixed_cost) c from launched where band='Night' group by all)
+     full join (select city,d,sum(amount) c from (
+        select city,d,fixed_cost as amount from launched where band='Night'
+        union all select city,d,liability from unallocated
+     ) group by all)
      using(city,d) where c is null or b is null or abs(b-c)>0.0001""").fetchall() == [
         (0,)
     ]

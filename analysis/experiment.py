@@ -17,7 +17,7 @@ def analyze(db):
         .set_index("customer_id")
     )
     d = db.sql(
-        "select customer_id,city,post,band,wk,arm,gmv,delivery_fee,variable_cm,cm from fact order by order_id"
+        "select customer_id,d,city,post,band,wk,arm,gmv,delivery_fee,variable_cm,cm from fact order by order_id"
     ).df()
     night = d[d.band == "Night"]
     assert (night.delivery_fee.eq(0) == night.arm.eq("free_delivery")).all() and set(
@@ -119,6 +119,26 @@ def analyze(db):
     assert np.array_equal(sum(weeks), n)
     compare("Late minus early", np.mean(weeks[4:], axis=0) - np.mean(weeks[:4], axis=0))
     compare("Weekly slope", np.dot(np.arange(8) - 3.5, weeks) / 42)
+    # Keep the randomized denominator even for behavior that requires two purchases.
+    start = len(out)
+    early, late = sum(weeks[:4]), sum(weeks[4:])
+    both = (early > 0) & (late > 0)
+    meta["both_halves"] = int(both.sum())
+    compare(
+        "Two or more nights",
+        100.0 * (totals(night.drop_duplicates(["customer_id", "d"])) >= 2),
+    )
+    compare("Two or more weeks", 100.0 * (np.count_nonzero(weeks, axis=0) >= 2))
+    compare("Both halves", 100.0 * both)
+    compare("Active W5-8", 100.0 * (late > 0))
+    compare("W1-4 orders/user", early)
+    compare("W5-8 orders/user", late)
+    compare("W8 orders/user", weeks[-1])
+    compare("W8 variable CM/user", totals(night[night.wk == 8], "variable_cm"))
+    habit = out[start:]
+    del out[start:]
+    for i, row in enumerate(habit):
+        row["unit"] = "pp" if i < 4 else "INR" if i == 7 else "orders"
     # Daytime selection, descriptive. ANCOVA with robust HC1 uncertainty.
     X = np.column_stack(
         [
@@ -187,7 +207,12 @@ def analyze(db):
                 }
             )
         policy.append(line)
-    for name, rows in [("balance", balance), ("experiment", out), ("policy", policy)]:
+    for name, rows in [
+        ("balance", balance),
+        ("experiment", out),
+        ("policy", policy),
+        ("habit", habit),
+    ]:
         f = pd.DataFrame(rows)
         print(f.round(6).to_string(index=False))
         f.to_csv("output/" + name + ".csv", index=False, float_format="%.10g")

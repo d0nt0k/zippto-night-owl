@@ -1,4 +1,34 @@
 {
+  "full_horizon": {
+    "Four-week mean": {
+      "predicted": 15063.0,
+      "actual": 14280,
+      "error": 783.0,
+      "weekly_mae": 195.75
+    },
+    "Last week": {
+      "predicted": 14240.0,
+      "actual": 14280,
+      "error": -40.0,
+      "weekly_mae": 32.0
+    },
+    "Two-week mean": {
+      "predicted": 14702.0,
+      "actual": 14280,
+      "error": 422.0,
+      "weekly_mae": 105.5
+    }
+  },
+  "scenarios": {
+    "control": {
+      "orders": 13766.31552129,
+      "cm4": -172676.63278093
+    },
+    "free_delivery": {
+      "orders": 14791.47398499,
+      "cm4": -478506.63852659997
+    }
+  },
   "method": "Last week",
   "mae": {
     "Last week": 45.4,

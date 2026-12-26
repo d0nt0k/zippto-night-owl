@@ -29,11 +29,11 @@ def export(db):
             sql = f"""with buyers as (
                select {select},customer_id,count(*) as qty,sum(gmv) gross,sum(cm) profit,
                sum(on_time) timely,sum(discount) promo,sum(delivery_fee) fees,sum(rider) rides,
-               sum(fixed_cost) stores,sum(refund) refunds,sum(pack) packs,sum(revenue) rev
+               sum(fixed_cost) stores,sum(refund) refunds,sum(pack) packs,sum(revenue) rev, count(*) filter(refund>0) returned
                from launched group by grouping sets ({sets}))
                select {",".join(allcols)},sum(qty),sum(gross),sum(profit),sum(timely),
                 count(*),countif(qty>1),sum(promo),sum(fees),sum(rides),sum(stores),
-                sum(refunds),sum(packs),sum(rev) from buyers group by all"""
+                sum(refunds),sum(packs),sum(rev),sum(returned) from buyers group by all"""
             for row in db.sql(sql).fetchall():
                 key = dict(zip(allcols, row))
                 label = "|".join(
@@ -47,12 +47,27 @@ def export(db):
                 body[label] = values
     assert body["*|Night|*|*"][:2] == [29343, 13940154.26]
     assert body["*|Night|*|*"][4:6] == [8968, 7687]
-    bundle = {"cells": body}
+    assigned = {
+        f"{city}|{arm}": n
+        for city, arm, n in db.sql("""
+      select coalesce(city,'*'),coalesce(experiment_group,'*'),count(*)
+      from users group by cube(city,experiment_group)""").fetchall()
+    }
+    assert assigned["*|*"] == 42000
+    bundle = {
+        "cells": body,
+        "answers": [
+            {k: r[k] for k in ("id", "title", "answer")}
+            for r in json.loads(Path("output/answers.json").read_text())
+        ],
+        "assigned": assigned,
+        "audit": json.loads(Path("output/audit.json").read_text()),
+    }
     for name in ["forecast", "cohorts"]:
         bundle[name] = json.loads(Path("output/" + name + ".json").read_text())
     import csv
 
-    for name in ["experiment", "policy"]:
+    for name in ["experiment", "policy", "habit", "scenarios"]:
         with open("output/" + name + ".csv") as file:
             bundle[name] = list(csv.DictReader(file))
     Path("data/cube.json").write_text(

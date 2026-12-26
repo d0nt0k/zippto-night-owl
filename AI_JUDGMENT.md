@@ -1,0 +1,17 @@
+# What the AI-assisted work got wrong
+
+Generative AI contributed to the analysis design, data profiling, SQL, statistical implementation, dashboard, writing, testing and release preparation. Dashboard questions use a local rule-based interpreter over published aggregates. There is no hosted language model in the answer path.
+
+## One question that could have changed the decision
+
+In [the earlier parser](https://github.com/d0nt0k/zippto-night-owl/blob/7aa2218/model.py#L114), “What is the lift in week 8?” matched a shortcut for the whole experiment. The resulting +14.85% could suggest the waiver was still driving strong demand at the end.
+
+Using cleaned week-eight deliveries and **every** user assigned to each group gives 1,777 / 21,098 free and 1,761 / 20,902 control. The relative lift is (free rate / control rate − 1) × 100 = **−0.03%**. The absolute difference is −0.024 orders per 1,000 assigned, with a 95% interval of −6.32 to +6.27. This is inconclusive on its own. The stronger evidence for decay comes from comparing each user's early and late weeks, then comparing that change across randomized groups.
+
+Six of eight questions chosen to probe weaknesses produced a wrong scope, measure or unit. The revised interpreter resolves scope first and shows denominators for rates. [The regression tests](tests/chat.py) cover all eight, unsupported cities and time ranges, the full-period lift and explicit overrides. All eight pass. This purposive sample cannot estimate accuracy on unfamiliar questions. Ask one measure at a time and check the displayed scope. The parser can still misinterpret novel phrasing.
+
+## Checks beyond chat
+
+- A missing alias on two CSV reads caused DuckDB to reject the assignment join. The corrected pipeline checks unique IDs, 42,000 matched assignments and complete order coverage.
+- Exact raw duplicates alone would remove only 1,133 copies. The cleaning step canonicalizes cities and timestamps before comparing events, removing 3,702. An independent implementation uses one row per event ID and customer cities instead.
+- [Independent calculations](tests/independent.py) rebuild the twelve answers and cross-period measures from the supplied files. They check numeric consistency. They cannot validate the assumptions behind future demand, store savings or post-waiver behavior.

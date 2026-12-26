@@ -45,7 +45,23 @@ def forecast(db):
     # Stress range: Student-t prediction under an IID level model for the last four observations.
     recent = y[-4:]
     spread = float(t.ppf(0.975, 3) * recent.std(ddof=1) * np.sqrt(1 + 1 / 4))
+    # Only origin 4 has four observed targets. It overlaps the model selection data.
+    full = {}
+    for method, group in f[f.train_through == 4].groupby("method"):
+        assert group.target.tolist() == [5, 6, 7, 8]
+        pred, actual = group.prediction.sum(), group.actual.sum()
+        full[method] = {
+            "predicted": float(pred),
+            "actual": int(actual),
+            "error": float(pred - actual),
+            "weekly_mae": float(group.abs_error.mean()),
+        }
+    scenarios = (
+        pd.read_csv("output/scenarios.csv").groupby("arm")[["orders", "cm4"]].sum()
+    )
     info = {
+        "full_horizon": full,
+        "scenarios": scenarios.to_dict(orient="index"),
         "method": name,
         "mae": scores.to_dict(),
         "weekly": y.tolist(),

@@ -1,4 +1,4 @@
-"""Check all four unhovered Streamlit tabs in a clean browser, including narrow screens."""
+"""Check all six unhovered Streamlit tabs in a clean browser, including narrow screens."""
 
 import re
 import sys
@@ -29,7 +29,7 @@ def check(page, app, width):
     page.mouse.move(1, 1)
     page.wait_for_timeout(400)
     tabs = app.get_by_role("tab")
-    assert tabs.count() == 4
+    assert tabs.count() == 6
     for t in tabs.all():
         name, fg, bg, left, right, w, h = measure(t)
         a, b = sorted(map(luminance, [fg, bg]))
@@ -62,7 +62,9 @@ with sync_playwright() as pw:
                 )
         for name, expected in [
             ("Margin build-up", "From basket to contribution"),
-            ("Experiment & forecast", "Four-week demand forecast"),
+            ("Experiment", "Did customers come back?"),
+            ("Store simulator", "Four-store reference by city"),
+            ("Forecast", "Four-week demand forecast"),
             ("Ask the data", "Ask"),
             ("Explore orders", "Break down by"),
         ]:

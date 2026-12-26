@@ -81,7 +81,7 @@
     "id": 6,
     "title": "Contribution per order (INR)",
     "answer": "Night -21.52 \u00b7 Day 97.17",
-    "sql": "select band, avg(cm) as cm_per_order\nfrom launched group by band order by band desc;",
+    "sql": "select band, sum(contribution)/nullif(sum(orders),0) as cm_per_order\nfrom city_ledger group by band order by band desc;",
     "rows": [
       {
         "band": "Night",
@@ -97,7 +97,7 @@
     "id": 7,
     "title": "Lowest night contribution per order (INR)",
     "answer": "Hyderabad -52.14",
-    "sql": "select city, avg(cm) as cm_per_order from launched\nwhere band='Night' group by city order by 2 limit 1;",
+    "sql": "select city, sum(contribution)/sum(orders) as cm_per_order\nfrom city_ledger where band='Night' group by city\nhaving sum(orders)>0 order by 2 limit 1;",
     "rows": [
       {
         "city": "Hyderabad",
