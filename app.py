@@ -1,25 +1,14 @@
 """Night Owl | Streamlit dashboard for the Zippto delivery experiment."""
 
 from html import escape
+from importlib import reload
 from pathlib import Path
 
 import plotly.graph_objects as go
 import streamlit as st
 
-from analysis.scenarios import simulate
-from model import (
-    LABELS,
-    NAMES,
-    OPTIONS,
-    WEEKS,
-    ask,
-    fmt,
-    get,
-    money,
-    read,
-    scope,
-    split,
-)
+import model
+from analysis import scenarios
 
 st.set_page_config(
     page_title="Night Owl | Zippto", layout="wide", initial_sidebar_state="collapsed"
@@ -27,11 +16,33 @@ st.set_page_config(
 
 
 @st.cache_resource
-def cached(version):
-    return read()
+def runtime(model_version, scenario_version, data_version):
+    # A warm Streamlit worker can pick up a new entry point but retain Python
+    # imports from a previous release. Refresh once per source/data revision.
+    metrics = reload(model)
+    simulation = reload(scenarios)
+    return metrics, simulation.simulate, metrics.read()
 
 
-data = cached(Path("data/cube.json").stat().st_mtime_ns)
+metrics_api, simulate, data = runtime(
+    Path(model.__file__).stat().st_mtime_ns,
+    Path(scenarios.__file__).stat().st_mtime_ns,
+    Path("data/cube.json").stat().st_mtime_ns,
+)
+LABELS, NAMES, OPTIONS, WEEKS = (
+    metrics_api.LABELS,
+    metrics_api.NAMES,
+    metrics_api.OPTIONS,
+    metrics_api.WEEKS,
+)
+ask, fmt, get, money, scope, split = (
+    metrics_api.ask,
+    metrics_api.fmt,
+    metrics_api.get,
+    metrics_api.money,
+    metrics_api.scope,
+    metrics_api.split,
+)
 
 
 def html(content):

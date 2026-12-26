@@ -13,5 +13,6 @@ python tests/payback.py
 python -m tests.pilot
 python tests/forecast.py
 python -m tests.controls
+python -m tests.warm_worker
 python analysis/report.py
 python tests/release.py
